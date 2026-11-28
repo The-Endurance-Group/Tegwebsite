@@ -100,3 +100,4 @@
 .rh-page .rh-quote-watch b { color:var(--gold); }
 .rh-page .rh-quote-watch span { color:#e9e1e6; }
 @media (max-width:820px) { .rh-page .rh-quote { grid-template-columns:1fr; } }
+.rh-page .rh-proofstrip img.rh-logo-tall { height:40px; padding:4px 8px; }
