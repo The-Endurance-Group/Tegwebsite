@@ -87,3 +87,16 @@
 .rh-page .rh-proofstrip img { height:26px; width:auto; padding:6px 10px; box-sizing:content-box; background:#fff; border-radius:8px; }
 .rh-page .rh-proofstrip small { color:#cfc4cb; font-size:.85rem; font-weight:600; }
 @media (max-width:640px) { .rh-page .rh-who a { flex:1 1 100%; text-align:center; } }
+.rh-page .rh-who a[aria-current="page"] { background:var(--gold); color:var(--plum); border-color:var(--gold); }
+
+/* Brokerage program */
+.rh-page .rh-step-price { display:inline-block; margin:2px 0 6px; font-weight:800; font-size:.95rem; color:var(--pink-dark); }
+.rh-page .rh-quote { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:32px; }
+.rh-page .rh-quote-card { display:flex; flex-direction:column; gap:4px; padding:22px; background:#fff; border:1px solid #e7e0e3; border-radius:14px; color:var(--plum); }
+.rh-page .rh-quote-card b { font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:#3a6360; }
+.rh-page .rh-quote-card strong { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.8rem,4vw,2.4rem); line-height:1.1; }
+.rh-page .rh-quote-card span { color:var(--plum-soft); font-size:.95rem; }
+.rh-page .rh-quote-watch { background:var(--plum); border-color:var(--gold); color:#fff; }
+.rh-page .rh-quote-watch b { color:var(--gold); }
+.rh-page .rh-quote-watch span { color:#e9e1e6; }
+@media (max-width:820px) { .rh-page .rh-quote { grid-template-columns:1fr; } }
