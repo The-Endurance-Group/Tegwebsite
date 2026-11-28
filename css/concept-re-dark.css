@@ -101,3 +101,8 @@
 .rh-page .rh-quote-watch span { color:#e9e1e6; }
 @media (max-width:820px) { .rh-page .rh-quote { grid-template-columns:1fr; } }
 .rh-page .rh-proofstrip img.rh-logo-tall { height:40px; padding:4px 8px; }
+
+/* Pending testimonial placeholder and case study links */
+.rh-page .rh-pending { border:2px dashed var(--gold); background:#fffdf6; }
+.rh-page .rh-pending blockquote { color:#7a5a14; border-top-color:rgba(201,162,75,.5); }
+.rh-page .rh-proof .go { margin-top:4px; }

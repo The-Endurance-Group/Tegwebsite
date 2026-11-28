@@ -59,3 +59,16 @@
   .rh-page .section-head h2::after { width:56px; transition:none; }
   .rh-track .rh-walk-num { background:var(--color-pink); }
 }
+
+/* Example update log */
+.rh-log { margin-top:32px; padding:22px 24px; background:#fff; border:1px solid #e7e0e3; border-radius:14px; color:#201c22; }
+.rh-log-head { margin:0 0 14px; font-weight:800; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:#3a6360; display:flex; align-items:center; gap:10px; }
+.rh-log-head span { padding:3px 9px; border-radius:999px; background:#f7efd9; color:#7a5a14; font-size:.7rem; letter-spacing:.08em; }
+.rh-log ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.rh-log li { display:flex; gap:14px; align-items:flex-start; opacity:0; transform:translateX(-10px); transition:opacity .5s, transform .5s; transition-delay:calc(.3s + var(--i) * .6s); }
+.rh-log.is-visible li { opacity:1; transform:none; }
+.rh-log li b { display:block; font-size:1rem; }
+.rh-log li span:not(.rh-ping) { color:#4a4350; font-size:.95rem; }
+.rh-log .rh-ping { margin-top:6px; background:#c9a24b; }
+.rh-log .rh-ping::after { border-color:#c9a24b; }
+@media (prefers-reduced-motion: reduce) { .rh-log li { opacity:1 !important; transform:none !important; } }
