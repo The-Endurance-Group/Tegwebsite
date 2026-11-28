@@ -106,3 +106,15 @@
 .rh-page .rh-pending { border:2px dashed var(--gold); background:#fffdf6; }
 .rh-page .rh-pending blockquote { color:#7a5a14; border-top-color:rgba(201,162,75,.5); }
 .rh-page .rh-proof .go { margin-top:4px; }
+
+/* Home hero: individual or firm */
+.rh-page .rh-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:26px; }
+.rh-page .rh-paths .rh-who-label { grid-column:1 / -1; margin:0; }
+.rh-page .rh-path { display:flex; flex-direction:column; gap:4px; padding:16px 18px; border-radius:14px; border:1.5px solid rgba(201,162,75,.7); background:rgba(201,162,75,.12); color:#f6ecd0; text-decoration:none; transition:background .2s, color .2s, transform .2s; }
+.rh-page .rh-path b { font-family:Georgia,"Times New Roman",serif; font-size:1.2rem; color:#fff; }
+.rh-page .rh-path span { font-size:.92rem; line-height:1.4; }
+.rh-page .rh-path:hover, .rh-page .rh-path:focus-visible { background:var(--gold); color:var(--plum); transform:translateY(-2px); }
+.rh-page .rh-path:hover b, .rh-page .rh-path:focus-visible b { color:var(--plum); }
+.rh-page .rh-path-more { margin:12px 0 0; font-size:.92rem; color:#e9e1e6; }
+.rh-page .rh-path-more a { color:var(--gold); font-weight:700; }
+@media (max-width:640px) { .rh-page .rh-paths { grid-template-columns:1fr; } }
