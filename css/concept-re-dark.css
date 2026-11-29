@@ -169,3 +169,12 @@
 .rh-page .rh-teamstrip--show { display:flex !important; }
 .rh-page .rh-track--3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media (max-width:767px) { .rh-page .rh-track--3 { grid-template-columns:1fr; } }
+
+/* Meet your lead strip and expertise line (closing section) */
+.rh-page .rh-meetstrip { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 20px; margin:0 auto 26px; max-width:720px; text-align:left; }
+.rh-page .rh-teamstack--lg img { width:56px; height:56px; }
+.rh-page .rh-teamstack--lg img + img { margin-left:-14px; }
+.rh-page .rh-meetstrip p { margin:0; flex:1 1 260px; color:#f4eff2; font-size:1rem; }
+.rh-page .rh-meetstrip b { color:#fff; }
+.rh-page .rh-exp { margin:0 auto 22px; max-width:640px; color:#e9e1e6; font-size:.95rem; }
+@media (max-width:640px) { .rh-page .rh-meetstrip { justify-content:flex-start; text-align:left; } .rh-page .rh-exp { text-align:left; } }
