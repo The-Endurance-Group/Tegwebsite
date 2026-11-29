@@ -147,3 +147,11 @@
 .rh-page .section--alt .feature-card a.go, .rh-page .section--alt .feature-card a.feature-link { color:#a8446f; }
 .rh-page .rh-note a { color:#a8446f; }
 .rh-page .section--alt .rh-note a { color:var(--gold); }
+
+/* Home hero on phones: no side card, tidy logo rows */
+@media (max-width: 899px) {
+  .rh-page .rh-hero--lite .rh-hub { display:none; }
+  .rh-page .rh-proofstrip > span { flex-basis:100%; }
+  .rh-page .rh-proofstrip img.rh-logo-tall { order:2; }
+  .rh-page .rh-proofstrip img[alt="Realty ONE Group"] { order:3; }
+}
