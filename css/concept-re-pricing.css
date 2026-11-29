@@ -59,3 +59,7 @@
 .rh-page .rh-sessions b { display:block; font-size:1.05rem; }
 .rh-page .rh-sessions span:not(.rh-walk-num) { color:var(--plum-soft); font-size:.95rem; }
 @media (prefers-reduced-motion: reduce) { .rh-page .rh-sessions li { opacity:1 !important; transform:none !important; } }
+
+/* Proprietary tools note: quieter than the main list */
+.rh-page .rh-watch { margin:22px 0 0; padding:0 0 0 16px; border:0; border-left:3px solid var(--gold); border-radius:0; background:transparent; font-size:.95rem; }
+.rh-page .rh-watch b { color:#fff; }
