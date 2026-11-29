@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261120-chat">
-  <link rel="stylesheet" href="css/concept-re.css?v=20261130">
-  <link rel="stylesheet" href="css/concept-re-motion.css?v=20261201">
-  <link rel="stylesheet" href="css/concept-re-dark.css?v=20261201">
-  <link rel="stylesheet" href="css/concept-re-demos.css?v=20261201">
-  <link rel="stylesheet" href="css/concept-re-pricing.css?v=20261202">
+  <link rel="stylesheet" href="css/concept-re.css?v=20261204">
+  <link rel="stylesheet" href="css/concept-re-motion.css?v=20261204">
+  <link rel="stylesheet" href="css/concept-re-dark.css?v=20261204">
+  <link rel="stylesheet" href="css/concept-re-demos.css?v=20261204">
+  <link rel="stylesheet" href="css/concept-re-pricing.css?v=20261204">
 </head>
 <body class="rh-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,11 +35,11 @@
       <nav id="primary-nav" class="primary-nav" aria-label="Primary">
         <ul class="nav-list">
           <li class="rh-dd">
-            <a href="#program">Solutions</a>
+            <a href="real-estate-brokerages.html">Solutions</a>
             <ul class="rh-sub">
-              <li><a href="real-estate-commercial.html">Commercial real estate</a></li>
-              <li><a href="real-estate-brokerages.html">Brokerages</a></li>
-              <li><a href="ai-for-agents-and-brokers.html">Agents and brokers</a></li>
+              <li><a href="real-estate-brokerages.html">For a firm</a></li>
+              <li><a href="ai-for-agents-and-brokers.html">As an individual</a></li>
+              <li><a href="real-estate-commercial.html">Commercial deal work</a></li>
               <li><a href="managed-claude.html">Managed AI</a></li>
             </ul>
           </li>
@@ -61,10 +61,10 @@
       <div class="container">
         <span class="eyebrow">Pricing</span>
         <h1>Simple pricing.</h1>
-        <p class="lede">For residential and commercial real estate. Choose how you work with us. The first meeting is free.</p>
+        <p class="lede">For real estate professionals. Choose how you work with us. The first meeting is free.</p>
         <div class="rh-tabs" role="tablist" aria-label="How you work with us">
-          <button class="rh-tab" role="tab" id="tab-individual" aria-controls="panel-individual" aria-selected="true" data-cta="pricing-tab-individual">As an individual</button>
-          <button class="rh-tab" role="tab" id="tab-firm" aria-controls="panel-firm" aria-selected="false" data-cta="pricing-tab-firm">As a firm</button>
+          <button class="rh-tab" role="tab" id="tab-firm" aria-controls="panel-firm" aria-selected="true" data-cta="pricing-tab-firm">As a firm</button>
+          <button class="rh-tab" role="tab" id="tab-individual" aria-controls="panel-individual" aria-selected="false" data-cta="pricing-tab-individual">As an individual</button>
         </div>
       </div>
     </section>
@@ -72,10 +72,10 @@
     <section class="section rh-pricebody">
       <div class="container">
 
-        <div id="panel-individual" class="rh-panel" role="tabpanel" aria-labelledby="tab-individual">
+        <div id="panel-individual" class="rh-panel" role="tabpanel" aria-labelledby="tab-individual" hidden>
           <div class="rh-pcard2 reveal">
             <div class="rh-pcard2-main">
-              <span class="rh-pcard2-label">Your own AI, for an agent or broker, residential or commercial</span>
+              <span class="rh-pcard2-label">Your own AI, for one person</span>
               <strong class="rh-bignum">$998</strong>
               <span class="rh-pcard2-sub">Fixed and one time. Three sessions. A free first call, and you only pay if you build.</span>
             </div>
@@ -91,12 +91,12 @@
           </div>
         </div>
 
-        <div id="panel-firm" class="rh-panel" role="tabpanel" aria-labelledby="tab-firm" hidden>
+        <div id="panel-firm" class="rh-panel" role="tabpanel" aria-labelledby="tab-firm">
           <div class="rh-calc reveal">
             <div class="rh-calc-left">
-              <label class="rh-calc-label" for="brokers">Brokers or realtors in your firm: <b id="n-out">6</b></label>
+              <label class="rh-calc-label" for="brokers">People in your firm: <b id="n-out">6</b></label>
               <input id="brokers" class="rh-range" type="range" min="6" max="50" step="1" value="6" aria-describedby="min-note">
-              <p id="min-note" class="rh-calc-note">6 brokers or realtors minimum. <span id="big-note" hidden>50 or more? Book a call for a custom quote.</span></p>
+              <p id="min-note" class="rh-calc-note">6 people minimum. Each person who gets their own AI counts as one. <span id="big-note" hidden>50 or more? Book a call for a custom quote.</span></p>
               <div class="rh-totals">
                 <div class="rh-total"><span>Up front</span><strong id="up-out">$10,500</strong></div>
                 <div class="rh-total rh-total--m"><span>Then each month</span><strong id="mo-out">$1,500</strong></div>
@@ -114,10 +114,10 @@
               <ol class="rh-gets-list">
                 <li><b>Leadership.</b> A written AI policy and a platform suggestion before anyone is set up.</li>
                 <li><b>Training.</b> Live sessions, then videos and cheat sheets.</li>
-                <li><b>A custom AI for each broker or realtor.</b> Three sessions each: what they want, build, and review.</li>
+                <li><b>A custom AI for each person.</b> Three sessions each: what they want, build, and review.</li>
                 <li><b>Managed.</b> Fixes, small improvements, and updates as AI models change and add features. A monthly usage report.</li>
               </ol>
-              <p class="rh-watch"><b>Our own tools, where they fit.</b> TEG installs its proprietary tools for each broker or realtor who needs them, at no extra charge while you are on Managed. TEG Watch, which finds new leads, is one example. We build others often.</p>
+              <p class="rh-watch"><b>Our own tools, where they fit.</b> TEG installs its proprietary tools for each person who needs them, at no extra charge while you are on Managed. TEG Watch, which finds new leads, is one example. We build others often.</p>
             </div>
           </div>
           <p class="rh-note reveal">AI platform licenses are separate, about $20 to $30 per user per month. Custom work and extra training are quoted separately.</p>
@@ -160,9 +160,9 @@
         <div class="footer-col">
           <h4>Solutions</h4>
           <ul>
-            <li><a href="real-estate-commercial.html">Commercial real estate</a></li>
-            <li><a href="real-estate-brokerages.html">Brokerages</a></li>
-            <li><a href="ai-for-agents-and-brokers.html">Agents and brokers</a></li>
+            <li><a href="real-estate-brokerages.html">For a firm</a></li>
+            <li><a href="ai-for-agents-and-brokers.html">As an individual</a></li>
+            <li><a href="real-estate-commercial.html">Commercial deal work</a></li>
             <li><a href="managed-claude.html">Managed AI</a></li>
           </ul>
         </div>
@@ -200,8 +200,8 @@
   </footer>
 
   <script src="js/main.js?v=20260930" defer></script>
-  <script src="js/concept-re-motion.js?v=20261201" defer></script>
-  <script src="js/concept-re-pricing.js?v=20261201" defer></script>
+  <script src="js/concept-re-motion.js?v=20261204" defer></script>
+  <script src="js/concept-re-pricing.js?v=20261204" defer></script>
   <script>
     /* Conversion tracking hook: fires a Clarity event per CTA once the Clarity tag is installed at launch. */
     document.addEventListener('click', function (e) {

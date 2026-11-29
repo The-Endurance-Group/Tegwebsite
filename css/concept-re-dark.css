@@ -156,3 +156,5 @@
   .rh-page .rh-proofstrip img[alt="Realty ONE Group"] { order:3; }
 }
 .rh-page .rh-audience { margin-top:16px; }
+.rh-page .rh-pillar p { margin:0 0 12px; color:var(--plum-soft); font-size:.95rem; }
+.rh-page .rh-pillar { display:flex; flex-direction:column; }
