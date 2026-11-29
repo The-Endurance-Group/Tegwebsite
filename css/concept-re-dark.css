@@ -123,3 +123,6 @@
 .rh-page .rh-gets { list-style:none; margin:22px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 .rh-page .rh-gets li { padding:9px 16px 9px 38px; position:relative; border-radius:999px; border:1.5px solid rgba(201,162,75,.7); background:rgba(201,162,75,.12); color:#f6ecd0; font-weight:700; font-size:.92rem; }
 .rh-page .rh-gets li::before { content:"\2713"; position:absolute; left:10px; top:50%; transform:translateY(-50%); width:20px; height:20px; border-radius:50%; background:var(--gold); color:var(--plum); display:grid; place-items:center; font-size:.75rem; font-weight:800; }
+.rh-page .rh-proofstrip { gap:10px 12px; }
+.rh-page .rh-proofstrip img { height:22px; padding:6px 9px; }
+.rh-page .rh-proofstrip img.rh-logo-tall { height:34px; padding:4px 7px; }
