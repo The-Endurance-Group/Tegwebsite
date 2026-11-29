@@ -13,8 +13,9 @@
     try { history.replaceState(null, '', '#' + which); } catch (e) {}
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.id.replace('tab-', '')); }); });
-  show(location.hash === '#firm' ? 'firm' : 'individual');
-  window.addEventListener('hashchange', function () { if (location.hash === '#firm' || location.hash === '#individual') show(location.hash.slice(1)); });
+  show(location.hash === '#firm' || location.hash === '#commercial' ? 'firm' : 'individual');
+  if (location.hash === '#commercial') { setTimeout(function () { var el = document.getElementById('commercial'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300); }
+  window.addEventListener('hashchange', function () { if (location.hash === '#firm' || location.hash === '#individual') show(location.hash.slice(1)); else if (location.hash === '#commercial') show('firm'); });
 
   var range = document.getElementById('brokers');
   if (!range) return;
