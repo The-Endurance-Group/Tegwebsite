@@ -51,21 +51,3 @@
 @media (max-width:640px) { .rh-page .rh-example-row { grid-template-columns:1fr; } .rh-page .rh-totals { grid-template-columns:1fr; } .rh-page .rh-tab { padding:13px 18px; } }
 @media (prefers-reduced-motion: reduce) { .rh-page .rh-panel:not([hidden]), .rh-page .rh-bump { animation:none !important; } }
 .rh-page .rh-watch { color:#e9e1e6; }
-
-/* Custom commercial build */
-.rh-page .rh-build { margin-top:28px; display:grid; grid-template-columns:1fr 1.2fr; gap:20px 32px; align-items:start; padding:clamp(24px,4vw,36px); background:#fff; border:1px solid #e7e0e3; border-top:5px solid #3a6360; border-radius:18px; color:var(--plum); box-shadow:0 18px 40px -24px rgba(32,28,34,.35); }
-.rh-page .rh-build-main .rh-bignum { font-size:clamp(2.4rem,7vw,3.6rem); }
-.rh-page .rh-draft { font-style:normal; margin-left:8px; padding:3px 9px; border-radius:999px; background:var(--gold-tint); color:#7a5a14; font-size:.68rem; letter-spacing:.08em; }
-.rh-page .rh-build-list { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-.rh-page .rh-build-list li { display:grid; gap:2px; padding-left:16px; border-left:3px solid var(--gold); }
-.rh-page .rh-build-list b { font-size:1rem; }
-.rh-page .rh-build-list span { color:var(--plum-soft); font-size:.95rem; }
-.rh-page .rh-pay { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:16px 18px; border-radius:14px; background:var(--plum); color:#f4eff2; }
-.rh-page .rh-pay-step { display:flex; align-items:baseline; gap:8px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--gold); opacity:0; transform:translateY(8px); transition:opacity .5s,transform .5s; transition-delay:calc(.3s + var(--i) * .5s); }
-.rh-page .rh-build.is-visible .rh-pay-step { opacity:1; transform:none; }
-.rh-page .rh-pay-step b { font-family:Georgia,"Times New Roman",serif; font-size:1.3rem; color:#fff; }
-.rh-page .rh-pay-arrow { color:var(--gold); font-size:1.4rem; }
-.rh-page .rh-pay p { margin:0; flex:1 1 220px; font-size:.92rem; color:#e9e1e6; }
-.rh-page .rh-build > .btn { grid-column:1 / -1; justify-self:start; }
-@media (max-width:900px) { .rh-page .rh-build { grid-template-columns:1fr; } }
-@media (prefers-reduced-motion: reduce) { .rh-page .rh-pay-step { opacity:1 !important; transform:none !important; } }
