@@ -744,6 +744,11 @@ html { scroll-behavior: smooth; }
 .lab #offer .lead { margin-top: 14px; }
 .lab .bp-free { margin-top: 10px; font-weight: 700; color: #5c4410; background: var(--gold-tint); border-radius: 8px; padding: 8px 12px; font-size: .92rem; }
 @media (prefers-reduced-motion: reduce) { .lab .free-pill .dot, .lab .freebar { animation: none !important; } }
+/* Mobile hero: one message and one button. The free call is shown on the button and the card, and the terms sit in the offer section below. */
+@media (max-width: 899px) {
+  .lab .hero .free-pill, .lab .hero .lead, .lab .bp-card .btn, .lab .bp-card .bp-free, .lab .bp-card .bp-urgent { display: none; }
+  .lab .hero .m-only { margin-top: 18px; }
+}
 </style>
 <script type="text/javascript">
 window.addEventListener("load", function () {
@@ -811,7 +816,7 @@ fbq('track', 'PageView');
       <p class="sub-gold" data-v="sub">We build the AI that does the busywork for real estate professionals.</p>
       <p class="lead" data-v="lead">A real person builds it, installs it with you and makes sure it works.</p>
       <p class="free-pill"><span class="dot" aria-hidden="true"></span><span><b>Your first call is free.</b> 30 minutes, no obligation.</span></p>
-      <a class="btn btn-primary m-only" href="#book" data-cta="hero-book-mobile">Book your free build plan with Conor</a>
+      <a class="btn btn-primary m-only" href="#book" data-cta="hero-book-mobile">Book a free call with Conor</a>
       <div class="real-person" data-book><span class="team-stack"><img src="images/team/jim-sullivan-headshot.webp" alt="Jim Sullivan" width="46" height="46"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="46" height="46"><img src="images/team/maria-jose-pava.webp" alt="Maria Jose Pava" width="46" height="46"><img src="images/team/nolan-cary.webp" alt="Nolan Cary" width="46" height="46"><img src="images/team/simon.webp" alt="Simon Garcia" width="46" height="46"></span><span>A real person from our team on every call and every build. Never a bot.</span></div>
     </div>
     <div class="bp-card" data-book>
