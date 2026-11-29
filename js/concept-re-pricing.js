@@ -13,7 +13,7 @@
     try { history.replaceState(null, '', '#' + which); } catch (e) {}
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.id.replace('tab-', '')); }); });
-  show(location.hash === '#firm' ? 'firm' : 'individual');
+  show(location.hash === '#individual' ? 'individual' : 'firm');
   window.addEventListener('hashchange', function () { if (location.hash === '#firm' || location.hash === '#individual') show(location.hash.slice(1)); });
 
   var range = document.getElementById('brokers');
@@ -39,7 +39,7 @@
     cur.up = up; cur.mo = mo;
     els.big.hidden = n < 50;
     bump(els.n);
-    range.setAttribute('aria-valuetext', n + ' brokers, ' + fmt(up) + ' up front, then ' + fmt(mo) + ' a month');
+    range.setAttribute('aria-valuetext', n + ' people, ' + fmt(up) + ' up front, then ' + fmt(mo) + ' a month');
   }
   range.addEventListener('input', update);
   update();
