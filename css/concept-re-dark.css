@@ -165,3 +165,7 @@
 .rh-page .rh-teamstack img { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); background:var(--plum); }
 .rh-page .rh-teamstack img + img { margin-left:-12px; }
 @media (max-width: 899px) { .rh-page .rh-teamstrip { display:none; } }
+
+.rh-page .rh-teamstrip--show { display:flex !important; }
+.rh-page .rh-track--3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:767px) { .rh-page .rh-track--3 { grid-template-columns:1fr; } }
