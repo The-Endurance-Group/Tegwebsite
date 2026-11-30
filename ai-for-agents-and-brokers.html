@@ -1152,35 +1152,6 @@ fbq('track', 'PageView');
   <!-- END SHARED FOOTER -->
 
 <script>
-(function () {
-  "use strict";
-  var V = {
-    agents: {
-      eyebrow: "Done-for-you AI for real estate agents",
-      h1: "We build your AI assistant and set it up with you.",
-      sub: "It handles your listing checklists, follow-up and marketing, so you close more and work less."
-    },
-    brokers: {
-      eyebrow: "Done-for-you AI for brokers and office managers",
-      h1: "We build your AI assistant and set it up with you.",
-      sub: "It handles recruiting, onboarding and retention, so your agents close more and you work less."
-    }
-  };
-  var f = "";
-  try { f = String(new URLSearchParams(location.search).get("for") || "").toLowerCase(); } catch (e) {}
-  if (f === "broker") f = "brokers";
-  if (f === "agent") f = "agents";
-  var v = V[f];
-  if (!v) return;
-  document.querySelectorAll("[data-v]").forEach(function (el) {
-    var k = el.getAttribute("data-v");
-    if (v[k]) el.textContent = v[k];
-  });
-  document.documentElement.classList.add("for-" + f);
-  var a = document.getElementById("audience"); if (a) a.value = f;
-})();
-</script>
-<script>
 /* Load the HubSpot calendar only when the visitor nears it (or clicks a #book link),
    so it doesn't slow the first screen for ad traffic. */
 (function () {
