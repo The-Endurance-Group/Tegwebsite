@@ -675,8 +675,8 @@
   .lab .bp-card li { padding: 7px 0 7px 28px; font-size: .95rem; }
   .lab .bp-fine { margin-top: 8px; }
 }
-.lab .hero-steps { list-style: none; counter-reset: hs; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; max-width: 34em; }
-.lab .hero-steps li { counter-increment: hs; position: relative; padding-left: 42px; color: #e9e1e6; font-size: .98rem; line-height: 1.4; }
+.lab .hero-steps { list-style: none; counter-reset: hs; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; max-width: 34em; }
+.lab .hero-steps li { counter-increment: hs; position: relative; padding-left: 42px; color: #fff; font-size: 1rem; line-height: 1.4; font-weight: 500; }
 .lab .hero-steps li::before { content: counter(hs); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--plum); display: grid; place-items: center; font: 800 .85rem var(--font-head); }
 .lab .hero-steps b { color: #fff; }
 .lab .real-person { display: flex; align-items: center; gap: 12px; margin-top: 22px; color: #e9e1e6; font-weight: 600; font-size: .95rem; }
@@ -816,18 +816,16 @@ fbq('track', 'PageView');
   <div class="container hero-grid">
     <div>
       <p class="eyebrow" data-v="eyebrow">Premium, white-glove AI for agents and brokers</p>
-      <h1 data-v="h1">Close more. Work less.</h1>
-      <p class="sub-gold" data-v="sub">We build the AI that does the busywork for real estate professionals.</p>
-      <p class="lead" data-v="lead">A real person from our team works with you from the first call to the follow-up. You are never handed a file and left to figure it out.</p>
+      <h1 data-v="h1">AI, with a real person beside you.</h1>
+      <p class="sub-gold" data-v="sub">We learn what you need, build it, and set it up with you.</p>
       <ol class="hero-steps">
-        <li><b>We meet one on one.</b> You tell us what you want AI to do.</li>
-        <li><b>We suggest ideas.</b> Based on what we have built for others.</li>
-        <li><b>We build it and install it with you.</b> We set it up together, not just send a file.</li>
-        <li><b>We meet again a week later.</b> To make sure it works and make edits as needed.</li>
+        <li>We meet one on one to learn what you want AI to do</li>
+        <li>We suggest ideas based on what we have built for others</li>
+        <li>We build it and install it with you</li>
+        <li>We meet a week later to make sure it works</li>
       </ol>
-      <p class="free-pill"><span class="dot" aria-hidden="true"></span><span><b>Your first call is free.</b> 30 minutes, no obligation.</span></p>
       <a class="btn btn-primary m-only" href="#book" data-cta="hero-book-mobile">Book a free call with Conor</a>
-      <div class="real-person" data-book><span class="team-stack"><img src="images/team/jim-sullivan-headshot.webp" alt="Jim Sullivan" width="46" height="46"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="46" height="46"><img src="images/team/maria-jose-pava.webp" alt="Maria Jose Pava" width="46" height="46"><img src="images/team/nolan-cary.webp" alt="Nolan Cary" width="46" height="46"><img src="images/team/simon.webp" alt="Simon Garcia" width="46" height="46"></span><span>A real person from our team on every call and every build. Never a bot.</span></div>
+      <div class="real-person" data-book><span class="team-stack"><img src="images/team/jim-sullivan-headshot.webp" alt="Jim Sullivan" width="46" height="46"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="46" height="46"><img src="images/team/maria-jose-pava.webp" alt="Maria Jose Pava" width="46" height="46"><img src="images/team/nolan-cary.webp" alt="Nolan Cary" width="46" height="46"><img src="images/team/simon.webp" alt="Simon Garcia" width="46" height="46"></span><span>A real person on every call and every build.</span></div>
     </div>
     <div class="bp-card" data-book>
       <div class="bp-head"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="52" height="52" loading="lazy"><p class="bp-label">Free 30-minute call with Conor</p></div>
@@ -1162,15 +1160,13 @@ fbq('track', 'PageView');
   var V = {
     agents: {
       eyebrow: "Premium, white-glove AI for real estate agents",
-      h1: "More listings. Less admin.",
-      sub: "We build the AI that runs your deals.",
-      lead: "Checklists, marketing and follow-up, handled. A real person from our team works with you from the first call to the follow-up. You are never handed a file and left to figure it out."
+      h1: "AI for your deals, with a real person beside you.",
+      sub: "We learn what you need, build it, and set it up with you."
     },
     brokers: {
       eyebrow: "Premium, white-glove AI for brokers and office managers",
-      h1: "Recruit more agents. Keep the ones you have.",
-      sub: "We build the AI that does it.",
-      lead: "Recruiting, onboarding and retention, handled. A real person from our team works with you from the first call to the follow-up. You are never handed a file and left to figure it out."
+      h1: "AI for your brokerage, with a real person beside you.",
+      sub: "We learn what you need, build it, and set it up with you."
     }
   };
   var f = "";
