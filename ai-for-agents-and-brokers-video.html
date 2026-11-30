@@ -761,15 +761,16 @@ html.gated, html.gated body { overflow: hidden; height: 100%; }
 #vgate.done { opacity: 0; pointer-events: none; }
 #vgate .vg-eyebrow { margin: 0; color: #c9a24b; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 #vgate h1 { color: #fff !important; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1.2; }
-#vgate .vg-wrap { position: relative; height: min(68vh, 640px); aspect-ratio: 9 / 16; max-width: 92vw; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+#vgate .vg-wrap { position: relative; height: min(58vh, 600px); aspect-ratio: 9 / 16; max-width: 92vw; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
 #vgate video { width: 100%; height: 100%; object-fit: cover; display: block; }
 #vgate .vg-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: #a8446f; color: #fff; font-size: 2rem; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(168,68,111,.3); }
 #vgate .vg-play[hidden] { display: none; }
-#vgate .vg-bar { width: min(68vh, 640px); max-width: 92vw; height: 6px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+#vgate .vg-bar { width: min(58vh, 600px); max-width: 92vw; height: 6px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
 #vgate .vg-bar i { display: block; height: 100%; width: 0; background: #c9a24b; transition: width .25s linear; }
 #vgate .vg-note { margin: 0; color: #cbbfc8; font-size: .92rem; }
+#vgate .vg-book { margin: 2px 0 0; }
 #vgate .vg-skip { color: #cbbfc8; font-size: .9rem; text-decoration: underline; }
-@media (max-height: 640px) { #vgate .vg-wrap { height: 56vh; } }
+@media (max-height: 640px) { #vgate .vg-wrap { height: 44vh; } }
 </style>
 <script type="text/javascript">
 window.addEventListener("load", function () {
@@ -806,7 +807,8 @@ fbq('track', 'PageView');
       <button class="vg-play" id="vg-play" type="button" aria-label="Play video">&#9654;</button>
     </div>
     <div class="vg-bar" aria-hidden="true"><i id="vg-prog"></i></div>
-    <p class="vg-note" id="vg-note">Tap play. The full page opens when the video ends.</p>
+    <p class="vg-note" id="vg-note">Tap play. The full page opens when the video ends, or book now.</p>
+    <a class="btn btn-primary vg-book" id="vg-book" href="#book">Book your free build plan with Conor</a>
     <a class="vg-skip" id="vg-skip" href="#" hidden>Video not loading? Continue to the page</a>
   </div>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1101,25 +1103,32 @@ fbq('track', 'PageView');
   var prog = document.getElementById("vg-prog"), note = document.getElementById("vg-note"), skip = document.getElementById("vg-skip");
   if (!gate || !v) { root.classList.remove("gated"); return; }
   var max = 0, unlocked = false;
-  function unlock() {
+  function unlock(toBook) {
     if (unlocked) return; unlocked = true;
     try { if (window.fbq) fbq("trackCustom", "VideoGateComplete"); } catch (e) {}
     root.classList.remove("gated");
     gate.classList.add("done");
-    window.scrollTo(0, 0);
+    if (toBook) {
+      try { if (window.tegLoadBook) tegLoadBook(); } catch (e) {}
+      var b = document.getElementById("book"); if (b) b.scrollIntoView();
+    } else { window.scrollTo(0, 0); }
     setTimeout(function () { gate.style.display = "none"; }, 700);
   }
   play.addEventListener("click", function () { v.play(); });
-  v.addEventListener("play", function () { play.hidden = true; note.textContent = "Keep watching. The page opens when the video ends."; });
+  v.addEventListener("play", function () { play.hidden = true; note.textContent = "Keep watching, or book any time."; });
   v.addEventListener("pause", function () { if (!v.ended) { play.hidden = false; } });
   v.addEventListener("timeupdate", function () {
     if (!v.seeking && v.currentTime > max) max = v.currentTime;
     if (v.duration) prog.style.width = Math.min(100, max / v.duration * 100) + "%";
   });
   v.addEventListener("seeking", function () { if (v.currentTime > max + 0.75) v.currentTime = max; });
-  v.addEventListener("ended", unlock);
+  v.addEventListener("ended", function () { unlock(false); });
+  document.getElementById("vg-book").addEventListener("click", function (e) {
+    e.preventDefault(); try { if (window.fbq) fbq("trackCustom", "VideoGateBookClick"); } catch (x) {}
+    v.pause(); unlock(true);
+  });
   v.addEventListener("error", function () { skip.hidden = false; note.textContent = "The video could not load."; });
-  skip.addEventListener("click", function (e) { e.preventDefault(); unlock(); });
+  skip.addEventListener("click", function (e) { e.preventDefault(); unlock(false); });
 })();
 </script>
 <script>
