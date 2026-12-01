@@ -178,3 +178,7 @@
 .rh-page .rh-meetstrip b { color:#fff; }
 .rh-page .rh-exp { margin:0 auto 22px; max-width:640px; color:#e9e1e6; font-size:.95rem; }
 @media (max-width:640px) { .rh-page .rh-meetstrip { justify-content:flex-start; text-align:left; } .rh-page .rh-exp { text-align:left; } }
+
+.rh-page .rh-proof-tag { margin:0; font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#3a6360; }
+.rh-page .rh-pillar p { margin:0; color:var(--plum-soft); font-size:.95rem; }
+.rh-page .rh-pillar h3 { margin:0 0 8px; }
