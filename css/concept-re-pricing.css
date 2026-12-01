@@ -63,3 +63,20 @@
 /* Proprietary tools note: quieter than the main list */
 .rh-page .rh-watch { margin:22px 0 0; padding:0 0 0 16px; border:0; border-left:3px solid var(--gold); border-radius:0; background:transparent; font-size:.95rem; }
 .rh-page .rh-watch b { color:#fff; }
+
+/* How it works: firm steps, comparison, hours back */
+.rh-page .rh-three { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.rh-page .rh-three .rh-two-card p { margin:0; color:var(--plum-soft); }
+.rh-page .rh-bignum--sm { font-size:clamp(1.9rem,5vw,2.6rem); }
+.rh-page .rh-vs2 { margin-top:36px; padding:22px 24px; background:#fff; border:1px solid #e7e0e3; border-radius:14px; color:var(--plum); }
+.rh-page .rh-vs2-row { display:grid; grid-template-columns:.7fr 1fr 1.2fr; gap:14px; padding:10px 0; border-top:1px solid #efe9ec; align-items:baseline; font-size:.95rem; }
+.rh-page .rh-vs2-head { border-top:0; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:#3a6360; }
+.rh-page .rh-vs2-row span { font-weight:800; }
+.rh-page .rh-vs2-row i { font-style:normal; color:var(--plum-soft); }
+.rh-page .rh-vs2-row em { font-style:normal; font-weight:700; color:#a8446f; }
+.rh-page .rh-hours { margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; padding:20px 24px; border-radius:14px; background:var(--gold-tint); border:1px solid var(--gold); color:var(--plum); }
+.rh-page .rh-hours strong { display:block; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.2rem,6vw,3.2rem); line-height:1; color:#5c4410; }
+.rh-page .rh-hours span { font-weight:700; color:#5c4410; }
+.rh-page .rh-hours p { margin:0; flex:1 1 260px; color:var(--plum-soft); }
+@media (max-width:900px) { .rh-page .rh-three { grid-template-columns:1fr; } }
+@media (max-width:640px) { .rh-page .rh-vs2-row { grid-template-columns:1fr; gap:2px; } .rh-page .rh-vs2-head { display:none; } }

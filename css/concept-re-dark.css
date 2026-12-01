@@ -178,3 +178,12 @@
 .rh-page .rh-meetstrip b { color:#fff; }
 .rh-page .rh-exp { margin:0 auto 22px; max-width:640px; color:#e9e1e6; font-size:.95rem; }
 @media (max-width:640px) { .rh-page .rh-meetstrip { justify-content:flex-start; text-align:left; } .rh-page .rh-exp { text-align:left; } }
+
+.rh-page .rh-proof-tag { margin:0; font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#3a6360; }
+.rh-page .rh-pillar p { margin:0; color:var(--plum-soft); font-size:.95rem; }
+.rh-page .rh-pillar h3 { margin:0 0 8px; }
+
+/* Faces on phones, people quote */
+@media (max-width: 899px) { .rh-page .rh-teamstrip { display:flex; margin-top:14px; font-size:.9rem; } }
+.rh-page .rh-pq { margin:0 auto 26px; max-width:680px; padding:0; border:0; color:#f4eff2; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.05rem,2.6vw,1.3rem); line-height:1.45; text-align:center; }
+.rh-page .rh-pq cite { display:block; margin-top:10px; font-family:var(--font-body,inherit); font-style:normal; font-size:.85rem; font-weight:700; color:var(--gold); letter-spacing:.06em; }
