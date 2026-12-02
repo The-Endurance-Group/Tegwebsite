@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Claude is now on Apple Watch: what the new app does and what your team needs to know",
+    "slug": "claude-apple-watch-app",
+    "url": "https://www.theendurancegroup.com/blog/claude-apple-watch-app.html",
+    "path": "manual-request",
+    "angle_summary": "Anthropic's voice-first Claude Apple Watch app launched Dec 1, 2026: what it is, requirements (watchOS 26, paired iPhone), calendar/reminders/location access, TEG suggestions for business use, and what it does not replace.",
+    "deploy_verified": false,
+    "related_post_updated": "claude-unanswered-imessage-daily-review.html"
+  },
+  {
     "date": "2026-11-29",
     "title": "Small Business AI Adoption: Why the Smallest Companies Are Furthest Behind",
     "slug": "small-business-ai-adoption",
