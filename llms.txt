@@ -51,6 +51,7 @@ TEG offers a fixed-price, done-for-you AI setup for $998 (US dollars, one time, 
 ## Blog
 
 - [Blog index](https://www.theendurancegroup.com/blog.html): Guides on AI automation, strategy, and client engagement, organized by solution and by industry.
+- [How to Find Leads With Buying Intent Using Claude](https://www.theendurancegroup.com/blog/find-leads-with-buying-intent-claude.html): Intent leads are people showing a sign they need what you sell. See how TEG finds them from hiring posts, site visits and public asks on X using Claude.
 - [Claude is now on Apple Watch: what the new app does and what your team needs to know](https://www.theendurancegroup.com/blog/claude-apple-watch-app.html)
 - [Small Business AI Adoption: Why the Smallest Companies Are Furthest Behind](https://www.theendurancegroup.com/blog/small-business-ai-adoption.html): Only 25% of solo leaders are piloting or beyond with AI, versus 51% at companies of 1,001+. What 9,836 leaders told The AI Report and the one-task first step we recommend.
 - [How to Automate Business Introductions With Claude](https://www.theendurancegroup.com/blog/automate-business-introductions-with-claude.html): Claude reviews your calendar, researches who you met, checks email for existing ties and drafts one introduction in Gmail. Here is how our Weekly Intro Matchmaker skill works.

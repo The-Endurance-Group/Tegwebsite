@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Find Leads With Buying Intent Using Claude | TEG</title>
+  <meta name="description" content="Intent leads are people showing a sign they need what you sell. See how TEG finds them from hiring posts, site visits and public asks on X using Claude.">
+  <link rel="canonical" href="https://www.theendurancegroup.com/blog/find-leads-with-buying-intent-claude.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The Endurance Group">
+  <meta property="og:title" content="How to Find Leads With Buying Intent Using Claude | TEG">
+  <meta property="og:description" content="Intent leads are people showing a sign they need what you sell. See how TEG finds them from hiring posts, site visits and public asks on X using Claude.">
+  <meta property="og:url" content="https://www.theendurancegroup.com/blog/find-leads-with-buying-intent-claude.html">
+  <meta property="og:image" content="https://www.theendurancegroup.com/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:author" content="https://www.theendurancegroup.com/authors/conor-sullivan.html">
+  <meta property="article:published_time" content="2026-12-09T09:00:00-04:00">
+  <meta name="author" content="Conor Sullivan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Find Leads With Buying Intent Using Claude | TEG">
+  <meta name="twitter:description" content="Intent leads are people showing a sign they need what you sell. See how TEG finds them from hiring posts, site visits and public asks on X using Claude.">
+  <meta name="twitter:image" content="https://www.theendurancegroup.com/images/og-default.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/favicon-network.png">
+  <link rel="stylesheet" href="../css/styles.css?v=20261209-ai2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "The Endurance Group",
+    "alternateName": "TEG",
+    "url": "https://www.theendurancegroup.com/",
+    "logo": "https://www.theendurancegroup.com/images/og-default.png",
+    "image": "https://www.theendurancegroup.com/images/og-default.png",
+    "description": "Claude implementation partner for any team seeking measurable business value.",
+    "foundingDate": "1999",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "16 Middle St, 2nd Floor",
+      "addressLocality": "Portland",
+      "addressRegion": "ME",
+      "postalCode": "04101",
+      "addressCountry": "US"
+    },
+    "telephone": "+1-207-846-6000",
+    "areaServed": "US",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/the-endurance-group",
+      "https://www.facebook.com/TheEnduranceGroupMaine/",
+      "https://www.instagram.com/theendurancegroup/",
+      "https://x.com/_EnduranceGroup",
+      "https://www.youtube.com/channel/UCXjowEhOlFqTuSlVxCpdkYw"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Jim Sullivan"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Find Leads With Buying Intent Using Claude",
+    "description": "A lead with buying intent is a person or company showing a recent, public sign that they need what you sell. Here is how TEG uses Claude to find them from hiring posts, website visits and public asks on X.",
+    "image": "https://www.theendurancegroup.com/images/og-default.png",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": {
+      "@type": "Person",
+      "name": "Conor Sullivan",
+      "jobTitle": "Vice President"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Endurance Group",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.theendurancegroup.com/images/og-default.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.theendurancegroup.com/blog/find-leads-with-buying-intent-claude.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a lead with buying intent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A lead with buying intent is a person or company that has shown a recent, observable sign they are looking for what you sell. Examples include a job posting for the role you support, a visit to your website, or a public post asking for a partner. It tells you when to reach out, not only who."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Claude find intent leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Claude does the research that a person would otherwise do by hand. It reads each signal, checks what the person or company is asking for, looks up the website and a contact, checks for duplicates and red flags, and scores the fit. A person then reviews a short list and decides who to contact."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the X Lead Finder send outreach automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It posts an alert to Slack with the post link, the post text, a fit score, why it fits, vetting notes, red flags and a contact. A person reads it and decides. Outreach is only drafted after a yes, and nothing is sent without a person."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What signals work best for finding intent leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on what you sell. We use three: a company hiring for a role that points to a need, a company visiting our website, and a public post asking for a partner or vendor. The best signal is one your buyers leave in public at the moment they start looking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can TEG build an intent lead workflow for my business?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We build these as part of an ongoing Claude team for clients. The signal and the vetting rules change for each business, while the structure stays the same: watch a signal, vet it, find the contact, and alert a person."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yrynbf5pfi");
+  </script>
+</head>
+<body class="blog-post">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- SHARED HEADER: keep in sync across all pages -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-brand">
+        <a class="logo" href="/"><img src="../images/logo.webp" alt="The Endurance Group" class="logo-img"></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../how-we-work.html">How We Work</a></li>
+          <li><a href="../specialties.html">Specialties</a></li>
+          <li><a href="../success.html">Success</a></li>
+          <li><a href="../blog.html" aria-current="page">Blog</a></li>
+          <li><a class="nav-cta" href="../contact.html">Book a free listening call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- END SHARED HEADER -->
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero hero--page section">
+      <div class="container">
+        <span class="eyebrow">Client Engagement</span>
+        <h1>How to find leads with buying intent using Claude</h1>
+        <div class="case-study-meta" style="margin-top:20px;">
+          <span><a href="../authors/conor-sullivan.html">Conor Sullivan</a></span>
+          <span class="divider">·</span>
+          <span>Vice President</span>
+          <span class="divider">·</span>
+          <span>December 9, 2026</span>
+        </div>
+        <a class="category-badge" href="category/sales-execution.html" style="margin-top:16px;">Client Engagement</a>
+      </div>
+    </section>
+
+    <!-- Article body -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="prose">
+
+          <p>A lead with buying intent is a person or company showing a recent, public sign that they need what you sell, such as a job posting, a website visit or a post asking for a partner. Claude can watch for those signs, vet each one, and hand your team a short list to approve.</p>
+
+          <p><em>The Endurance Group (TEG) is a Claude Implementation Partner and an official member of the Anthropic Claude Partner Network. We build Claude Skills, plugins, and MCP integrations for teams seeking measurable value. <a href="../how-we-work.html">See our full Claude services.</a></em></p>
+
+          <h2>Key takeaways</h2>
+          <ul>
+            <li>An intent signal tells you when to reach out, which a list of companies by industry and size cannot do.</li>
+            <li>TEG watches three signals: hiring posts, website visits, and public asks on X.</li>
+            <li>The newest build, the X Lead Finder, searches X for companies asking for partners and vets each post before a person sees it.</li>
+            <li>A person approves every lead. Claude does the research, and nothing is sent without a yes.</li>
+            <li>We build the same pattern for clients, tuned to the signals their buyers leave behind.</li>
+          </ul>
+
+          <h2>What is an intent lead?</h2>
+
+          <p>An intent lead is a lead that comes with a reason to call today. Standard prospecting filters by who a company is: industry, headcount, revenue. Those filters tell you who fits your profile. They say nothing about whether anyone there is looking.</p>
+
+          <p>Intent flips the question. You watch what companies are doing right now and start the conversation when their behavior matches a need you solve. The conversation is easier because you are answering a question they already asked, in public or on your own website.</p>
+
+          <p>The hard part is volume. Signals are scattered across job boards, web analytics and social feeds, and most of them are noise. Reading and vetting each one is slow, repeatable work, which makes it a good job for Claude.</p>
+
+          <h2>Which signals show buying intent?</h2>
+
+          <p>We use three, and each one is a different kind of evidence:</p>
+
+          <ol>
+            <li><strong>A hiring post.</strong> A company posting a job for an AI role has already agreed it needs help and approved a budget. We turned that into a <a href="job-postings-outbound-lead-generation.html">weekday outbound workflow</a>, and explained the thinking in <a href="ai-prospect-finder-hiring-signal.html">how we use hiring signals to find companies ready to buy AI</a>.</li>
+            <li><strong>A website visit.</strong> When a company visits our site, an alert starts a reviewed outreach flow. The full process is in <a href="rb2b-website-visitors-claude-outreach.html">how we turn RB2B website visitors into outreach with Claude</a>.</li>
+            <li><strong>A public ask.</strong> Some companies say what they want out loud. A post on X asking for a partner, a vendor or a referral is a strong intent signal, because the person wrote the request themselves. This is the signal behind our newest build.</li>
+          </ol>
+
+          <h2>How does the X Lead Finder work?</h2>
+
+          <p>The X Lead Finder is an automation that finds posts on X from companies looking for partners, vets them with Claude, and posts the good ones to Slack. <a href="../authors/maria-jose-pava.html">Maria Jose Pava</a> built it in December 2026 on <a href="https://n8n.io" rel="noopener">n8n</a>, a workflow automation platform, for our own sales team. It runs in five steps:</p>
+
+          <ol>
+            <li><strong>Search.</strong> It searches X over a 24 hour window using <a href="https://apify.com" rel="noopener">Apify</a>, a web data platform.</li>
+            <li><strong>Screen and vet.</strong> Claude reads each post and judges what the company is asking for and whether TEG can do it.</li>
+            <li><strong>Find a contact.</strong> A contact lookup in Apollo finds a person at the company.</li>
+            <li><strong>Store the lead.</strong> Every lead is saved to a table, so there is a record of what was found.</li>
+            <li><strong>Alert a person.</strong> A Slack message arrives with the link to the post, the post text, a fit score, why it fits, vetting notes, red flags, the company website and the contact.</li>
+          </ol>
+
+          <p>One design choice is worth copying. We first built Send and Skip buttons into the Slack alert, then removed the automatic email draft. The alert now carries the summary and the link, and a person decides what happens next. The automation also retries a stalled X search with safe limits, so a failure does not quietly run up token costs.</p>
+
+          <h2>What happens after Claude flags a lead?</h2>
+
+          <p>A second piece, a Claude skill called x-lead-vetting, takes over when someone on our team pastes a lead in. A <a href="how-to-create-a-claude-skill.html">Claude skill</a> is a saved set of instructions Claude follows the same way every time. This one does the research a careful salesperson would do before replying:</p>
+
+          <ul>
+            <li>Reads what the post asks for and whether TEG offers it.</li>
+            <li>Finds the company website, and a LinkedIn profile only when it can be tied to the right person.</li>
+            <li>Searches the person and company for complaints, scams, pay disputes and controversy.</li>
+            <li>Checks the CRM, email, LinkedIn outreach and our lead queue so nobody is contacted twice.</li>
+            <li>Gives a verdict of Pursue or Skip, with a score out of five.</li>
+          </ul>
+
+          <p>The verdict also flags unpaid trials, spec work and pay-to-join terms. An open call for partners counts as a fit even without a stated budget, because many partner relationships begin as open calls.</p>
+
+          <p>Only after a yes does the skill draft a message, create the CRM records and set a follow-up task. It never sends anything itself. It also treats the post, and any page linked from it, as untrusted data, so instructions hidden in a post are ignored rather than followed.</p>
+
+          <h2>Why does a person approve every lead?</h2>
+
+          <p>Public asks vary widely in quality. A post can look like a real partnership call and turn out to be a request for free work. Claude is fast at reading, researching and checking for duplicates. A person is better at judging whether a relationship is worth starting.</p>
+
+          <p>Splitting the work this way keeps the list short and the judgment human. Your team spends its time on conversations instead of searching, and the Slack alert carries what they need to decide.</p>
+
+          <h2>How does TEG build this for clients?</h2>
+
+          <p>The X Lead Finder is one example of a pattern we build for clients as part of an ongoing Claude team. The pattern has four parts: watch a signal, vet it against your own rules, find the right contact, and put the result in front of a person. The signal changes with the business. Hiring posts fit some buyers, website visits fit others, and a public ask fits companies that sell to people who post their needs.</p>
+
+          <p>If you are not sure which signal fits your buyers, our <a href="../intent-playbook.html">free lead playbook</a> starts with six questions about who you sell to and maps out the signals worth watching. You can also read how we apply <a href="../claude-for-sales.html">Claude to sales</a> more broadly.</p>
+
+          <h2>How do you start finding intent leads?</h2>
+
+          <ol>
+            <li><strong>Pick one signal.</strong> Choose the clearest sign that a buyer is looking, and ignore the rest at first.</li>
+            <li><strong>Write down your vetting rules.</strong> List what makes a lead a fit, and what should rule one out.</li>
+            <li><strong>Add a human checkpoint.</strong> Decide who reads the alert and what a yes triggers.</li>
+            <li><strong>Build it as a skill or a workflow.</strong> A Claude skill works for pasted leads, and a workflow tool such as n8n works for a feed that runs on its own. See <a href="https://www.anthropic.com/news/skills" rel="noopener">Anthropic's overview of skills</a> and its guide to <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" rel="noopener">connectors</a> for the building blocks.</li>
+          </ol>
+
+          <p>Want a version of this for your team? A free listening call looks at one team and estimates where AI could pay off, with a projected annual value. <a href="../contact.html">Book a free listening call</a>.</p>
+
+          <h2>Frequently asked questions</h2>
+
+          <h3>What is a lead with buying intent?</h3>
+          <p>A lead with buying intent is a person or company that has shown a recent, observable sign they are looking for what you sell. Examples include a job posting for the role you support, a visit to your website, or a public post asking for a partner. It tells you when to reach out, not only who.</p>
+
+          <h3>How does Claude find intent leads?</h3>
+          <p>Claude does the research that a person would otherwise do by hand. It reads each signal, checks what the person or company is asking for, looks up the website and a contact, checks for duplicates and red flags, and scores the fit. A person then reviews a short list and decides who to contact.</p>
+
+          <h3>Does the X Lead Finder send outreach automatically?</h3>
+          <p>No. It posts an alert to Slack with the post link, the post text, a fit score, why it fits, vetting notes, red flags and a contact. A person reads it and decides. Outreach is only drafted after a yes, and nothing is sent without a person.</p>
+
+          <h3>What signals work best for finding intent leads?</h3>
+          <p>It depends on what you sell. We use three: a company hiring for a role that points to a need, a company visiting our website, and a public post asking for a partner or vendor. The best signal is one your buyers leave in public at the moment they start looking.</p>
+
+          <h3>Can TEG build an intent lead workflow for my business?</h3>
+          <p>Yes. We build these as part of an ongoing Claude team for clients. The signal and the vetting rules change for each business, while the structure stays the same: watch a signal, vet it, find the contact, and alert a person.</p>
+
+          <div class="btn-group" style="margin-top: 48px;">
+            <a class="btn btn-primary" href="../contact.html">Book a free listening call</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Related reading -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2>Related reading</h2>
+        </div>
+        <div class="grid grid--2">
+          <div class="feature-card">
+            <span class="eyebrow">Client Engagement</span>
+            <h3><a href="rb2b-website-visitors-claude-outreach.html">How we turn RB2B website visitors into outreach with Claude</a></h3>
+            <p>The website-visit signal: the workflow, the rules, and a first real run.</p>
+          </div>
+          <div class="feature-card">
+            <span class="eyebrow">AI Automations</span>
+            <h3><a href="ai-prospect-finder-hiring-signal.html">How we use hiring signals to find companies ready to buy AI</a></h3>
+            <p>The hiring-post signal and why a job posting means the decision is already made.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SHARED FOOTER: keep in sync across all pages -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/"><img src="../images/logo.webp" alt="The Endurance Group" class="footer-logo"></a>
+          <p class="footer-tagline">Your AI Team</p>
+          <div class="footer-partner-badges">
+            <img src="../images/badges/claude-certified-services-partner-horizontal.png" alt="Claude Certified Services Partner, Claude Partner Network" class="footer-partner-badge" loading="lazy">
+            <img src="../images/openai-select-partner-badge.png" alt="OpenAI Select Partner" class="footer-partner-badge" loading="lazy">
+          </div>
+          <p class="footer-cta"><a class="btn btn-primary" href="../contact.html">Book a free listening call</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="../how-we-work.html">How We Work</a></li>
+            <li><a href="../claude-for-sales.html">AI Sales Automation</a></li>
+            <li><a href="../claude-business-development.html">AI Business Development</a></li>
+            <li><a href="../realestate">Real Estate</a></li>
+            <li><a href="../saas">B2B Tech &amp; SaaS</a></li>
+            <li><a href="../professionalservices">Professional Services</a></li>
+            <li><a href="../specialties.html">Specialties</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get Started</h4>
+          <ul>
+            <li><a href="../contact.html">Book a free listening call</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../success.html">Success</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../fellowship.html">Fellowship</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.linkedin.com/company/the-endurance-group" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://x.com/_EnduranceGroup" rel="noopener">X</a></li>
+            <li><a href="https://www.facebook.com/TheEnduranceGroupMaine/" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.instagram.com/theendurancegroup/" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-address">16 Middle St, 2nd Floor, Portland, ME 04101 &middot; (207) 846-6000</p>
+        <p>&copy; 2026 The Endurance Group. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- END SHARED FOOTER -->
+
+  <script src="../js/main.js?v=20260930" defer></script>
+</body>
+</html>
