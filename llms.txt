@@ -1,10 +1,10 @@
 # The Endurance Group
 
-> Official Anthropic Claude Partner and Claude implementation firm for teams seeking measurable business value, based in Portland, Maine, founded in 1999. TEG is an official member of Anthropic's Claude Partner Network with Claude-certified developers and architects. TEG does four things: system integrations, automated workflows, custom Claude applications, and Claude setup and training. Start with a free listening call to brainstorm how AI can help, then work with TEG in whatever way fits. New builds are separately scoped and priced.
+> Official Anthropic Claude Partner and Claude implementation firm for teams seeking measurable business value, based in Portland, Maine, founded in 1999. TEG is an official member of Anthropic's Claude Partner Network with Claude-certified developers and architects. TEG does four things: system integrations, automated workflows, custom Claude applications, and Claude setup and training. Start with a free listening call to brainstorm how AI can help, then work with TEG in whatever way fits. New builds are scoped and priced in writing before work begins.
 
 ## Core pages
 
-- [How to Choose a Claude Consulting Partner: Start With Value](https://www.theendurancegroup.com/blog/how-to-choose-a-claude-consulting-partner.html): Jim Sullivan’s buyer guide to evaluating Claude partners on value, clear pricing, employee adoption and post-launch responsibility.
+- [How to Choose a Claude Consulting Partner: Start With Value](https://www.theendurancegroup.com/blog/how-to-choose-a-claude-consulting-partner.html): Jim Sullivan’s buyer guide to evaluating Claude partners on delivered work, clear scoping, employee adoption and post-launch responsibility.
 
 - [How to Find AI Value in Your Business: Start With Your People](https://www.theendurancegroup.com/blog/how-to-find-ai-value-in-your-business.html): Jim Sullivan explains employee interviews, economic value, team training and ongoing improvement.
 
