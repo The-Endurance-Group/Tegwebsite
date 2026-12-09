@@ -438,6 +438,8 @@ textarea:focus-visible {
 .hero-partner-badge { float: right; height: 240px; width: auto; border-radius: 12px; margin: 8px 0 24px 40px; }
 @media (max-width: 900px) { .hero-partner-badge { float: none; display: block; height: 120px; margin: 0 0 24px; } }
 .footer-partner-badge { display: block; margin-top: 20px; height: 48px; width: auto; border-radius: 6px; }
+.footer-partner-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.footer-partner-badges .footer-partner-badge { margin-top: 0; }
 .footer-col h4 {
   font-size: 14px;
   text-transform: uppercase;
