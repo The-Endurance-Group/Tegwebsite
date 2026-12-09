@@ -2523,6 +2523,8 @@ http.createServer((req, res) => {
     '/solutions': '/how-we-work.html', '/solutions.html': '/how-we-work.html',
     '/ideas': '/success.html', '/ideas.html': '/success.html',
     '/ai-assessment': '/contact.html', '/ai-assessment.html': '/contact.html',
+    '/blog/why-we-price-ai-projects-based-on-value': '/blog.html', '/blog/why-we-price-ai-projects-based-on-value.html': '/blog.html',
+    '/blog/how-to-find-ai-value-in-your-business': '/blog.html', '/blog/how-to-find-ai-value-in-your-business.html': '/blog.html',
     '/book-value-assessment': '/contact.html', '/book-value-assessment.html': '/contact.html',
     '/sample-ai-value-assessment': '/contact.html', '/sample-ai-value-assessment.html': '/contact.html'
   };
