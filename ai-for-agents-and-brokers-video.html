@@ -798,11 +798,11 @@ fbq('track', 'PageView');
 </head>
 <body>
   <div id="vgate" role="dialog" aria-label="Intro video">
-    <p class="vg-eyebrow">Watch first &middot; 34 seconds</p>
+    <p class="vg-eyebrow">Watch first &middot; 1 minute</p>
     <h1>See how we work with agents and brokers</h1>
     <div class="vg-wrap">
-      <video id="vg-video" playsinline preload="none" poster="videos/agents-brokers-intro-poster.jpg" controlslist="nodownload noplaybackrate" disablepictureinpicture>
-        <source src="videos/agents-brokers-intro-720.mp4" type="video/mp4">
+      <video id="vg-video" playsinline preload="none" poster="videos/agents-brokers-v6-poster.jpg" controlslist="nodownload noplaybackrate" disablepictureinpicture>
+        <source src="videos/agents-brokers-v6-720.mp4" type="video/mp4">
       </video>
       <button class="vg-play" id="vg-play" type="button" aria-label="Play video">&#9654;</button>
     </div>
@@ -1122,16 +1122,24 @@ fbq('track', 'PageView');
   v.addEventListener("pause", function () { if (!v.ended) { play.hidden = false; } });
   v.addEventListener("timeupdate", function () {
     if (!v.seeking && v.currentTime > max) max = v.currentTime;
+    // After 15s of watching, let people skip the rest instead of leaving.
+    if (max >= 15 && skip.hidden && !unlocked) { skip.textContent = "Skip the rest and see the page"; skip.hidden = false; }
     if (v.duration) prog.style.width = Math.min(100, max / v.duration * 100) + "%";
   });
   v.addEventListener("seeking", function () { if (v.currentTime > max + 0.75) v.currentTime = max; });
   v.addEventListener("ended", function () { unlock(false); });
   document.getElementById("vg-book").addEventListener("click", function (e) {
     e.preventDefault(); try { if (window.fbq) fbq("trackCustom", "VideoGateBookClick"); } catch (x) {}
+    try { if (window.clarity) window.clarity("event", "video_gate_book"); } catch (x) {}
     v.pause(); unlock(true);
   });
   v.addEventListener("error", function () { skip.hidden = false; note.textContent = "The video could not load."; });
-  skip.addEventListener("click", function (e) { e.preventDefault(); unlock(false); });
+  skip.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { if (window.fbq) fbq("trackCustom", "VideoGateSkip"); } catch (x) {}
+    try { if (window.clarity) window.clarity("event", "video_gate_skip"); } catch (x) {}
+    v.pause(); unlock(false);
+  });
 })();
 </script>
 <script>
