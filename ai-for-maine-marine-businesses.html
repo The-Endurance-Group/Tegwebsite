@@ -684,6 +684,12 @@
 .lab .mdraft { margin-top: 10px; background: var(--teal-tint); border-radius: 10px; padding: 9px 11px; font-size: .78rem; line-height: 1.4; color: var(--plum); }
 .lab .mdraft b { display: block; font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 3px; }
 .lab .ex-art .mock { max-width: 400px; }
+.lab .presented { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; text-align: left; }
+.lab .presented img { height: 84px; width: auto; }
+.lab .presented p { max-width: 34em; font-weight: 600; color: var(--plum-soft); }
+.lab #build .safe-row { margin-top: 34px; }
+.lab .covers .note { margin-top: 14px; }
+@media (max-width: 560px) { .lab .presented { flex-direction: column; text-align: center; } }
 </style>
 <script type="application/ld+json">
 {
@@ -746,26 +752,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is the first call free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The 30-minute AI checkup with Conor is free and carries no obligation. At the end of it, we email a written scope of what you would get for $998. You pay only if you want to proceed."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does $998 cover?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A fixed, one-time price for everything in the written scope, as long as it fits our scope. That includes building it between calls, a second call to install it and walk you through it, and a follow-up call about a week later. We finish within 30 days of signing. A new workflow later is a new fixed-price engagement."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Do I need a paid AI account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. You need a paid plan, about $20 a month, with the AI you already use: Claude, ChatGPT or Copilot. A paid plan avoids usage limits and lets you turn on data privacy settings. That fee goes to the AI provider, not to us."
+            "text": "Yes, about $20 a month with Claude, ChatGPT or Copilot. That fee goes to the AI provider, not to us."
           }
         },
         {
@@ -773,7 +763,7 @@
           "name": "Will it work with DockMaster, Lightspeed or QuickBooks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Often, yes, when a connector to that system already exists. If it does not, a spreadsheet export works too. We check what you use on the free call and tell you plainly what will and will not connect."
+            "text": "Often, yes, when a connector already exists. If not, a spreadsheet export works. We check on the free call."
           }
         },
         {
@@ -781,7 +771,7 @@
           "name": "Is my customer information safe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You decide what the AI can see. We help you turn off AI training on your chats, and we set it up so you review drafts before anything is sent. Never paste card numbers, Social Security numbers or passwords into any AI."
+            "text": "You decide what the AI can see, and you review drafts before anything is sent. We also help you turn off AI training on your chats."
           }
         },
         {
@@ -789,15 +779,7 @@
           "name": "Does AI replace my techs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It helps them start in the right place and saves your team time on writing and research. A qualified tech still makes the call on every repair."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is not included?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Custom software, scrapers, building new integrations and website migrations are out of scope. We quote those separately, and we tell you on the free call if something you want falls into that group."
+            "text": "No. It helps them start in the right place. A qualified tech makes the call on every repair."
           }
         }
       ]
@@ -853,10 +835,10 @@
     <div class="lockup">
       <img src="images/logo.webp" alt="The Endurance Group logo" height="38">
     </div>
-    <p class="lockup-line">For Maine boatyards, marinas, marine dealers and service shops. From The Endurance Group, a Maine family business since 1999.</p>
+    <p class="lockup-line">For boatyards, marinas, dealers and service shops. From a Maine family business since 1999.</p>
     <h1>AI for Maine marine businesses, for a fixed $998.</h1>
     <p class="sub-gold">A real person builds it, installs it and walks you through it.</p>
-    <p class="lead">Less time on status calls, job posts and paperwork. Works in Claude, ChatGPT or Copilot, whichever you already use.</p>
+    <p class="lead">Works in Claude, ChatGPT or Copilot, whichever you already use.</p>
     <div class="real-person"><span class="team-stack"><img src="images/team/jim-sullivan-headshot.webp" alt="Jim Sullivan" width="46" height="46" loading="lazy"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="46" height="46" loading="lazy"><img src="images/team/maria-jose-pava.webp" alt="Maria Jose Pava" width="46" height="46" loading="lazy"><img src="images/team/nolan-cary.webp" alt="Nolan Cary" width="46" height="46" loading="lazy"><img src="images/team/simon.webp" alt="Simon Garcia" width="46" height="46" loading="lazy"></span><span>A real person from our team on every call and every build.<br><small>Never a webinar, a bot or a tutorial.</small></span></div>
     </div>
     <div class="bp-card">
@@ -875,36 +857,11 @@
     </div>
   </div>
 </section>
-<!-- 2. ANSWER FIRST + KEY TAKEAWAYS -->
-<section id="offer">
-  <div class="container center">
-    <p class="eyebrow">The offer</p>
-    <h2>What is the TEG AI setup for marine businesses?</h2>
-    <p class="answer">A human-led AI setup for Maine boatyards, marinas, marine dealers and service shops that want it done for them. Start with a free 30-minute AI checkup with Conor. We email a written scope for $998, and you pay only if you proceed.</p>
-    <h3 class="flow-label">Key takeaways</h3>
-    <ul class="vlist"><li>The first 30-minute call is free. At the end, we email a written scope, and you pay only if you want to proceed.</li><li>$998 is fixed and one time. There is no subscription and no monthly fee to us.</li><li>Customer status updates, service triage, hiring help and weekly research, built around how your shop works.</li><li>A real person is on every call. It works in Claude, ChatGPT or Copilot, whichever you already use.</li></ul>
-  </div>
-</section>
-<!-- HUMAN-LED -->
-<section id="premium" class="alt">
-  <div class="container">
-    <div class="center">
-      <p class="eyebrow">Human-led AI</p>
-      <h2>Who is on the other side of the call?</h2>
-      <p class="lead" style="margin-top:12px">A real person, on every call and every build. Not a webinar, a bot or a tutorial.</p>
-    </div>
-    <div class="vs bold">
-      <div class="instead">
-        <h3>Not this</h3>
-        <ul class="short"><li><span>A webinar to sit through</span></li><li><span>A bot or a tutorial</span></li><li><span>Software you figure out</span></li></ul>
-      </div>
-      <div class="could">
-        <h3>This</h3>
-        <ul class="short"><li>A real person listens to what you want</li><li>A real person builds it and installs it</li><li>A real person makes sure it works</li></ul>
-      </div>
-    </div>
-    <div class="people-row"><span class="team-stack"><img src="images/team/jim-sullivan-headshot.webp" alt="Jim Sullivan" width="46" height="46" loading="lazy"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="46" height="46" loading="lazy"><img src="images/team/maria-jose-pava.webp" alt="Maria Jose Pava" width="46" height="46" loading="lazy"><img src="images/team/nolan-cary.webp" alt="Nolan Cary" width="46" height="46" loading="lazy"><img src="images/team/simon.webp" alt="Simon Garcia" width="46" height="46" loading="lazy"></span><span>Jim, Conor, Maria, Nolan and Simon. One of them is on every call and every build.</span></div>
-        <ul class="safe-row"><li><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>You choose what it can see</li><li><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>You review before anything is sent</li><li><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span>Your tech makes the call on repairs</li></ul>
+<!-- PRESENTED AT -->
+<section class="builtfor">
+  <div class="container presented">
+    <img src="images/clients/maine-marine-trades-association.webp" alt="Maine Marine Trades Association logo" width="240" height="114" loading="lazy">
+    <p>Built from the talk Conor and Jim gave at the Maine Marine Trades Association's 60th anniversary meeting, December 2026.</p>
   </div>
 </section>
 <!-- WHAT WE CAN BUILD -->
@@ -913,7 +870,7 @@
     <div class="center">
       <p class="eyebrow">What we can build</p>
       <h2>What can AI do for a boatyard, marina or marine dealer?</h2>
-      <p class="lead" style="margin-top:12px">We choose the pieces that fit how you work on the free call. These are the four we showed marine business owners in December.</p>
+      <p class="lead" style="margin-top:12px">The four we showed at the talk. We pick what fits on the free call.</p>
     </div>
     <div class="ex-grid">
       <article class="ex">
@@ -927,7 +884,7 @@
         </div>
         <p class="ex-tag">For service departments</p>
         <h3>Customer status updates</h3>
-        <p>AI reads your repair orders and drafts a plain-language update for the owner, so your team spends less time on status calls. Your information can come from DockMaster, Lightspeed, QuickBooks or a spreadsheet.</p>
+        <p>Plain-language updates for owners, drafted from your repair orders in DockMaster, Lightspeed, QuickBooks or a spreadsheet.</p>
         <p class="cap">You review every update before it is sent.</p>
       </article>
       <article class="ex">
@@ -940,8 +897,8 @@
         </div>
         <p class="ex-tag tag-b">For techs and service writers</p>
         <h3>Service troubleshooting</h3>
-        <p>We teach the AI your shop's process. Describe the problem, like an outboard that overheats at cruise, and it walks through safety flags, possible causes and the order to test them.</p>
-        <p class="cap">It suggests where to start. A qualified tech makes the call.</p>
+        <p>Describe the problem and it walks through safety flags, likely causes and what to test first, using your shop's process.</p>
+        <p class="cap">A qualified tech makes the call.</p>
       </article>
       <article class="ex">
         <div class="ex-media ex-art" role="img" aria-label="Example: one request turns into a job post written for marine techs, a note to a trade school instructor and a first-week plan, with pay left blank for the owner to fill in.">
@@ -955,7 +912,7 @@
         </div>
         <p class="ex-tag">For owners and managers</p>
         <h3>Hiring help</h3>
-        <p>Ask in plain language and get a job post that speaks to techs, a note to a trade school and a first-week plan. AI won't find the tech for you, but it can get more of them to call.</p>
+        <p>A job post that speaks to techs, a note to a trade school and a first-week plan, from one request.</p>
         <p class="cap">You fill in the facts, like pay.</p>
       </article>
       <article class="ex">
@@ -969,36 +926,17 @@
         </div>
         <p class="ex-tag tag-b">For dealers and builders</p>
         <h3>Weekly market research</h3>
-        <p>A scheduled task does the research you would do with more time, like exporting boats to Canada, and sends a one-page brief every Monday with a source for each finding.</p>
-        <p class="cap">It says what it could not confirm. Check the sources before acting.</p>
+        <p>A one-page brief every Monday on a topic you choose, like exporting boats to Canada, with a source for each finding.</p>
+        <p class="cap">Check the sources before acting.</p>
       </article>
       <article class="ex ex-yours">
         <div class="ex-media ex-plus yo" role="img" aria-label="Animation: a plus sign turns into a growing set of thought bubbles, such as answering the same customer questions, chasing unpaid invoices, writing boat listings, planning haul-outs and storage, building parts lists and summarizing work orders. Each one gets a checked result, until the box is full."><span class="yo-plus" aria-hidden="true">+</span><div class="yo-grid" aria-hidden="true"><div class="yo-b"><span class="yo-t">Answer the same customer questions</span><span class="yo-c">&check; Replies drafted</span></div><div class="yo-b"><span class="yo-t">Chase unpaid invoices</span><span class="yo-c">&check; Reminders drafted</span></div><div class="yo-b"><span class="yo-t">Write my boat listings</span><span class="yo-c">&check; Listings drafted</span></div><div class="yo-b"><span class="yo-t">Plan haul-outs and storage</span><span class="yo-c">&check; Schedule ready</span></div><div class="yo-b"><span class="yo-t">Build my parts lists</span><span class="yo-c">&check; Lists ready</span></div><div class="yo-b"><span class="yo-t">Summarize open work orders</span><span class="yo-c">&check; Summary ready</span></div></div></div>
         <p class="ex-tag">Your idea</p>
-        <h3>Don't see it here? Bring the task you hate the most.</h3>
-        <p>What part of your job do you hate the most? If you had unlimited time, what would you do with it? Bring the answer to the free call. If it fits our scope, we build it.</p>
+        <h3>Bring the task you hate the most.</h3>
+        <p>Bring it to the free call. If it fits our scope, we build it.</p>
       </article>
     </div>
-  </div>
-</section>
-<!-- WEEK IN THE LIFE -->
-<section id="week" class="alt week">
-  <div class="container">
-    <div class="center">
-      <p class="eyebrow">A different kind of week</p>
-      <h2>What does a week look like with and without it?</h2>
-    </div>
-    <div class="vs bold">
-      <div class="instead">
-        <h3>Your week today</h3>
-        <ul class="short"><li><span>Owners call to ask where their boat is</span></li><li><span>Tricky jobs start with guesswork</span></li><li><span>Job posts and research wait for winter</span></li></ul>
-      </div>
-      <div class="could">
-        <h3>Your week with us</h3>
-        <ul class="short"><li>Status updates drafted from your repair orders</li><li>A step-by-step triage your techs can follow</li><li>Job posts written for techs, not HR</li><li>A research brief in your inbox every Monday</li></ul>
-      </div>
-    </div>
-    <p class="note">Results vary by business. Our goal is to reduce routine work, not to promise a number.</p>
+    <ul class="safe-row"><li><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>You choose what it can see</li><li><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>You review before anything is sent</li><li><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span>A real person on every call</li></ul>
   </div>
 </section>
 <!-- 3 STEPS -->
@@ -1007,48 +945,12 @@
     <p class="eyebrow">How it works</p>
     <h2>How does it work, and when do you pay?</h2>
     <ol class="flow dark3">
-      <li><span class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><em>Step 1 &middot; Free</em><b>Free 30-minute AI checkup</b><span class="fd">Bring one task that eats your week. It is free. At the end, we email a written scope of what you get for $998.</span></li>
-      <li><span class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><em>Step 2 &middot; Fixed $998</em><b>We build it, then install it and walk you through it</b><span class="fd">We build between calls. A second call installs it and walks you through it. The price is a fixed $998, and you pay only if you proceed.</span></li>
-      <li><span class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><em>About a week later</em><b>Follow-up call</b><span class="fd">We check that everything works and refine what does not.</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><em>Step 1 &middot; Free</em><b>Free 30-minute AI checkup</b><span class="fd">Bring one task. We email a written scope after.</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><em>Step 2 &middot; Fixed $998</em><b>We build it, then install it and walk you through it</b><span class="fd">We build it, install it and walk you through it.</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><em>About a week later</em><b>Follow-up call</b><span class="fd">We check it works and fix what doesn't.</span></li>
     </ol>
     <p class="callout">The checkup is free. You pay $998 only if you want to proceed.</p>
-    <p class="note">The build, the install call and the follow-up call are completed within 30 days of signing.</p>
     <div class="section-cta"><a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;source=maine-marine&amp;utm_source=maine-marine&amp;utm_medium=landing&amp;utm_campaign=marine-998&amp;utm_content=steps-book" target="_blank" rel="noopener" data-cta="steps-book">Book your free 30-minute AI checkup</a></div>
-  </div>
-</section>
-<!-- SCOPE -->
-<section id="scope">
-  <div class="container">
-    <div class="center">
-      <p class="eyebrow">Scope</p>
-      <h2>What is included, and what is not?</h2>
-      <p class="lead" style="margin-top:12px">We build what we agree on the first call, as long as it can be built as one of these four things, with no custom code:</p>
-      <ul class="chips big cx"><li>A Claude or ChatGPT skill</li><li>A project with your documents loaded</li><li>A scheduled flow</li><li>A connector to an integration that already exists</li></ul>
-    </div>
-    <div class="fit">
-      <div class="fit-yes">
-        <h3>Included in the $998</h3>
-        <ul>
-          <li>Anything agreed on the call that fits the list above</li>
-          <li>Installation and a walk-through</li>
-          <li>A follow-up call about a week later</li>
-        </ul>
-      </div>
-      <div class="fit-no">
-        <h3>Quoted separately</h3>
-        <ul>
-          <li>Custom software</li>
-          <li>Scrapers</li>
-          <li>Building new integrations</li>
-          <li>Website migrations</li>
-        </ul>
-      </div>
-    </div>
-    <div class="idea">
-      <p class="eyebrow">Ready for more later?</p>
-      <h3>Grow when it makes sense</h3>
-      <p>Start with one person, like the owner or the service manager. Later we can add an AI policy, team-wide training, setups for more people or fixed-cost builds for a whole department like service or accounting.</p>
-    </div>
   </div>
 </section>
 <!-- PRICING -->
@@ -1062,21 +964,21 @@
       <div class="price mega">
         <div class="amt">$998</div>
         <div class="usd">Fixed price, in US dollars. One time.</div>
-        <p class="sub">No subscription. No monthly fee to us. A new workflow later is a new fixed-price engagement.</p>
-        <p class="split"><strong>The first call is free.</strong> You only pay if you want to proceed after reading the written scope.</p>
+        <p class="sub">No subscription. No monthly fee to us.</p>
+        <p class="split"><strong>The first call is free.</strong> You pay only if you proceed.</p>
         <div><a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;source=maine-marine&amp;utm_source=maine-marine&amp;utm_medium=landing&amp;utm_campaign=marine-998&amp;utm_content=price-book" target="_blank" rel="noopener" data-cta="price-book">Book your free 30-minute AI checkup</a></div>
       </div>
       <div class="panel team-mini">
         <h3>A Maine family business</h3>
-        <div class="tm"><img src="images/team/jim-sullivan-headshot.webp" alt="Jim Sullivan" width="64" height="64" loading="lazy"><div><b>Jim Sullivan</b><span>Founder and President of The Endurance Group.</span></div></div>
-        <div class="tm"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="64" height="64" loading="lazy"><div><b>Conor Sullivan</b><span>Jim's son. Leads AI implementation. Lecturer at The Roux Institute at Northeastern University.</span></div></div>
-        <p class="team-note">Jim and Conor run TEG together from Portland. Every call and every build is done by a real person on our team.</p>
-        <p class="note">In December 2026, Conor and Jim presented "Putting AI to Work in the Marine Trades" at the Maine Marine Trades Association's 60th anniversary meeting. <a href="https://www.theendurancegroup.com/about.html">The Endurance Group (TEG)</a> is a Claude Implementation Partner based in Portland, Maine, founded in 1999. <a href="how-we-work.html">See how we work with teams</a>.</p>
+        <div class="tm"><img src="images/team/jim-sullivan-headshot.webp" alt="Jim Sullivan" width="64" height="64" loading="lazy"><div><b>Jim Sullivan</b><span>Founder and President.</span></div></div>
+        <div class="tm"><img src="images/team/conor-sullivan.webp" alt="Conor Sullivan" width="64" height="64" loading="lazy"><div><b>Conor Sullivan</b><span>Leads AI implementation. Lecturer at the Roux Institute at Northeastern.</span></div></div>
+        <p class="team-note">Father and son, running TEG together from Portland since 1999. <a href="about.html">About TEG</a>.</p>
       </div>
     </div>
     <div class="panel covers">
       <h3>What the $998 covers</h3>
-      <ul class="ticks"><li>A free 30-minute AI checkup, whether or not you proceed, and a written scope emailed after it</li><li>The builds in that scope, made between calls</li><li>A second call to install it and walk you through it</li><li>A follow-up call about a week later to make sure everything works</li></ul>
+      <ul class="ticks"><li>The free AI checkup and a written scope</li><li>The builds in that scope, done within 30 days</li><li>An install call and a walk-through</li><li>A follow-up call about a week later</li></ul>
+      <p class="note">Built as skills, projects, scheduled flows or existing connectors. Custom software, scrapers and new integrations are quoted separately.</p>
     </div>
   </div>
 </section>
@@ -1088,13 +990,10 @@
       <h2>Frequently asked questions</h2>
     </div>
     <div class="faq">
-      <details><summary>Is the first call free?</summary><p>Yes. The 30-minute AI checkup with Conor is free and carries no obligation. At the end of it, we email a written scope of what you would get for $998. You pay only if you want to proceed.</p></details>
-      <details><summary>What does $998 cover?</summary><p>A fixed, one-time price for everything in the written scope, as long as it fits our scope. That includes building it between calls, a second call to install it and walk you through it, and a follow-up call about a week later. We finish within 30 days of signing. A new workflow later is a new fixed-price engagement.</p></details>
-      <details><summary>Do I need a paid AI account?</summary><p>Yes. You need a paid plan, about $20 a month, with the AI you already use: Claude, ChatGPT or Copilot. A paid plan avoids usage limits and lets you turn on data privacy settings. That fee goes to the AI provider, not to us.</p></details>
-      <details><summary>Will it work with DockMaster, Lightspeed or QuickBooks?</summary><p>Often, yes, when a connector to that system already exists. If it does not, a spreadsheet export works too. We check what you use on the free call and tell you plainly what will and will not connect.</p></details>
-      <details><summary>Is my customer information safe?</summary><p>You decide what the AI can see. We help you turn off AI training on your chats, and we set it up so you review drafts before anything is sent. Never paste card numbers, Social Security numbers or passwords into any AI.</p></details>
-      <details><summary>Does AI replace my techs?</summary><p>No. It helps them start in the right place and saves your team time on writing and research. A qualified tech still makes the call on every repair.</p></details>
-      <details><summary>What is not included?</summary><p>Custom software, scrapers, building new integrations and website migrations are out of scope. We quote those separately, and we tell you on the free call if something you want falls into that group.</p></details>
+      <details><summary>Do I need a paid AI account?</summary><p>Yes, about $20 a month with Claude, ChatGPT or Copilot. That fee goes to the AI provider, not to us.</p></details>
+      <details><summary>Will it work with DockMaster, Lightspeed or QuickBooks?</summary><p>Often, yes, when a connector already exists. If not, a spreadsheet export works. We check on the free call.</p></details>
+      <details><summary>Is my customer information safe?</summary><p>You decide what the AI can see, and you review drafts before anything is sent. We also help you turn off AI training on your chats.</p></details>
+      <details><summary>Does AI replace my techs?</summary><p>No. It helps them start in the right place. A qualified tech makes the call on every repair.</p></details>
     </div>
     <p class="note center">Last updated December 14, 2026.</p>
   </div>
@@ -1109,9 +1008,7 @@
       <li>See how AI could handle it, with your tools</li>
       <li>A straight answer on whether we are a fit</li>
     </ul>
-    <p class="plan-note">The checkup is free. You pay $998 only if you want to proceed.</p>
-    <div class="btn-row cx"><a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;source=maine-marine&amp;utm_source=maine-marine&amp;utm_medium=landing&amp;utm_campaign=marine-998&amp;utm_content=form-book" target="_blank" rel="noopener" data-cta="form-book">Book your free 30-minute AI checkup</a></div>
-    <p class="plan-urgent">Or pick a time below.</p>
+    <p class="plan-note">Free. You pay $998 only if you proceed.</p>
     <div class="cal-card" id="book">
       <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;embed=true&amp;source=maine-marine&amp;utm_source=maine-marine&amp;utm_medium=landing&amp;utm_campaign=marine-998&amp;utm_content=booking-embed"></div>
     </div>
