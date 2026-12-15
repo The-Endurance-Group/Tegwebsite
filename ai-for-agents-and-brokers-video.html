@@ -861,16 +861,6 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-  <div class="topcap">
-    <form id="topcap-form" novalidate>
-      <label for="topcap-email">Get more info</label>
-      <input type="email" id="topcap-email" name="email" placeholder="Your email" autocomplete="email" required>
-      <div class="tc-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-      <button type="submit">Subscribe</button>
-      <p class="tc-msg" id="topcap-msg" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-
 <!-- THE OFFER: first call free -->
 <section id="offer">
   <div class="container center">
@@ -1066,8 +1056,13 @@ fbq('track', 'PageView');
     <p class="plan-urgent">We take a limited number of new clients each month. Book early to get this month&rsquo;s spot.</p>
     <div class="cal-card" id="book">
       <form class="qualify" id="qualify" novalidate>
-        <h3>Three quick questions, then pick a time</h3>
-        <p class="q-sub">So Conor can come to the call ready for your business.</p>
+        <h3>Get your free meeting with Conor</h3>
+        <p class="q-sub">A few quick details so Conor comes to the call ready for your business. Then you pick a time.</p>
+        <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="grid2">
+          <div class="field"><label for="q-name">Name</label><input type="text" id="q-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="q-email">Email</label><input type="email" id="q-email" name="email" autocomplete="email" required></div>
+        </div>
         <fieldset>
           <legend>What do you do?</legend>
           <div class="q-opts">
@@ -1095,48 +1090,9 @@ fbq('track', 'PageView');
           </div>
         </fieldset>
         <p class="q-err" id="q-err" role="alert"></p>
-        <button class="btn btn-primary" type="submit" data-cta="qualify-submit">Show available times</button>
+        <button class="btn btn-primary" type="submit" data-cta="qualify-submit">I want my free meeting</button>
       </form>
-      <div class="q-out" id="q-out" hidden>
-        <p>No problem. The call is built for agents ready to set this up, so it may be early for you. Leave your email below and we will send you what we would build first.</p>
-        <button type="button" class="q-anyway" id="q-anyway">I'd still like to book a call</button>
-      </div>
       <div class="meetings-iframe-container" hidden data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&embed=true"></div>
-    </div>
-    <div class="reach-out">
-      <p class="reach-out-eyebrow">Not ready to book?</p>
-      <h3 class="reach-out-title">Prefer we reach out? Leave your details</h3>
-      <p class="reach-out-sub">Someone from our team will follow up within one business day.</p>
-
-    <form class="form-card" id="enquiry" novalidate>
-      <input type="hidden" name="ref" id="ref" value="realestate">
-      <input type="hidden" name="offer" value="AI Assistant for agents and brokers, $998">
-      <input type="hidden" name="audience" id="audience" value="general">
-      <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <div class="grid2">
-        <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-      </div>
-      <div class="grid2">
-        <div class="field"><label for="market">Your market <span class="opt">(optional)</span></label><input type="text" id="market" name="market" placeholder="For example: Portland, Maine"></div>
-        <div class="field"><label for="brokerage">Brokerage <span class="opt">(optional)</span></label><input type="text" id="brokerage" name="brokerage"></div>
-      </div>
-      <div class="field">
-        <label for="practice">What do you do?</label>
-        <select id="practice" name="practice" required>
-          <option value="">Please choose</option>
-          <option>Listing agent</option>
-          <option>Buyer's agent</option>
-          <option>Team lead</option>
-          <option>Broker or office manager</option>
-          <option>Assistant or transaction coordinator</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="field"><label for="goal">What do you want AI to do? <span class="opt">(optional)</span></label><textarea id="goal" name="goal" rows="2" placeholder="For example: listing checklists, or recruiting outreach."></textarea></div>
-      <button class="btn btn-primary" type="submit" data-cta="form-submit">Send</button>
-      <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
-    </form>
     </div>
   </div>
 </section>
@@ -1208,36 +1164,46 @@ fbq('track', 'PageView');
 })();
 </script>
 <script>
-/* Booking qualifier: three quick questions before the calendar shows.
-   A fit (real estate role + open to the $998 setup) is remembered, and when that
-   person books, Meta gets a QualifiedBooking event on top of Schedule. */
+/* The one form: name, email and three questions, then the calendar.
+   Every submit sends the lead to Conor and fires Lead; a fit (real estate role and
+   open to the $998 setup) also fires QualifiedLead, and QualifiedBooking if they book. */
 (function () {
-  var f = document.getElementById("qualify"), out = document.getElementById("q-out"), err = document.getElementById("q-err");
+  var f = document.getElementById("qualify"), err = document.getElementById("q-err");
   if (!f) return;
   window.tegQual = null;
   function track(name, params) {
     try { if (window.fbq) fbq("trackCustom", name, params || {}); } catch (x) {}
     try { if (window.clarity) window.clarity("event", name); } catch (x) {}
   }
+  var ref = "realestate";
+  try { var r = new URLSearchParams(location.search).get("ref") || localStorage.getItem("teg_ref"); if (r) ref = String(r).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || ref; } catch (x) {}
   var started = false;
-  f.addEventListener("change", function () { if (!started) { started = true; track("QualifierStart"); } });
+  f.addEventListener("input", function () { err.textContent = ""; if (!started) { started = true; track("QualifierStart"); } });
+  f.addEventListener("change", function () { err.textContent = ""; });
   f.addEventListener("submit", function (e) {
     e.preventDefault();
-    var a = { role: (f.q_role.value || ""), deals: (f.q_deals.value || ""), budget: (f.q_budget.value || "") };
-    if (!a.role || !a.deals || !a.budget) { err.textContent = "Please answer all three."; return; }
+    if (f.website.value) return;
+    var a = { name: f.elements["name"].value.trim(), email: f.elements["email"].value.trim(), role: (f.q_role.value || ""), deals: (f.q_deals.value || ""), budget: (f.q_budget.value || "") };
+    if (!a.name || !/^\S+@\S+\.\S+$/.test(a.email)) { err.textContent = "Please add your name and a valid email."; return; }
+    if (!a.role || !a.deals || !a.budget) { err.textContent = "Please answer all three questions."; return; }
     err.textContent = "";
     a.fit = a.role !== "Other" && a.budget !== "No";
     window.tegQual = a;
     try { if (window.clarity) { window.clarity("set", "q_role", a.role); window.clarity("set", "q_deals", a.deals); window.clarity("set", "q_budget", a.budget); } } catch (x) {}
+    try { if (window.fbq) fbq("track", "Lead"); } catch (x) {}
     track("QualifierComplete", { role: a.role, deals: a.deals, budget: a.budget, fit: a.fit ? "yes" : "no" });
+    if (a.fit) track("QualifiedLead", { role: a.role, deals: a.deals, budget: a.budget });
+    var payload = new URLSearchParams({
+      name: a.name, email: a.email, company: a.role,
+      message: "New lead from ai-for-agents-and-brokers-video.html (source: " + ref + ")\nRole: " + a.role + "\nDeals last 12 months: " + a.deals + "\nOpen to $998 setup: " + a.budget + "\nFit: " + (a.fit ? "yes" : "no") + "\nNext step: they were shown the calendar. If no booking follows, reach out."
+    }).toString();
+    fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload }).catch(function () {});
+    // Prefill the HubSpot calendar with their name and email.
+    var box = document.querySelector(".meetings-iframe-container"), parts = a.name.split(/\s+/);
+    if (box) box.setAttribute("data-src", box.getAttribute("data-src") + "&firstname=" + encodeURIComponent(parts[0]) + "&lastname=" + encodeURIComponent(parts.slice(1).join(" ")) + "&email=" + encodeURIComponent(a.email));
     f.hidden = true;
-    if (a.fit) { window.tegShowCalendar(); }
-    else { out.hidden = false; }
+    window.tegShowCalendar();
     document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  document.getElementById("q-anyway").addEventListener("click", function () {
-    track("QualifierBookAnyway");
-    out.hidden = true; window.tegShowCalendar();
   });
 })();
 </script>
@@ -1252,18 +1218,6 @@ window.addEventListener("message", function (e) {
   if (q && q.fit) {
     try { if (window.fbq) window.fbq("trackCustom", "QualifiedBooking", { role: q.role, deals: q.deals, budget: q.budget }); } catch (err) {}
     try { if (window.clarity) window.clarity("event", "qualified_booking"); } catch (err) {}
-  }
-  // Send Conor the answers so he sees them before the call.
-  if (q) {
-    try {
-      var c = (((e.data.meetingsPayload || {}).bookingResponse || {}).postResponse || {}).contact || {};
-      var who = [c.firstName, c.lastName].filter(Boolean).join(" ") || "Calendar booking";
-      var payload = new URLSearchParams({
-        name: who, email: c.email || "noreply@theendurancegroup.com", company: q.role,
-        message: "New booking from ai-for-agents-and-brokers-video.html\nRole: " + q.role + "\nDeals last 12 months: " + q.deals + "\nOpen to $998 setup: " + q.budget + "\nFit: " + (q.fit ? "yes" : "no (chose to book anyway)")
-      }).toString();
-      fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload }).catch(function () {});
-    } catch (err) {}
   }
 });
 </script>
@@ -1302,77 +1256,7 @@ document.addEventListener("click", function (e) {
   var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
   var values = { "usd": "$" + fmt(CONFIG.PRICE_USD), "half-usd": "$" + fmt(CONFIG.PRICE_USD / 2) };
   document.querySelectorAll("[data-price]").forEach(function (el) { var v = values[el.getAttribute("data-price")]; if (v !== undefined) el.textContent = v; });
-
-  function safeRef(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); }
-  var ref = "";
-  try {
-    var q = safeRef(new URLSearchParams(location.search).get("ref"));
-    if (q) { ref = q; try { localStorage.setItem("teg_ref", q); } catch (e) {} }
-    else { try { ref = safeRef(localStorage.getItem("teg_ref")); } catch (e) {} }
-  } catch (e) {}
-  ref = ref || CONFIG.DEFAULT_REF;
-  document.getElementById("ref").value = ref;
-
-  var form = document.getElementById("enquiry");
-  var msg = document.getElementById("form-msg");
-  function show(cls, text) { msg.className = "form-msg " + cls; msg.textContent = text; }
-  function mailto(data) {
-    var body = ["Name: " + data.name, "Email: " + data.email, "Role: " + data.practice, "Market: " + (data.market || ""), "Brokerage: " + (data.brokerage || ""), "What they want AI to do: " + data.goal, "Source: " + data.ref].join("\n");
-    location.href = "mailto:" + CONFIG.MAILTO + "?subject=" + encodeURIComponent("AI environment enquiry (" + data.ref + ")") + "&body=" + encodeURIComponent(body);
-  }
-  var BOOK_URL = "https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b";
-  function showBooked() {
-    msg.className = "form-msg ok";
-    msg.textContent = "Thank you. We will be in touch shortly. Want to skip the back and forth? ";
-    var a = document.createElement("a");
-    a.className = "book"; a.href = BOOK_URL; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "Pick a time now";
-    msg.appendChild(a);
-  }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (form.website.value) return;
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
-    if (!data.name || !data.email || !/^\S+@\S+\.\S+$/.test(data.email) || !data.practice) {
-      show("err", "Please fill in your name, a valid email and what you do.");
-      return;
-    }
-    show("ok", "Sending...");
-    var payload = new URLSearchParams({
-      name: data.name, email: data.email, company: data.practice,
-      message: "AI environment enquiry (source: " + data.ref + ")\nRole: " + data.practice + "\nMarket: " + (data.market || "Not provided") + "\nBrokerage: " + (data.brokerage || "Not provided") + "\nWhat they want AI to do: " + (data.goal || "Not provided") + "\nPage version: " + (data.audience || "general")
-    }).toString();
-    fetch(CONFIG.FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j.ok) throw new Error("rejected");
-        try { if (window.fbq) window.fbq("track", "Lead"); } catch (err) {}
-        try { if (window.clarity) window.clarity("event", "enquiry_sent"); } catch (err) {}
-        form.reset(); document.getElementById("ref").value = ref; showBooked();
-      })
-      .catch(function () { show("err", "That did not send. Opening your email app instead."); mailto(data); });
-  });
-})();
-(function () {
-  var f = document.getElementById("topcap-form"), m = document.getElementById("topcap-msg");
-  if (!f) return;
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (f.website.value) return;
-    var email = f.email.value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) { m.textContent = "Please enter a valid email."; return; }
-    m.textContent = "Sending...";
-    var payload = new URLSearchParams({ name: "Top of page signup", email: email, company: "Email signup", message: "Email signup from the top of ai-for-agents-and-brokers.html\nEmail: " + email }).toString();
-    fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j.ok) throw new Error("rejected");
-        try { if (window.fbq) window.fbq("track", "Lead"); } catch (err) {}
-        f.reset(); m.textContent = "Thanks, you're on the list.";
-      })
-      .catch(function () { m.textContent = "That did not send. Please try again."; });
-  });
+  try { var q = new URLSearchParams(location.search).get("ref"); if (q) localStorage.setItem("teg_ref", String(q).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40)); } catch (e) {}
 })();
 </script>
 </body>
