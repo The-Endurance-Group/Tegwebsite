@@ -221,6 +221,9 @@
 .lab .quote figcaption { margin-top: auto; }
 .lab .quote cite { font-style: normal; font-weight: 700; font-size: .92rem; color: var(--plum-soft); }
 .lab .quotes-one { max-width: 760px; margin-inline: auto; }
+.lab .quotes-two { max-width: 1040px; margin-inline: auto; }
+@media (min-width: 720px) { .lab .quotes-two { grid-template-columns: 1fr 1fr; } }
+.lab .quote .quote-org { height: 40px; display: flex; align-items: center; margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: var(--plum); }
 .lab .quote .stars { color: var(--gold); font-size: 1.3rem; letter-spacing: .12em; line-height: 1; margin: 0; }.lab .partner { margin-top: 28px; text-align: center; }
 .lab .partner img { height: 64px; width: auto; max-width: 100%; display: block; margin-inline: auto; }
 .lab .more { margin-top: 26px; }
@@ -390,12 +393,18 @@
 <section class="alt">
   <div class="container">
     <p class="eyebrow">What people say</p>
-    <div class="quotes quotes-one">
+    <div class="quotes quotes-two">
       <figure class="quote">
         <img src="images/clients/bayleaf-wellness.webp?v=20261124" alt="Bayleaf Wellness" loading="lazy">
         <p class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
         <blockquote>&ldquo;I enjoyed working with the team at TEG. Simon and Conor were very easy to work with, very accommodating and they delivered on what was promised (and in a fast and efficient manner). [They] gave good insight, suggestions and technical assistance to someone new to AI.&rdquo;</blockquote>
         <figcaption><cite>Duncan Fraser-Smith, Bayleaf Wellness</cite></figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote-org">Malvern Chiropractic Clinic</p>
+        <p class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>&ldquo;I cannot recommend TEG more highly, the [AI] products they build do what they are supposed to.&rdquo;</blockquote>
+        <figcaption><cite>Lia Dixon, Malvern Chiropractic Clinic</cite></figcaption>
       </figure>
     </div>
   </div>
