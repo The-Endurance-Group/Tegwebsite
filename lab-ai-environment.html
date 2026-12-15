@@ -163,6 +163,11 @@
 
 .lab .cobrand { display: flex; width: fit-content; align-items: center; gap: 14px; background: #fff; border-radius: 12px; padding: 10px 16px; margin-bottom: 28px; text-decoration: none; color: var(--navy); font-weight: 700; font-size: .85rem; }
 .lab .cobrand img { height: 72px; width: auto; max-width: 52vw; }
+.lab .cobrand a { display: block; line-height: 0; }
+.lab .cobrand .lk-x { font-weight: 700; color: var(--plum-soft); }
+.lab .cobrand img.teg-logo { height: 60px; max-width: 42vw; }
+.lab .cobrand { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 640px) { .lab .cobrand { gap: 10px; } .lab .cobrand img { height: 48px; } .lab .cobrand img.teg-logo { height: 38px; } }
 .lab .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .lab .avatar { width: 110px; height: 110px; overflow: hidden; }
 
@@ -350,10 +355,11 @@
 <!-- 1. HERO -->
 <section class="hero">
   <div class="container">
-    <a class="cobrand" href="https://www.meganwalker.com/healthcare-thought-leaders-lab-Registration" rel="noopener" aria-label="Healthcare Thought Leaders' Lab">
-      <img src="images/lab-logo.png" alt="Healthcare Thought Leaders' Lab" width="222" height="72">
-      <small>x The Endurance Group</small>
-    </a>
+    <div class="cobrand">
+      <a href="https://www.meganwalker.com/healthcare-thought-leaders-lab-Registration" rel="noopener" aria-label="Healthcare Thought Leaders' Lab"><img src="images/lab-logo.png" alt="Healthcare Thought Leaders' Lab" width="222" height="72"></a>
+      <span class="lk-x" aria-hidden="true">x</span>
+      <a href="/" aria-label="The Endurance Group home"><img class="teg-logo" src="images/logo.webp" alt="The Endurance Group logo" height="60"></a>
+    </div>
     <p class="eyebrow">White-glove. Done for you. A Lab member offer for Australian practitioners.</p>
     <h1>We build your AI environment for you.</h1>
     <p class="lead">Not an app to figure out. We listen, we build it, we install it, and we walk you through it.</p>
