@@ -703,6 +703,21 @@
 .lab .page-disc { margin: 0 auto; padding: 18px 0; color: var(--plum-soft); }
 .lab .cal-card { background: #fff; border-radius: 18px; padding: 8px; margin: 8px auto 0; max-width: 760px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
 .lab .meetings-iframe-container { min-height: 640px; }
+.lab .qualify { color: var(--plum); text-align: left; padding: clamp(18px, 4vw, 30px); }
+.lab .qualify h3 { font-family: var(--font-head); font-size: clamp(1.25rem, 3.6vw, 1.6rem); margin: 0 0 6px; color: var(--plum); }
+.lab .qualify .q-sub { margin: 0 0 18px; color: #6d5f6b; font-size: .98rem; }
+.lab .qualify fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.lab .qualify legend { font-weight: 700; margin-bottom: 8px; font-size: 1rem; }
+.lab .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+.lab .q-opts.q-wide { grid-template-columns: 1fr; }
+.lab .q-opts label { display: flex; align-items: center; gap: 10px; border: 1.5px solid #e3d6dd; border-radius: 12px; padding: 12px 14px; cursor: pointer; font-size: .96rem; line-height: 1.3; }
+.lab .q-opts input { accent-color: var(--plum); width: 18px; height: 18px; flex: none; margin: 0; }
+.lab .q-opts label:has(input:checked) { border-color: var(--plum); background: #f7eef3; }
+.lab .q-err { color: #b3261e; font-size: .92rem; min-height: 1.2em; margin: 0 0 10px; }
+.lab .q-out { text-align: center; padding: 8px 4px 4px; }
+.lab .q-out p { margin: 0 0 14px; }
+.lab .q-out .q-anyway { background: none; border: 0; color: var(--plum); text-decoration: underline; cursor: pointer; font: inherit; font-size: .95rem; }
+.lab .cal-card .meetings-iframe-container[hidden], .lab .qualify[hidden], .lab .q-out[hidden] { display: none; }
 .lab .reach-out { margin-top: 56px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.14); text-align: center; }
 .lab .reach-out-eyebrow { color: #e58fb4; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
 .lab .reach-out-title { font-family: var(--font-head); color: #fff; font-weight: 700; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.25; margin: 0 0 10px; }
@@ -1050,7 +1065,43 @@ fbq('track', 'PageView');
     <p class="plan-note">The first call is free. We email a written scope after it, and you pay $998 only if you proceed. The plan is yours to keep either way.</p>
     <p class="plan-urgent">We take a limited number of new clients each month. Book early to get this month&rsquo;s spot.</p>
     <div class="cal-card" id="book">
-      <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&embed=true"></div>
+      <form class="qualify" id="qualify" novalidate>
+        <h3>Three quick questions, then pick a time</h3>
+        <p class="q-sub">So Conor can come to the call ready for your business.</p>
+        <fieldset>
+          <legend>What do you do?</legend>
+          <div class="q-opts">
+            <label><input type="radio" name="q_role" value="Agent" required> Agent (listing or buyer's)</label>
+            <label><input type="radio" name="q_role" value="Team lead"> Team lead</label>
+            <label><input type="radio" name="q_role" value="Broker or office manager"> Broker or office manager</label>
+            <label><input type="radio" name="q_role" value="Other"> Something else</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Deals you closed in the last 12 months</legend>
+          <div class="q-opts">
+            <label><input type="radio" name="q_deals" value="0-5" required> 0 to 5</label>
+            <label><input type="radio" name="q_deals" value="6-15"> 6 to 15</label>
+            <label><input type="radio" name="q_deals" value="16-40"> 16 to 40</label>
+            <label><input type="radio" name="q_deals" value="40+"> More than 40</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>If the plan fits, are you open to a one-time $998 setup?</legend>
+          <div class="q-opts q-wide">
+            <label><input type="radio" name="q_budget" value="Yes" required> Yes</label>
+            <label><input type="radio" name="q_budget" value="Maybe"> Maybe, I want to see the plan first</label>
+            <label><input type="radio" name="q_budget" value="No"> No, just looking</label>
+          </div>
+        </fieldset>
+        <p class="q-err" id="q-err" role="alert"></p>
+        <button class="btn btn-primary" type="submit" data-cta="qualify-submit">Show available times</button>
+      </form>
+      <div class="q-out" id="q-out" hidden>
+        <p>No problem. The call is built for agents ready to set this up, so it may be early for you. Leave your email below and we will send you what we would build first.</p>
+        <button type="button" class="q-anyway" id="q-anyway">I'd still like to book a call</button>
+      </div>
+      <div class="meetings-iframe-container" hidden data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&embed=true"></div>
     </div>
     <div class="reach-out">
       <p class="reach-out-eyebrow">Not ready to book?</p>
@@ -1151,14 +1202,42 @@ fbq('track', 'PageView');
     s.async = true;
     document.body.appendChild(s);
   }
-  window.tegLoadBook = load;
-  if (location.hash === "#book" || !("IntersectionObserver" in window)) { load(); return; }
-  new IntersectionObserver(function (e, o) {
-    if (e[0].isIntersecting) { o.disconnect(); load(); }
-  }, { rootMargin: "1200px 0px" }).observe(box);
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href$="#book"]');
-    if (a) load();
+  // The calendar only appears after the three questions (see the qualifier script below).
+  window.tegShowCalendar = function () { box.hidden = false; load(); };
+  window.tegLoadBook = function () {};
+})();
+</script>
+<script>
+/* Booking qualifier: three quick questions before the calendar shows.
+   A fit (real estate role + open to the $998 setup) is remembered, and when that
+   person books, Meta gets a QualifiedBooking event on top of Schedule. */
+(function () {
+  var f = document.getElementById("qualify"), out = document.getElementById("q-out"), err = document.getElementById("q-err");
+  if (!f) return;
+  window.tegQual = null;
+  function track(name, params) {
+    try { if (window.fbq) fbq("trackCustom", name, params || {}); } catch (x) {}
+    try { if (window.clarity) window.clarity("event", name); } catch (x) {}
+  }
+  var started = false;
+  f.addEventListener("change", function () { if (!started) { started = true; track("QualifierStart"); } });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = { role: (f.q_role.value || ""), deals: (f.q_deals.value || ""), budget: (f.q_budget.value || "") };
+    if (!a.role || !a.deals || !a.budget) { err.textContent = "Please answer all three."; return; }
+    err.textContent = "";
+    a.fit = a.role !== "Other" && a.budget !== "No";
+    window.tegQual = a;
+    try { if (window.clarity) { window.clarity("set", "q_role", a.role); window.clarity("set", "q_deals", a.deals); window.clarity("set", "q_budget", a.budget); } } catch (x) {}
+    track("QualifierComplete", { role: a.role, deals: a.deals, budget: a.budget, fit: a.fit ? "yes" : "no" });
+    f.hidden = true;
+    if (a.fit) { window.tegShowCalendar(); }
+    else { out.hidden = false; }
+    document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("q-anyway").addEventListener("click", function () {
+    track("QualifierBookAnyway");
+    out.hidden = true; window.tegShowCalendar();
   });
 })();
 </script>
@@ -1167,8 +1246,25 @@ fbq('track', 'PageView');
    Reports it to Meta (if the Pixel is installed) and Clarity. */
 window.addEventListener("message", function (e) {
   if (!e.data || !e.data.meetingBookSucceeded) return;
+  var q = window.tegQual;
   try { if (window.fbq) window.fbq("track", "Schedule"); } catch (err) {}
   try { if (window.clarity) window.clarity("event", "build_plan_booked"); } catch (err) {}
+  if (q && q.fit) {
+    try { if (window.fbq) window.fbq("trackCustom", "QualifiedBooking", { role: q.role, deals: q.deals, budget: q.budget }); } catch (err) {}
+    try { if (window.clarity) window.clarity("event", "qualified_booking"); } catch (err) {}
+  }
+  // Send Conor the answers so he sees them before the call.
+  if (q) {
+    try {
+      var c = (((e.data.meetingsPayload || {}).bookingResponse || {}).postResponse || {}).contact || {};
+      var who = [c.firstName, c.lastName].filter(Boolean).join(" ") || "Calendar booking";
+      var payload = new URLSearchParams({
+        name: who, email: c.email || "noreply@theendurancegroup.com", company: q.role,
+        message: "New booking from ai-for-agents-and-brokers-video.html\nRole: " + q.role + "\nDeals last 12 months: " + q.deals + "\nOpen to $998 setup: " + q.budget + "\nFit: " + (q.fit ? "yes" : "no (chose to book anyway)")
+      }).toString();
+      fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload }).catch(function () {});
+    } catch (err) {}
+  }
 });
 </script>
 <script>
