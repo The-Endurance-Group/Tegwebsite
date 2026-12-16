@@ -83,7 +83,7 @@
       min-height:48px;padding:10px 14px;font-weight:600;cursor:pointer;
       border:1.5px solid #D3C6CF;border-radius:var(--radius-sm);
     }
-    .ns-radio input{width:20px;height:20px;accent-color:var(--color-pink);margin:0;}
+    .ns-radio input{flex:none;width:20px;height:20px;accent-color:var(--color-pink);margin:0;}
     .ns-radio label:has(input:checked){border-color:var(--color-pink);background:var(--tint-pink);}
     .ns-form .btn{width:100%;min-height:50px;font-family:inherit;cursor:pointer;}
     .ns-form .btn[disabled]{opacity:.7;cursor:default;}
@@ -150,7 +150,7 @@
           <article class="ns-card">
             <h2>Know someone we should meet?</h2>
             <span class="ns-price">$200 thank-you</span>
-            <p>Introduce us. When their project is complete and paid, you get $200 in cash or toward your next build.</p>
+            <p>Introduce us. When their project is complete and paid, you choose your thank-you: $200 in cash or a free build ($799 value).</p>
             <button class="btn btn-secondary" type="button" id="intro-btn" aria-haspopup="dialog">Make an intro</button>
           </article>
 
@@ -192,8 +192,8 @@
           <fieldset>
             <legend>Reward preference</legend>
             <div class="ns-radio">
-              <label><input type="radio" name="reward" value="Cash" required> Cash</label>
-              <label><input type="radio" name="reward" value="Build credit"> Build credit</label>
+              <label><input type="radio" name="reward" value="$200 cash" required> $200 cash</label>
+              <label><input type="radio" name="reward" value="Free build ($799 value)"> Free build ($799 value)</label>
             </div>
           </fieldset>
           <input type="hidden" name="type" value="referral">
@@ -247,7 +247,7 @@
         var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!f.name.value.trim() || !f.their_name.value.trim()) return showErr('Please add both names.');
         if (!emailRe.test(f.email.value.trim()) || !emailRe.test(f.their_email.value.trim())) return showErr('Please check the email addresses.');
-        if (!form.querySelector('input[name="reward"]:checked')) return showErr('Please choose cash or build credit.');
+        if (!form.querySelector('input[name="reward"]:checked')) return showErr('Please choose $200 cash or a free build.');
 
         var reward = form.querySelector('input[name="reward"]:checked').value;
         var message = 'CLIENT REFERRAL (next-steps page)\n\n' +
