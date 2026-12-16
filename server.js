@@ -480,7 +480,9 @@ function handleContact(req, res) {
           from: 'TEG Website <noreply@theendurancegroup.com>',
           to: ['csullivan@theendurancegroup.com'],
           reply_to: email,
-          subject: 'New message from ' + name + (company ? ' (' + company + ')' : ''),
+          subject: params.get('type') === 'referral'
+            ? 'Client referral from ' + name + ' (' + company.replace(/^Referral:\s*/, 'intro: ') + ')'
+            : 'New message from ' + name + (company ? ' (' + company + ')' : ''),
           text: 'Name: ' + name + '\nEmail: ' + email + '\nCompany: ' + (company || 'Not provided') + '\n\n' + message
         })
       }).then(function(r) {
