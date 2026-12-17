@@ -42,10 +42,20 @@ function text(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim()
 function norm(v) { return text(v).toLowerCase(); }
 function isYes(v) { return /^(yes|y|true|paid)$/i.test(text(v)); }
 
-// "$1,250.50", "20%" and 1250.5 all become numbers; anything else is null.
-function num(v) {
-  var s = text(v).replace(/[$,%\s]/g, '').replace(/usd/i, '');
-  return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null;
+// Dollar amounts: "$1,250.50", "998" and "USD 998" work. Anything unclear ("998,50", "20%") is null,
+// which shows as "To be confirmed" instead of a wrong amount.
+function money(v) {
+  var s = text(v).replace(/usd/i, '').replace(/[$\s]/g, '');
+  return /^-?(\d+|\d{1,3}(,\d{3})+)(\.\d+)?$/.test(s) ? parseFloat(s.replace(/,/g, '')) : null;
+}
+
+// Percentages: "20%", "20" and "0.2" all mean 20. Commas, zero and anything over 100 are null.
+function percentage(v) {
+  var m = /^(\d+(?:\.\d+)?)\s*(%?)$/.exec(text(v));
+  if (!m) return null;
+  var n = parseFloat(m[1]);
+  if (!m[2] && n < 1) n = cents(n * 100);
+  return n > 0 && n <= 100 ? n : null;
 }
 function cents(n) { return Math.round(n * 100) / 100; }
 
@@ -169,7 +179,9 @@ function buildPeople(data) {
     var p = person(r.email, r.name);
     if (!p) return;
     [r.name, r.sourceName].forEach(function (n) { if (norm(n)) p.names.add(norm(n)); });
-    p.rate = { type: norm(r.type), value: num(r.rate) };
+    if (!norm(r.type) && !text(r.rate)) return; // no special rate: the standard reward applies
+    var type = norm(r.type) || (/%/.test(r.rate) ? 'percent' : 'flat');
+    p.rate = { type: type, value: type === 'percent' ? percentage(r.rate) : money(r.rate) };
   });
   // A name shared by two people matches neither: a wrong guess would show one client another's money.
   var byName = new Map();
@@ -211,17 +223,18 @@ function referralName(r) {
 
 function commissionFor(r, rate) {
   var row = r.row || {};
-  var fixed = num(row.commission);
-  var percent = rate && rate.type === 'percent' && rate.value != null ? rate.value : null;
-  var flat = rate && rate.type === 'flat' && rate.value != null ? rate.value : DEFAULT_REWARD;
   var due = r.stage === 'Completed' && isYes(row.paidInFull);
-  if (/free build/i.test(text(row.reward)) && fixed == null) {
+  if (text(row.commission)) return { kind: 'cash', due: due, amount: money(row.commission), rule: 'Agreed amount' };
+  if (/free build/i.test(text(row.reward))) {
     return { kind: 'build', due: due, amount: 0, rule: 'Free build ($' + FREE_BUILD_VALUE + ' value)' };
   }
-  var value = num(row.projectValue);
-  var amount = fixed != null ? fixed : percent != null ? (value == null ? null : cents(value * percent / 100)) : flat;
-  var rule = fixed != null ? 'Agreed amount' : percent != null ? percent + '% of the project' : '$' + flat + ' per referral';
-  return { kind: 'cash', due: due, amount: amount, rule: rule };
+  if (rate && rate.value == null) return { kind: 'cash', due: due, amount: null, rule: 'Rate to be confirmed' };
+  if (rate && rate.type === 'percent') {
+    var value = money(row.projectValue);
+    return { kind: 'cash', due: due, amount: value == null ? null : cents(value * rate.value / 100), rule: rate.value + '% of the project' };
+  }
+  var flat = rate ? rate.value : DEFAULT_REWARD;
+  return { kind: 'cash', due: due, amount: flat, rule: '$' + flat + ' per referral' };
 }
 
 function sameClient(payment, name) {
@@ -235,10 +248,10 @@ function buildView(data, email) {
   if (!me) return null;
   var referrals = buildReferrals(data, people);
   var mine = referrals.filter(function (r) { return r.by === me; });
-  var payments = data.commissions.filter(function (p) { return people.find(p.paidTo) === me && num(p.amount) != null; });
+  var payments = data.commissions.filter(function (p) { return people.find(p.paidTo) === me && money(p.amount) != null; });
 
   var totals = { referred: mine.length, completed: 0, paid: 0, owed: 0, pending: 0, freeBuilds: 0 };
-  payments.forEach(function (p) { totals.paid += num(p.amount); });
+  payments.forEach(function (p) { totals.paid += money(p.amount); });
 
   var rows = mine.map(function (r) {
     var name = referralName(r);
@@ -246,7 +259,7 @@ function buildView(data, email) {
     if (r.stage === 'Completed') totals.completed++;
     var c = commissionFor(r, me.rate);
     var paid = cents(payments.filter(function (p) { return sameClient(p, name); })
-      .reduce(function (sum, p) { return sum + num(p.amount); }, 0));
+      .reduce(function (sum, p) { return sum + money(p.amount); }, 0));
     var left = c.amount == null ? null : Math.max(0, cents(c.amount - paid));
     var status;
     if (c.kind === 'build') {
@@ -284,7 +297,7 @@ function buildView(data, email) {
     referrals: rows,
     skills: me.clients.map(function (c) { return parseSkills(c.skills); }).filter(Boolean),
     payments: payments.map(function (p) {
-      return { date: text(p.date), referral: text(p.referral), method: text(p.method), amount: num(p.amount) };
+      return { date: text(p.date), referral: text(p.referral), method: text(p.method), amount: money(p.amount) };
     }).reverse(),
   };
 }
