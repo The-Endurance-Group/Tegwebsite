@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const { handleBuilds } = require('./builds-api');
+const { handleDashboard } = require('./dashboard-api');
 
 const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
@@ -402,7 +403,8 @@ function serveStatic(req, res) {
       return;
     }
     const headers = { 'Content-Type': contentType, 'Cache-Control': cacheControl };
-    if (isHtml && RB2B_SNIPPET) {
+    // The client dashboard is private, so no visitor tracking there.
+    if (isHtml && RB2B_SNIPPET && path.basename(filePath) !== 'client-dashboard.html') {
       data = data.toString('utf8').replace('</head>', RB2B_SNIPPET + '</head>');
     }
     // Compress text responses (HTML/CSS/JS/JSON/SVG/XML/TXT): ~75% smaller on slow mobile connections.
@@ -2436,6 +2438,10 @@ http.createServer((req, res) => {
   }
   if (urlPath === '/api/builds') {
     handleBuilds(req, res, readBody);
+    return;
+  }
+  if (urlPath.startsWith('/api/dashboard/')) {
+    handleDashboard(req, res, urlPath, { readBody, clientIp, isRateLimited });
     return;
   }
   if (req.method === 'POST' && urlPath === '/api/chat') {

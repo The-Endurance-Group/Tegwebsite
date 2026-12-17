@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard | The Endurance Group</title>
+  <meta name="description" content="Your referrals, installed skills and commissions with The Endurance Group.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/favicon-network.png">
+  <link rel="stylesheet" href="css/styles.css?v=20261209-ai2">
+  <style>
+    body{font-variant-numeric:lining-nums;background:var(--bg-light);min-height:100dvh;}
+    [hidden]{display:none !important;}
+    .cd-header .container{justify-content:space-between;}
+    .cd-signout{min-height:44px;padding:0 4px;font-weight:600;font-size:15px;color:var(--color-lavender);}
+    .cd-signout:hover{color:var(--color-pink-dark);text-decoration:underline;}
+
+    /* Sign in */
+    .cd-gate{display:grid;place-items:center;padding:clamp(40px,9vw,110px) 20px;}
+    .cd-gate-card{
+      width:min(460px,100%);background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-lg);
+      padding:clamp(28px,6vw,44px);box-shadow:0 18px 50px rgba(30,23,34,.08);
+    }
+    .cd-gate-card h1{font-size:clamp(26px,5vw,32px);margin-bottom:10px;}
+    .cd-gate-card p{color:var(--color-lavender);margin-bottom:24px;}
+    .cd-gate-card label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;}
+    .cd-gate-card input{
+      width:100%;min-height:50px;padding:11px 14px;font-size:16px;margin-bottom:16px;
+      border:1.5px solid #D3C6CF;border-radius:var(--radius-sm);background:#fff;
+    }
+    .cd-gate-card .btn{width:100%;min-height:50px;background:var(--color-pink-dark);border-color:var(--color-pink-dark);}
+    .cd-gate-card .btn[disabled]{opacity:.7;cursor:default;}
+    .cd-gate-card .cd-error{color:#B3261E;font-weight:600;font-size:14px;margin:14px 0 0;}
+    .cd-loading{padding:120px 20px;text-align:center;color:var(--color-lavender);}
+
+    /* Top band */
+    .cd-top{background:var(--footer-bg);color:#fff;padding:clamp(36px,6vw,60px) 0 clamp(96px,12vw,120px);}
+    .cd-top h1{color:#fff;font-size:clamp(30px,5vw,44px);}
+    .cd-top p{color:rgba(255,255,255,.76);margin-top:8px;}
+
+    .cd-stats{
+      display:grid;grid-template-columns:repeat(2,1fr);margin-top:calc(-1 * clamp(60px,8vw,76px));
+      background:#fff;border-radius:var(--radius-lg);box-shadow:0 16px 44px rgba(30,23,34,.13);overflow:hidden;
+    }
+    .cd-stat{padding:22px 20px;border-top:1px solid var(--border-light);}
+    .cd-stat:nth-child(-n+2){border-top:0;}
+    .cd-stat:nth-child(even){border-left:1px solid var(--border-light);}
+    .cd-stat dt{font-size:14px;font-weight:600;color:var(--color-lavender);}
+    .cd-stat dd{margin:4px 0 0;font-size:clamp(26px,4.4vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.02em;}
+    .cd-stat small{display:block;margin-top:4px;font-size:13px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--color-lavender);}
+    .cd-stat--paid dd{color:#2F726B;}
+    @media(min-width:860px){
+      .cd-stats{grid-template-columns:repeat(4,1fr);}
+      .cd-stat{padding:28px 26px;border-top:0;border-left:1px solid var(--border-light);}
+      .cd-stat:first-child{border-left:0;}
+    }
+
+    .cd-section{padding-top:clamp(40px,6vw,60px);}
+    .cd-section:last-of-type{padding-bottom:clamp(56px,8vw,88px);}
+    .cd-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:20px;}
+    .cd-head h2{font-size:clamp(22px,3vw,28px);}
+    .cd-panel{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-lg);}
+    .cd-empty{padding:32px 24px;color:var(--color-lavender);}
+
+    /* Referral tree */
+    .cd-tree{padding:24px 18px 10px;}
+    .cd-me{display:flex;align-items:center;gap:12px;font-weight:700;}
+    .cd-avatar{
+      flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+      font-size:15px;font-weight:700;color:var(--color-purple);background:#EDE5EF;
+    }
+    .cd-me .cd-avatar{background:var(--color-purple);color:#fff;}
+    .cd-branches{margin-left:21px;}
+    .cd-branch{position:relative;padding:20px 0 20px 30px;border-left:2px solid #DCCFE0;}
+    .cd-branch:last-child{border-left-color:transparent;}
+    .cd-branch::before{
+      content:"";position:absolute;left:-2px;top:0;width:24px;height:42px;
+      border-left:2px solid #DCCFE0;border-bottom:2px solid #DCCFE0;border-bottom-left-radius:12px;
+    }
+    .cd-row{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;}
+    .cd-who strong{display:block;font-size:17px;line-height:1.35;}
+    .cd-who span{display:block;font-size:14px;color:var(--color-lavender);}
+    .cd-stage,.cd-money{grid-column:2;}
+    .cd-stage{font-size:14px;font-weight:600;}
+    .cd-steps{display:flex;gap:4px;margin:8px 0 6px;max-width:180px;}
+    .cd-steps i{flex:1;height:5px;border-radius:3px;background:#E7E2E5;}
+    .cd-steps i.on{background:var(--color-teal-dark);}
+    .cd-money b{font-size:18px;margin-right:8px;}
+    .cd-money small{display:block;font-size:13px;color:var(--color-lavender);}
+    .cd-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700;background:#F0ECEE;color:var(--color-lavender);}
+    .cd-tag--Paid,.cd-tag--Earned{background:#DFF1EF;color:#22605A;}
+    .cd-tag--Owed{background:#F8E6ED;color:#8F3459;}
+    .cd-second{grid-column:2;margin-top:8px;font-size:14px;color:var(--color-lavender);}
+    .cd-second b{color:var(--color-ink);font-weight:600;}
+    @media(min-width:860px){
+      .cd-tree{padding:30px 32px 16px;}
+      .cd-row{grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr);gap:4px 18px;}
+      .cd-stage{grid-column:3;}
+      .cd-money{grid-column:4;text-align:right;}
+      .cd-money b{margin-right:10px;}
+    }
+
+    /* Skills */
+    .cd-skillset{padding:26px 24px;}
+    .cd-skillset + .cd-skillset{margin-top:16px;}
+    .cd-skillset h3{font-size:19px;margin-bottom:16px;}
+    .cd-skills{display:grid;gap:10px;}
+    @media(min-width:600px){.cd-skills{grid-template-columns:repeat(2,1fr);}}
+    @media(min-width:960px){.cd-skills{grid-template-columns:repeat(3,1fr);}}
+    .cd-skills li{
+      display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-weight:600;font-size:15px;line-height:1.45;
+      background:rgba(101,182,174,.11);border-radius:var(--radius-md);
+    }
+    .cd-skills svg{flex:none;margin-top:2px;color:#2F726B;}
+    .cd-skillset--building .cd-skills li{background:var(--bg-light);color:var(--color-lavender);}
+    .cd-skillset--building .cd-skills svg{color:var(--color-lavender);}
+
+    /* Payments */
+    .cd-pay{width:100%;border-collapse:collapse;}
+    .cd-pay th,.cd-pay td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--border-light);font-size:15px;vertical-align:top;}
+    .cd-pay tr:last-child td{border-bottom:0;}
+    .cd-pay th{font-size:13px;font-weight:600;color:var(--color-lavender);}
+    .cd-pay th:last-child,.cd-pay td:last-child{text-align:right;font-weight:700;}
+    .cd-pay .cd-method{display:block;font-size:13px;color:var(--color-lavender);}
+    .cd-note{margin-top:14px;font-size:14px;color:var(--color-lavender);}
+    .cd-note a{color:var(--color-pink-dark);font-weight:600;text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header cd-header">
+    <div class="container">
+      <div class="header-brand">
+        <a class="logo" href="/"><img src="images/logo.webp" alt="The Endurance Group" class="logo-img"></a>
+      </div>
+      <button class="cd-signout" id="signout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <p class="cd-loading" id="loading" role="status">Loading your dashboard...</p>
+
+    <section class="cd-gate" id="gate" hidden>
+      <div class="cd-gate-card">
+        <form id="login" novalidate>
+          <h1>Client dashboard</h1>
+          <p>See your referrals, your skills and what you've earned. Enter the email you use with us and we'll send you a sign-in link.</p>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+          <button class="btn btn-primary" type="submit">Email me a link</button>
+        </form>
+        <div id="sent" role="status" tabindex="-1" hidden>
+          <h1>Check your inbox</h1>
+          <p>If that email is on file with us, a sign-in link is on its way. It works once and expires in 20 minutes.</p>
+          <button class="btn btn-primary" id="again" type="button">Use a different email</button>
+        </div>
+        <div id="confirm" hidden>
+          <h1>Welcome back</h1>
+          <p>You're one click away.</p>
+          <button class="btn btn-primary" id="enter" type="button">Open my dashboard</button>
+        </div>
+        <p class="cd-error" id="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <div id="dash" hidden>
+      <section class="cd-top">
+        <div class="container">
+          <h1 id="hello" tabindex="-1"></h1>
+          <p id="sub"></p>
+        </div>
+      </section>
+
+      <div class="container">
+        <dl class="cd-stats" id="stats"></dl>
+
+        <section class="cd-section" aria-labelledby="h-ref">
+          <div class="cd-head">
+            <h2 id="h-ref">People you referred</h2>
+            <a class="btn btn-secondary" href="/next-steps">Refer someone</a>
+          </div>
+          <div class="cd-panel" id="referrals"></div>
+        </section>
+
+        <section class="cd-section" id="skills-section" aria-labelledby="h-skills">
+          <div class="cd-head"><h2 id="h-skills">Your skills</h2></div>
+          <div id="skills"></div>
+        </section>
+
+        <section class="cd-section" aria-labelledby="h-pay">
+          <div class="cd-head"><h2 id="h-pay">Commission payments</h2></div>
+          <div class="cd-panel" id="payments"></div>
+          <p class="cd-note">Commissions are in US dollars and are earned once a project is complete and paid. Something look off? Just reply to any email from us.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      var $ = function(id){ return document.getElementById(id); };
+      var key = (/^#key=(.+)$/.exec(location.hash) || [])[1];
+      // Take the key out of the address bar so it is not saved in history or shared by accident.
+      if (key) history.replaceState(null, '', location.pathname);
+
+      // Everything from the sheet goes in as text, never as HTML.
+      function el(tag, cls, kids){
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        [].concat(kids == null ? [] : kids).forEach(function(k){ n.append(k); });
+        return n;
+      }
+      function money(n){
+        return '$' + n.toLocaleString('en-US', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+      }
+      function initials(s){
+        return s.split(/\s+/).map(function(w){ return w[0]; }).filter(function(c){ return /[^\W\d_]/i.test(c) || c > '\u007f'; }).slice(0, 2).join('').toUpperCase();
+      }
+      function icon(path){
+        var t = document.createElement('template');
+        t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+        return t.content.firstChild;
+      }
+      function post(path, body){
+        return fetch('/api/dashboard/' + path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body || {})})
+          .then(function(r){ return r.json(); })
+          .then(function(d){ if (!d.ok) throw new Error(d.error); return d; });
+      }
+
+      function show(which){
+        ['loading','gate','dash'].forEach(function(id){ $(id).hidden = id !== which; });
+        $('signout').hidden = which !== 'dash';
+      }
+      function gate(step, error){
+        show('gate');
+        ['login','sent','confirm'].forEach(function(id){ $(id).hidden = id !== step; });
+        $('error').hidden = !error;
+        $('error').textContent = error || '';
+      }
+      function message(e){ return e instanceof TypeError || !e.message ? 'Something went wrong. Please try again.' : e.message; }
+
+      function stat(label, value, note, cls){
+        return el('div', 'cd-stat ' + (cls || ''), [el('dt', '', label), el('dd', '', [String(value)].concat(note ? el('small', '', note) : []))]);
+      }
+
+      function referral(r){
+        var c = r.commission, name = r.person || r.business;
+        var at = ['Introduced','In progress','Completed'].indexOf(r.stage);
+        var steps = el('div', 'cd-steps', [0,1,2].map(function(i){ return el('i', i <= at ? 'on' : ''); }));
+        steps.setAttribute('aria-hidden', 'true');
+        var detail = [r.business !== name ? r.business : '', r.date ? 'Referred ' + r.date : ''].filter(Boolean);
+        var avatar = el('div', 'cd-avatar', initials(name));
+        avatar.setAttribute('aria-hidden', 'true');
+        var amount = c.kind === 'build' ? 'Free build' : c.amount == null ? 'To be confirmed' : money(c.amount);
+        var rule = c.kind === 'build' ? '$799 value' : c.rule;
+        if (c.status === 'Owed' && c.paid) rule += ', ' + money(c.paid) + ' paid so far';
+        var row = [
+          avatar,
+          el('div', 'cd-who', [el('strong', '', name)].concat(detail.map(function(d){ return el('span', '', d); }))),
+          el('div', 'cd-stage', [steps, r.stage]),
+          el('div', 'cd-money', [el('b', '', amount), el('span', 'cd-tag cd-tag--' + c.status, c.status), el('small', '', rule)])
+        ];
+        if (r.referred.length) row.push(el('div', 'cd-second', [name.split(' ')[0] + ' went on to refer ', el('b', '', r.referred.join(', '))]));
+        return el('li', 'cd-branch', el('div', 'cd-row', row));
+      }
+
+      function render(v){
+        var t = v.totals;
+        $('hello').textContent = 'Hi ' + v.name.split(' ')[0];
+        $('sub').textContent = [v.businesses.join(', '), v.introducedBy ? 'Introduced to us by ' + v.introducedBy : ''].filter(Boolean).join('. ') || 'Thank you for introducing people to us.';
+
+        var installed = v.skills.filter(function(s){ return !s.building; }).reduce(function(n, s){ return n + (s.items.length || 1); }, 0);
+        var building = v.skills.some(function(s){ return s.building; });
+        var pending = [t.pending ? money(t.pending) + ' pending' : '', t.freeBuilds ? t.freeBuilds + ' free build' + (t.freeBuilds > 1 ? 's' : '') + ' earned' : ''].filter(Boolean).join(', ');
+        $('stats').replaceChildren(
+          stat('Paid to you', money(t.paid), 'in commissions', 'cd-stat--paid'),
+          stat('Owed to you', money(t.owed), pending),
+          stat('People referred', t.referred, t.referred ? t.completed + ' completed' : ''),
+          v.isClient ? stat('Skills installed', installed, building ? 'More being built' : '') : stat('Still in progress', t.referred - t.completed, 'of your referrals')
+        );
+
+        if (v.referrals.length) {
+          var me = el('div', 'cd-avatar', initials(v.name));
+          me.setAttribute('aria-hidden', 'true');
+          $('referrals').replaceChildren(el('div', 'cd-tree', [el('div', 'cd-me', [me, 'You']), el('ul', 'cd-branches', v.referrals.map(referral))]));
+        } else {
+          $('referrals').replaceChildren(el('p', 'cd-empty', 'No referrals yet. Introduce someone, and when their project is complete and paid you choose $200 in cash or a free build.'));
+        }
+
+        $('skills-section').hidden = !v.isClient;
+        $('skills').replaceChildren.apply($('skills'), v.skills.length ? v.skills.map(function(s){
+          var title = s.title || (s.building ? 'Being built' : 'Installed');
+          if (s.title && s.building) title += ' (being built)';
+          var mark = s.building ? '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' : '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+          return el('div', 'cd-panel cd-skillset' + (s.building ? ' cd-skillset--building' : ''), [
+            el('h3', '', title),
+            el('ul', 'cd-skills', s.items.map(function(i){ return el('li', '', [icon(mark), el('span', '', i)]); }))
+          ]);
+        }) : [el('p', 'cd-panel cd-empty', 'Nothing installed yet. Your skills will show here once we set them up.')]);
+
+        if (v.payments.length) {
+          var head = el('thead', '', el('tr', '', ['Date','Referral','Amount'].map(function(h){ var th = el('th', '', h); th.scope = 'col'; return th; })));
+          $('payments').replaceChildren(el('table', 'cd-pay', [head, el('tbody', '', v.payments.map(function(p){
+            return el('tr', '', [el('td', '', p.date), el('td', '', [p.referral].concat(p.method ? el('span', 'cd-method', p.method) : [])), el('td', '', money(p.amount))]);
+          }))]));
+        } else {
+          $('payments').replaceChildren(el('p', 'cd-empty', 'No payments yet. They will be listed here as soon as we send one.'));
+        }
+        show('dash');
+      }
+
+      function load(){
+        show('loading');
+        return fetch('/api/dashboard/data').then(function(r){
+          return r.json().then(function(d){
+            if (r.status === 401) return gate('login');
+            if (!d.ok) return gate('login', d.error);
+            render(d.view);
+          });
+        }).catch(function(e){ gate('login', message(e)); });
+      }
+
+      $('login').addEventListener('submit', function(e){
+        e.preventDefault();
+        var b = this.querySelector('button');
+        b.disabled = true;
+        post('login', {email: $('email').value})
+          .then(function(){ gate('sent'); $('sent').focus(); })
+          .catch(function(err){ gate('login', message(err)); })
+          .then(function(){ b.disabled = false; });
+      });
+      $('again').addEventListener('click', function(){ gate('login'); $('email').focus(); });
+      // A click is needed so that email scanners opening the link do not use it up.
+      $('enter').addEventListener('click', function(){
+        post('session', {token: key}).then(load, function(err){ gate('login', message(err)); });
+      });
+      $('signout').addEventListener('click', function(){
+        post('logout').then(function(){ gate('login'); }, function(){ alert('Could not sign you out. Please try again.'); });
+      });
+
+      if (key) gate('confirm'); else load();
+    })();
+  </script>
+</body>
+</html>
