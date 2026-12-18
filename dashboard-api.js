@@ -290,6 +290,8 @@ function buildView(data, email) {
   var introduced = referrals.find(function (r) { return r.client && me.clients.indexOf(r.client) >= 0; });
   return {
     name: me.name,
+    email: me.email,
+    ownRate: !!me.rate && !(me.rate.type === 'flat' && me.rate.value === DEFAULT_REWARD),
     businesses: me.clients.map(function (c) { return text(c.client); }).filter(function (n) { return n && n !== me.name; }),
     introducedBy: introduced ? introduced.by.name : '',
     isClient: me.clients.length > 0,

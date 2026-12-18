@@ -182,7 +182,7 @@
         <section class="cd-section" aria-labelledby="h-ref">
           <div class="cd-head">
             <h2 id="h-ref">People you referred</h2>
-            <a class="btn btn-secondary" href="/next-steps">Refer someone</a>
+            <button class="btn btn-secondary" id="refer" type="button" aria-haspopup="dialog">Refer someone</button>
           </div>
           <div class="cd-panel" id="referrals"></div>
         </section>
@@ -201,6 +201,7 @@
     </div>
   </main>
 
+  <script src="js/intro-form.js?v=20261218"></script>
   <script>
     (function(){
       var $ = function(id){ return document.getElementById(id); };
@@ -269,7 +270,11 @@
         return el('li', 'cd-branch', el('div', 'cd-row', row));
       }
 
+      var intro = {source: 'client-dashboard'};
+      setupIntroForm($('refer'), intro);
+
       function render(v){
+        intro.name = v.name; intro.email = v.email; intro.ownRate = v.ownRate;
         var t = v.totals;
         $('hello').textContent = 'Hi ' + v.name.split(' ')[0];
         $('sub').textContent = [v.businesses.join(', '), v.introducedBy ? 'Introduced to us by ' + v.introducedBy : ''].filter(Boolean).join('. ') || 'Thank you for introducing people to us.';
@@ -289,7 +294,7 @@
           me.setAttribute('aria-hidden', 'true');
           $('referrals').replaceChildren(el('div', 'cd-tree', [el('div', 'cd-me', [me, 'You']), el('ul', 'cd-branches', v.referrals.map(referral))]));
         } else {
-          $('referrals').replaceChildren(el('p', 'cd-empty', 'No referrals yet. Introduce someone, and when their project is complete and paid you choose $200 in cash or a free build.'));
+          $('referrals').replaceChildren(el('p', 'cd-empty', v.ownRate ? 'No referrals yet. Introduce someone, and you earn your agreed commission when their project is complete and paid.' : 'No referrals yet. Introduce someone, and when their project is complete and paid you choose $200 in cash or a free build.'));
         }
 
         $('skills-section').hidden = !v.isClient;
