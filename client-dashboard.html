@@ -95,6 +95,7 @@
     .cd-tag--Paid,.cd-tag--Earned{background:#DFF1EF;color:#22605A;}
     .cd-tag--Owed{background:#F8E6ED;color:#8F3459;}
     .cd-second{grid-column:2;margin-top:8px;font-size:14px;color:var(--color-lavender);}
+    .cd-second + .cd-second{margin-top:2px;}
     .cd-second b{color:var(--color-ink);font-weight:600;}
     @media(min-width:860px){
       .cd-tree{padding:30px 32px 16px;}
@@ -266,6 +267,7 @@
           el('div', 'cd-stage', [steps, r.stage]),
           el('div', 'cd-money', [el('b', '', amount), el('span', 'cd-tag cd-tag--' + c.status, c.status), el('small', '', rule)])
         ];
+        if (r.installed.length) row.push(el('div', 'cd-second', ['We installed ', el('b', '', r.installed.join(', '))]));
         if (r.referred.length) row.push(el('div', 'cd-second', [name.split(' ')[0] + ' went on to refer ', el('b', '', r.referred.join(', '))]));
         return el('li', 'cd-branch', el('div', 'cd-row', row));
       }

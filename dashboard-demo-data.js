@@ -3,7 +3,7 @@
 module.exports = {
   ok: true,
   referrers: [
-    { name: 'Rosa Delgado', email: 'rosa@example.com', sourceName: 'Rosa', type: 'Percent', rate: '20%' },
+    { name: 'Rosa Delgado', email: 'rosa@example.com', sourceName: 'Rosa', type: 'Percent', rate: '20%', showInstalls: 'Yes' },
   ],
   clients: [
     { client: 'Harborview Dental', contact: 'Rosa Delgado', email: 'rosa@example.com', source: '', status: 'Converted: plan',

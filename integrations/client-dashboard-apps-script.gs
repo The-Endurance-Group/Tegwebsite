@@ -6,6 +6,8 @@
  * 1. Open the TEG Client Follow-Up Tracker, then Extensions > Apps Script. Paste this file in.
  * 2. Project Settings > Script properties: add SECRET with any long random string.
  * 3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+ *    To update later: paste the new version, save, then Deploy > Manage deployments > Edit (pencil) >
+ *    Version: New version > Deploy. That keeps the same URL.
  * 4. On Railway, set DASHBOARD_SHEET_WEBHOOK_URL (the web app URL),
  *    DASHBOARD_SHEET_WEBHOOK_SECRET (the same SECRET) and DASHBOARD_SECRET (a different long random string).
  */
@@ -14,7 +16,8 @@ var CLIENT_COLUMNS = {
   source: 'Source', status: 'Status', skills: 'Skills / workflows built'
 };
 var TABS = {
-  referrers: ['Referrers', { name: 'Name', email: 'Email', sourceName: 'Name used in Source column', type: 'Commission type', rate: 'Rate' }],
+  referrers: ['Referrers', { name: 'Name', email: 'Email', sourceName: 'Name used in Source column', type: 'Commission type', rate: 'Rate',
+    showInstalls: 'Shows referrals install information' }],
   referrals: ['Referrals', { date: 'Date', referredBy: 'Referred by', person: 'Person referred', business: 'Business', email: 'Their email',
     stage: 'Stage (optional)', projectValue: 'Project value', paidInFull: 'Paid in full?', reward: 'Reward', commission: 'Commission override' }],
   commissions: ['Commissions', { date: 'Date paid', paidTo: 'Paid to', referral: 'For referral', amount: 'Amount', method: 'Method' }]

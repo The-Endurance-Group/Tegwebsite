@@ -143,9 +143,22 @@ function splitList(s) {
 }
 
 // "Marketing plugin: a, b, c" -> { title, items }. "In build:" and "None yet. Agreed:" mean it is
-// not installed yet, so those are marked as being built.
+// not installed yet, so those are marked as being built. One cell can hold both kinds.
 function parseSkills(raw) {
   var s = text(raw);
+  var cut = s.search(/\bin build\s*:/i);
+  return (cut > 0 ? [s.slice(0, cut).replace(/[\s.,;]+$/, ''), s.slice(cut)] : [s]).map(parseSkillGroup).filter(Boolean);
+}
+
+// Names only, for a referrer: the plugin's name when it has one, otherwise each item. Details in
+// brackets or after "with", and anything still being built, are left out.
+function installedNames(raw) {
+  return parseSkills(raw).filter(function (g) { return !g.building; }).reduce(function (all, g) {
+    return all.concat(g.title ? [g.title] : g.items);
+  }, []).map(function (n) { return text(n.replace(/\([^)]*\)?/g, '')); }).filter(Boolean);
+}
+
+function parseSkillGroup(s) {
   if (!s) return null;
   var building = false;
   var m = /^(in build|none yet\.?\s*agreed|none yet)\s*[:.]?\s*/i.exec(s);
@@ -163,7 +176,7 @@ function buildPeople(data) {
   function person(email, name) {
     var key = norm(email);
     if (!EMAIL_RE.test(key)) return null;
-    if (!people.has(key)) people.set(key, { email: key, name: text(name), names: new Set(), clients: [], rate: null });
+    if (!people.has(key)) people.set(key, { email: key, name: text(name), names: new Set(), clients: [], rate: null, showInstalls: false });
     var p = people.get(key);
     if (!p.name) p.name = text(name);
     p.names.add(key);
@@ -179,6 +192,8 @@ function buildPeople(data) {
     var p = person(r.email, r.name);
     if (!p) return;
     [r.name, r.sourceName].forEach(function (n) { if (norm(n)) p.names.add(norm(n)); });
+    // Blank means yes. If the column is not being sent at all, stay on the private side.
+    p.showInstalls = r.showInstalls !== undefined && !/^(no|n|false)$/i.test(text(r.showInstalls));
     if (!norm(r.type) && !text(r.rate)) return; // no special rate: the standard reward applies
     var type = norm(r.type) || (/%/.test(r.rate) ? 'percent' : 'flat');
     p.rate = { type: type, value: type === 'percent' ? percentage(r.rate) : money(r.rate) };
@@ -278,6 +293,8 @@ function buildView(data, email) {
       date: text(r.row && r.row.date),
       stage: r.stage,
       commission: { kind: c.kind, rule: c.rule, amount: c.amount, paid: paid, status: status },
+      // Only if their row in Referrers allows it.
+      installed: me.showInstalls && r.client ? installedNames(r.client.skills) : [],
       // Second level: names only.
       referred: them && them !== me ? referrals.filter(function (x) { return x.by === them; }).map(function (x) {
         var n = referralName(x);
@@ -297,7 +314,7 @@ function buildView(data, email) {
     isClient: me.clients.length > 0,
     totals: totals,
     referrals: rows,
-    skills: me.clients.map(function (c) { return parseSkills(c.skills); }).filter(Boolean),
+    skills: me.clients.reduce(function (all, c) { return all.concat(parseSkills(c.skills)); }, []),
     payments: payments.map(function (p) {
       return { date: text(p.date), referral: text(p.referral), method: text(p.method), amount: money(p.amount) };
     }).reverse(),
