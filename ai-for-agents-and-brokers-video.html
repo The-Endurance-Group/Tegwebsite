@@ -13,6 +13,8 @@
 <meta property="og:site_name" content="The Endurance Group">
 <meta name="theme-color" content="#201c22">
 <link rel="icon" type="image/png" href="images/favicon-network.png">
+<link rel="preconnect" href="https://meetings.hubspot.com">
+<link rel="preconnect" href="https://static.hsappstatic.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:ital,wght@1,400&family=Inter:wght@400&display=swap" rel="stylesheet">
@@ -130,7 +132,7 @@ footer a{color:var(--plum-soft)}
 .dialog{background:#fff;width:100%;max-width:560px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative;margin:auto 0}
 .dialog.wide{max-width:760px}
 .x{position:absolute;right:10px;top:8px;width:40px;height:40px;border:0;background:none;font-size:1.8rem;line-height:1;color:var(--plum-soft);cursor:pointer}
-.tabs{display:flex;border-bottom:1px solid var(--line);font-family:var(--head);font-size:.8rem;font-weight:700}
+.tabs{display:flex;padding-right:44px;border-bottom:1px solid var(--line);font-family:var(--head);font-size:.8rem;font-weight:700}
 .tabs span{flex:1;padding:16px 14px 12px;color:#9a929e;border-bottom:3px solid transparent;text-align:center}
 .tabs span.on{color:var(--plum);border-bottom-color:var(--pink)}
 .tabs span b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#eee;margin-right:6px;font-size:.75rem}
@@ -143,10 +145,14 @@ footer a{color:var(--plum-soft)}
 .field input,.field textarea{width:100%;font:inherit;font-size:1rem;padding:12px 13px;border:1.5px solid #d8d0d5;border-radius:10px;background:#fff;color:var(--plum)}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,124,120,.18)}
 fieldset{border:0;padding:0;margin:0}
-.opts{display:grid;gap:8px}
-.opts label{display:flex;gap:10px;align-items:center;font-weight:400;font-size:.98rem;padding:11px 12px;border:1.5px solid #e3dbe0;border-radius:10px;cursor:pointer;margin:0}
-.opts label:has(input:checked){border-color:var(--teal);background:#eef5f4}
-.opts input{accent-color:var(--teal);width:18px;height:18px;flex:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:.9rem;line-height:1.2;padding:11px 8px;min-height:46px;border:1.5px solid #e3dbe0;border-radius:999px;cursor:pointer;margin:0;color:var(--plum)}
+.opts label.span2{grid-column:1/-1}
+.opts label:has(input:checked){border-color:var(--teal);background:var(--teal);color:#fff}
+.opts label:has(input:focus-visible){box-shadow:0 0 0 3px rgba(74,124,120,.3)}
+.opts input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#f-more{width:100%;font:inherit;font-size:1rem;padding:11px 13px;margin-top:8px;border:1.5px solid #d8d0d5;border-radius:10px;color:var(--plum)}
+#f-more:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,124,120,.18)}
 .err{color:#b42318;font-size:.9rem;min-height:1.2em;margin:2px 0 8px}
 .pane .cta{width:100%;font-size:1.15rem;padding:14px 20px}
 .hp{position:absolute;left:-9999px}
@@ -155,6 +161,13 @@ fieldset{border:0;padding:0;margin:0}
 .back{background:none;border:0;color:var(--plum-soft);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:0;margin-top:6px}
 
 @media (max-width:720px){
+  .modal{padding:10px 8px}
+  #step1 h3{font-size:1.2rem}
+  #step1 .ps{margin-bottom:10px}
+  #step1 .field{margin-bottom:10px}
+  #step1 .field input:not(#f-more){padding:10px 12px}
+  #step1 .err{min-height:0}
+  .tabs span{padding:12px 10px 9px}
   .team-grid{grid-template-columns:repeat(2,1fr)}
   .cta{padding:15px 22px}
   .pane{padding:18px 16px 20px}
@@ -304,21 +317,21 @@ if (window.TEG_LIVE) {
 
     <form class="pane" id="step1" novalidate>
       <h3 id="m-title">Let&rsquo;s get you started</h3>
-      <p class="ps">Tell us who you are and what you want help with. It takes 30 seconds.</p>
+      <p class="ps">It takes 20 seconds.</p>
       <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <fieldset class="field">
-        <legend>What&rsquo;s the main reason you&rsquo;re reaching out?</legend>
+        <legend>What do you want help with?</legend>
         <div class="opts">
-          <label><input type="radio" name="reason" value="Follow-ups and lead replies" required> Follow-ups and lead replies</label>
-          <label><input type="radio" name="reason" value="Listings and marketing"> Listings and marketing</label>
-          <label><input type="radio" name="reason" value="Paperwork, email and admin"> Paperwork, email and admin</label>
-          <label><input type="radio" name="reason" value="I want to know what AI can do for me"> I want to know what AI can do for me</label>
-          <label><input type="radio" name="reason" value="Something else"> Something else</label>
+          <label><input type="radio" name="reason" value="Follow-ups and lead replies" required> Follow-ups &amp; leads</label>
+          <label><input type="radio" name="reason" value="Listings and marketing"> Listings &amp; marketing</label>
+          <label><input type="radio" name="reason" value="Paperwork, email and admin"> Paperwork &amp; admin</label>
+          <label><input type="radio" name="reason" value="I want to know what AI can do for me"> What can AI do?</label>
+          <label class="span2"><input type="radio" name="reason" value="Something else"> Something else</label>
         </div>
+        <input id="f-more" name="more" type="text" maxlength="300" placeholder="Tell us in a few words" aria-label="Tell us in a few words" hidden>
       </fieldset>
-      <div class="field"><label for="f-more">Anything else we should know? <span style="font-weight:400;color:var(--plum-soft)">(optional)</span></label><textarea id="f-more" name="more" rows="2"></textarea></div>
       <p class="err" id="err" role="alert"></p>
       <button class="cta" type="submit">Next: pick a time &rarr;</button>
       <p class="fine">We only use your details to get in touch about your call.</p>
@@ -415,13 +428,32 @@ if (window.TEG_LIVE) {
   var ref = "realestate";
   try { var r = new URLSearchParams(location.search).get("ref") || localStorage.getItem("teg_ref"); if (r) ref = String(r).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || ref; } catch (x) {}
   try { var q = new URLSearchParams(location.search).get("ref"); if (q) localStorage.setItem("teg_ref", ref); } catch (x) {}
+  var more = document.getElementById("f-more");
+  s1.addEventListener("change", function (e) {
+    if (e.target.name !== "reason") return;
+    var other = e.target.value === "Something else";
+    more.hidden = !other; if (other) more.focus();
+  });
+  /* Preload the calendar as soon as we have a name and a valid email,
+     so step 2 is ready the moment they tap Next. */
+  var pre = null;
+  function maybePreload() {
+    var n = s1.elements["name"].value.trim(), m = s1.elements["email"].value.trim();
+    if (n && /^\S+@\S+\.\S+$/.test(m)) loadCal({ name: n, email: m });
+  }
+  s1.elements["email"].addEventListener("blur", maybePreload);
+  s1.elements["email"].addEventListener("input", function () { clearTimeout(pre); pre = setTimeout(maybePreload, 900); });
   var started = false;
   s1.addEventListener("input", function () { err.textContent = ""; if (!started) { started = true; track("QualifierStart"); } });
 
-  var calLoaded = false;
+  var calLoaded = false, calSrc = "";
   function loadCal(a) {
     var parts = a.name.split(/\s+/);
-    cal.setAttribute("data-src", baseSrc + "&firstname=" + encodeURIComponent(parts[0]) + "&lastname=" + encodeURIComponent(parts.slice(1).join(" ")) + "&email=" + encodeURIComponent(a.email));
+    var src = baseSrc + "&firstname=" + encodeURIComponent(parts[0]) + "&lastname=" + encodeURIComponent(parts.slice(1).join(" ")) + "&email=" + encodeURIComponent(a.email);
+    if (src === calSrc) return; calSrc = src;
+    cal.setAttribute("data-src", src);
+    var fr = cal.querySelector("iframe");
+    if (fr) { fr.src = src; return; }
     if (calLoaded) return; calLoaded = true;
     var s = document.createElement("script");
     s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"; s.async = true;
@@ -431,7 +463,7 @@ if (window.TEG_LIVE) {
   s1.addEventListener("submit", function (e) {
     e.preventDefault();
     if (s1.website.value) return;
-    var a = { name: s1.elements["name"].value.trim(), email: s1.elements["email"].value.trim(), reason: s1.reason.value || "", more: s1.more.value.trim() };
+    var a = { name: s1.elements["name"].value.trim(), email: s1.elements["email"].value.trim(), reason: s1.reason.value || "", more: s1.reason.value === "Something else" ? s1.more.value.trim() : "" };
     if (!a.name || !/^\S+@\S+\.\S+$/.test(a.email)) { err.textContent = "Please add your name and a valid email."; return; }
     if (!a.reason) { err.textContent = "Please pick the main reason you're reaching out."; return; }
     window.tegLead = a;
