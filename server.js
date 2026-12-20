@@ -470,6 +470,27 @@ function handleContact(req, res) {
       });
     }
 
+    // Meta ad landing page (998 sales page): also ping Maria's private Slack DM.
+    // SLACK_LEAD_WEBHOOK_URL is a Slack incoming webhook that posts only to her DM.
+    var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
+    if (slackHook && /998 sales page/.test(company)) {
+      var reason = (message.match(/Main reason: (.*)/) || [])[1] || 'not given';
+      var notes = (message.match(/Notes: (.*)/) || [])[1];
+      var src = (message.match(/\(source: ([^)]*)\)/) || [])[1] || 'unknown';
+      fetch(slackHook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: ':rotating_light: New form fill on the $998 ad page\n*' + name + '* (' + email + ')\nMain reason: ' + reason +
+            (notes ? '\nNotes: ' + notes : '') + '\nSource: ' + src + '\nThey were shown the calendar. Check HubSpot to see if they booked.'
+        })
+      }).then(function(r) {
+        if (!r.ok) console.error('[CONTACT] Slack webhook error', r.status);
+      }).catch(function(err) {
+        console.error('[CONTACT] Slack webhook error:', err.message);
+      });
+    }
+
     var resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
       fetch('https://api.resend.com/emails', {
