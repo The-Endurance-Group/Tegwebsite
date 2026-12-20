@@ -424,6 +424,42 @@ function serveStatic(req, res) {
   });
 }
 
+// 998 sales page: emails that filled the form recently, so /api/booked only alerts
+// for real leads (and only once each). In memory; entries expire after 12 hours.
+var recentLeads = new Map();
+
+function handleBooked(req, res) {
+  var body = '';
+  req.on('data', function(chunk) { if (body.length < 4000) body += chunk.toString(); });
+  req.on('end', function() {
+    var params = new URLSearchParams(body);
+    var email = (params.get('email') || '').slice(0, 200).trim().toLowerCase();
+    var when = (params.get('when') || '').slice(0, 100).trim();
+    res.writeHead(200, {'Content-Type': 'application/json'});
+    res.end('{"ok":true}');
+    var lead = recentLeads.get(email);
+    var now = Date.now();
+    recentLeads.forEach(function(v, k) { if (now - v.at > 12 * 3600 * 1000) recentLeads.delete(k); });
+    if (!lead || lead.booked || now - lead.at > 12 * 3600 * 1000) return;
+    lead.booked = true;
+    console.log('[BOOKED]', JSON.stringify({email: email, when: when, ts: new Date().toISOString()}));
+    var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
+    if (!slackHook) return;
+    fetch(slackHook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: ':white_check_mark: BOOKED a call from the $998 ad page\n*' + lead.name + '* (' + email + ')' +
+          (when ? '\nMeeting: ' + when : '') + '\nIt is on Conor\'s calendar.'
+      })
+    }).then(function(r) {
+      if (!r.ok) console.error('[BOOKED] Slack webhook error', r.status);
+    }).catch(function(err) {
+      console.error('[BOOKED] Slack webhook error:', err.message);
+    });
+  });
+}
+
 function handleContact(req, res) {
   var ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
   var body = '';
@@ -474,6 +510,7 @@ function handleContact(req, res) {
     // SLACK_LEAD_WEBHOOK_URL is a Slack incoming webhook that posts only to her DM.
     var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
     if (slackHook && /998 sales page/.test(company)) {
+      recentLeads.set(email.toLowerCase(), { name: name, at: Date.now() });
       var reason = (message.match(/Main reason: (.*)/) || [])[1] || 'not given';
       var notes = (message.match(/Notes: (.*)/) || [])[1];
       var src = (message.match(/\(source: ([^)]*)\)/) || [])[1] || 'unknown';
@@ -481,8 +518,8 @@ function handleContact(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          text: ':rotating_light: New form fill on the $998 ad page\n*' + name + '* (' + email + ')\nMain reason: ' + reason +
-            (notes ? '\nNotes: ' + notes : '') + '\nSource: ' + src + '\nThey were shown the calendar. Check HubSpot to see if they booked.'
+          text: ':memo: FORM FILL (not booked yet) on the $998 ad page\n*' + name + '* (' + email + ')\nMain reason: ' + reason +
+            (notes ? '\nNotes: ' + notes : '') + '\nSource: ' + src + '\nThey were shown the calendar. You will get a :white_check_mark: BOOKED alert if they book.'
         })
       }).then(function(r) {
         if (!r.ok) console.error('[CONTACT] Slack webhook error', r.status);
@@ -2467,6 +2504,10 @@ http.createServer((req, res) => {
   }
   if (req.method === 'POST' && urlPath === '/api/chat') {
     handleChat(req, res);
+    return;
+  }
+  if (req.method === 'POST' && urlPath === '/api/booked') {
+    handleBooked(req, res);
     return;
   }
   if (req.method === 'POST' && urlPath === '/api/contact') {
