@@ -457,6 +457,16 @@ if (window.TEG_LIVE) {
     if (!e.data || !e.data.meetingBookSucceeded || !window.TEG_LIVE) return;
     try { fbq("track", "Schedule"); } catch (x) {}
     try { if (window.clarity) clarity("event", "build_plan_booked"); } catch (x) {}
+    if (window.tegLead && !window.tegBooked) {
+      window.tegBooked = true;
+      var when = "";
+      try {
+        var br = e.data.meetingsPayload.bookingResponse;
+        var t = (br.postResponse && br.postResponse.timerange && br.postResponse.timerange.start) || (br.event && br.event.dateTime);
+        if (t) when = new Date(t).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
+      } catch (x) {}
+      fetch("/api/booked", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ email: window.tegLead.email, when: when }).toString() }).catch(function () {});
+    }
   });
 })();
 </script>
