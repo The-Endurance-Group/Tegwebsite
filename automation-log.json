@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-21",
+    "title": "Claude Quick Write: how to dictate into almost any app, and where it fits for sales and ops teams",
+    "slug": "claude-quick-write-dictation",
+    "url": "https://www.theendurancegroup.com/blog/claude-quick-write-dictation.html",
+    "path": "manual-request",
+    "angle_summary": "Anthropic's Quick Write dictation beta in Claude Desktop (Dec 17, 2026; Free/Pro/Max/Ultra, not Team/Enterprise): setup, default keys, Clean up dictation and Words to recognize, privacy and limits, TEG suggestions for sales and ops teams, and what it does not replace.",
+    "deploy_verified": false,
+    "related_post_updated": "claude-custom-iphone-widgets.html"
+  },
+  {
     "date": "2026-12-15",
     "title": "Claude can now build custom iPhone widgets: what they are and what your business could put on one",
     "slug": "claude-custom-iphone-widgets",
