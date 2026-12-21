@@ -428,6 +428,24 @@ function serveStatic(req, res) {
 // for real leads (and only once each). In memory; entries expire after 12 hours.
 var recentLeads = new Map();
 
+// 998 sales page (Meta ads): send every form fill and booked call to n8n, which
+// finds or creates the HubSpot contact and gives Conor a task due the next day.
+// Uses the same secret as the weekly builds sync (N8N_BUILDS_SECRET).
+var N8N_PPC_LEAD_URL = process.env.N8N_PPC_LEAD_WEBHOOK_URL || 'https://n8n.theendurancegroup.com/webhook/teg-ppc-lead';
+function sendLeadToN8n(payload) {
+  var secret = process.env.N8N_BUILDS_SECRET;
+  if (!secret) return;
+  fetch(N8N_PPC_LEAD_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + secret },
+    body: JSON.stringify(payload)
+  }).then(function(r) {
+    if (!r.ok) console.error('[LEAD] n8n webhook error', r.status);
+  }).catch(function(err) {
+    console.error('[LEAD] n8n webhook error:', err.message);
+  });
+}
+
 function handleBooked(req, res) {
   var body = '';
   req.on('data', function(chunk) { if (body.length < 4000) body += chunk.toString(); });
@@ -443,6 +461,7 @@ function handleBooked(req, res) {
     if (!lead || lead.booked || now - lead.at > 12 * 3600 * 1000) return;
     lead.booked = true;
     console.log('[BOOKED]', JSON.stringify({email: email, when: when, ts: new Date().toISOString()}));
+    sendLeadToN8n({ type: 'booked', name: lead.name, email: email, when: when });
     var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
     if (!slackHook) return;
     fetch(slackHook, {
@@ -509,11 +528,15 @@ function handleContact(req, res) {
     // Meta ad landing page (998 sales page): also ping Maria's private Slack DM.
     // SLACK_LEAD_WEBHOOK_URL is a Slack incoming webhook that posts only to her DM.
     var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
-    if (slackHook && /998 sales page/.test(company)) {
+    var is998 = /998 sales page/.test(company);
+    var reason = (message.match(/Main reason: (.*)/) || [])[1] || 'not given';
+    var notes = (message.match(/Notes: (.*)/) || [])[1];
+    var src = (message.match(/\(source: ([^)]*)\)/) || [])[1] || 'unknown';
+    if (is998) {
       recentLeads.set(email.toLowerCase(), { name: name, at: Date.now() });
-      var reason = (message.match(/Main reason: (.*)/) || [])[1] || 'not given';
-      var notes = (message.match(/Notes: (.*)/) || [])[1];
-      var src = (message.match(/\(source: ([^)]*)\)/) || [])[1] || 'unknown';
+      sendLeadToN8n({ type: 'form', name: name, email: email, reason: reason, notes: notes || '', source: src });
+    }
+    if (slackHook && is998) {
       fetch(slackHook, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
