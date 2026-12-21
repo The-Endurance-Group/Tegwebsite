@@ -37,6 +37,7 @@ window.setupIntroForm = function(opener, opts){
     }
     .ns-radio input{flex:none;width:20px;height:20px;accent-color:var(--color-pink);margin:0;}
     .ns-radio label:has(input:checked){border-color:var(--color-pink);background:var(--tint-pink);}
+    .ns-note{margin:4px 0 18px;padding:12px 14px;border-radius:10px;background:var(--tint-pink);font-size:15px;color:var(--color-ink);}
     .ns-form .btn{width:100%;min-height:50px;font-family:inherit;cursor:pointer;}
     .ns-form .btn[disabled]{opacity:.7;cursor:default;}
     .ns-error{display:none;margin-top:12px;color:#B3261E;font-weight:600;font-size:14px;}
@@ -76,13 +77,7 @@ window.setupIntroForm = function(opener, opts){
             <label for="r-know">How you know them <span class="opt">(optional)</span></label>
             <input type="text" id="r-know" name="how_you_know" autocomplete="off">
           </div>
-          <fieldset id="intro-reward">
-            <legend>Reward preference</legend>
-            <div class="ns-radio">
-              <label><input type="radio" name="reward" value="$200 cash" required> $200 cash</label>
-              <label><input type="radio" name="reward" value="Free build ($799 value)"> Free build ($799 value)</label>
-            </div>
-          </fieldset>
+          <p id="intro-reward" class="ns-note">Your thank-you: a free build once their project is complete and paid.</p>
           <button type="submit" class="btn btn-primary" id="intro-submit">Send intro</button>
           <div class="ns-error" id="intro-error" role="alert"></div>
         </form>
@@ -132,9 +127,8 @@ window.setupIntroForm = function(opener, opts){
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!f.name.value.trim() || !f.their_name.value.trim()) return showErr('Please add both names.');
     if (!emailRe.test(f.email.value.trim()) || !emailRe.test(f.their_email.value.trim())) return showErr('Please check the email addresses.');
-    if (!opts.ownRate && !form.querySelector('input[name="reward"]:checked')) return showErr('Please choose $200 cash or a free build.');
 
-    var reward = opts.ownRate ? 'Their own agreed rate' : form.querySelector('input[name="reward"]:checked').value;
+    var reward = opts.ownRate ? 'Their own agreed rate' : 'Free build';
     var message = 'CLIENT REFERRAL (' + opts.source + ' page)\n\n' +
       'Referred by: ' + f.name.value.trim() + ' <' + f.email.value.trim() + '>\n' +
       'Introducing: ' + f.their_name.value.trim() + ' <' + f.their_email.value.trim() + '>\n' +
