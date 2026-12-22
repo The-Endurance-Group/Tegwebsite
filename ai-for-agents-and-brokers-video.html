@@ -325,6 +325,7 @@ if (window.TEG_LIVE) {
       <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-phone">Mobile number <span style="font-weight:400">(optional, so Conor can text you)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
       <fieldset class="field">
         <legend>What do you want help with?</legend>
         <div class="opts">
@@ -467,7 +468,7 @@ if (window.TEG_LIVE) {
   s1.addEventListener("submit", function (e) {
     e.preventDefault();
     if (s1.website.value) return;
-    var a = { name: s1.elements["name"].value.trim(), email: s1.elements["email"].value.trim(), reason: s1.reason.value || "", more: s1.reason.value === "Something else" ? s1.more.value.trim() : "" };
+    var a = { name: s1.elements["name"].value.trim(), email: s1.elements["email"].value.trim(), phone: s1.elements["phone"].value.trim(), reason: s1.reason.value || "", more: s1.reason.value === "Something else" ? s1.more.value.trim() : "" };
     if (!a.name || !/^\S+@\S+\.\S+$/.test(a.email)) { err.textContent = "Please add your name and a valid email."; return; }
     if (!a.reason) { err.textContent = "Please pick the main reason you're reaching out."; return; }
     window.tegLead = a;
@@ -478,7 +479,7 @@ if (window.TEG_LIVE) {
         try { if (window.clarity) clarity("set", "reason", a.reason); } catch (x) {}
         track("QualifierComplete", { reason: a.reason });
         var body = new URLSearchParams({
-          name: a.name, email: a.email, company: "Real estate (998 sales page)",
+          name: a.name, email: a.email, phone: a.phone, company: "Real estate (998 sales page)",
           message: "New lead from ai-for-agents-and-brokers-video.html (998 sales page) (source: " + ref + ")\nMain reason: " + a.reason + (a.more ? "\nNotes: " + a.more : "") + "\nNext step: they were shown the calendar. If no booking follows, reach out."
         }).toString();
         fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).catch(function () {});

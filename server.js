@@ -446,6 +446,71 @@ function sendLeadToN8n(payload) {
   });
 }
 
+// 998 sales page: Conor wants a ready-to-send text in his lead email, plus a
+// button that opens iMessage on his phone with the number and text filled in.
+var CONOR_CAL_URL = 'https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor';
+function cleanPhone(raw) {
+  var d = String(raw || '').replace(/[^\d+]/g, '');
+  if (!d) return '';
+  if (d.charAt(0) !== '+') {
+    d = d.replace(/\D/g, '');
+    if (d.length === 10) d = '+1' + d;
+    else if (d.length === 11 && d.charAt(0) === '1') d = '+' + d;
+    else if (d.length < 7) return '';
+  }
+  return d;
+}
+function leadTextCopy(type, name, when) {
+  var first = String(name || '').trim().split(/\s+/)[0] || 'there';
+  if (type === 'booked') {
+    return 'Hi ' + first + ', this is Conor from The Endurance Group. Thanks for booking a call' +
+      (when ? ' for ' + when : '') + '! Looking forward to it. Is there anything you want me to look at before we talk?';
+  }
+  return 'Hi ' + first + ', this is Conor from The Endurance Group. Thanks for reaching out about AI for your business! ' +
+    'Do you have 15 minutes this week for a quick call? You can grab a time here: ' + CONOR_CAL_URL;
+}
+function escHtml(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+// Builds the "text them" part of Conor's lead email (plain text + HTML).
+function leadTextBlock(type, name, phone, when) {
+  var copy = leadTextCopy(type, name, when);
+  // iPhone format: sms:NUMBER&body=TEXT opens Messages with both filled in.
+  var smsUrl = phone ? 'sms:' + phone + '&body=' + encodeURIComponent(copy) : '';
+  var text = '\n\n----------------------------\nTEXT MESSAGE TO SEND\n----------------------------\n' + copy + '\n\n' +
+    (phone ? 'Their mobile: ' + phone + '\nOpen in iMessage: ' + smsUrl : 'They did not give a mobile number, so there is no text button. Email them instead.');
+  var html = '<div style="margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:10px;font-family:Arial,sans-serif">' +
+    '<div style="font-weight:bold;margin-bottom:8px">Text message to send</div>' +
+    '<div style="background:#f4f4f6;padding:12px;border-radius:8px;white-space:pre-wrap">' + escHtml(copy) + '</div>' +
+    (phone
+      ? '<div style="margin-top:8px">Their mobile: <a href="tel:' + escHtml(phone) + '">' + escHtml(phone) + '</a></div>' +
+        '<a href="' + escHtml(smsUrl) + '" style="display:inline-block;margin-top:12px;padding:14px 22px;background:#34c759;color:#fff;text-decoration:none;border-radius:10px;font-weight:bold;font-size:16px">Open in iMessage</a>' +
+        '<div style="margin-top:6px;font-size:12px;color:#777">Tap on your phone: opens Messages with their number and this text filled in.</div>'
+      : '<div style="margin-top:8px;color:#777">They did not give a mobile number, so there is no text button. Email them instead.</div>') +
+    '</div>';
+  return { text: text, html: html };
+}
+function sendLeadEmailToConor(subject, replyTo, plain, block) {
+  var resendKey = process.env.RESEND_API_KEY;
+  if (!resendKey) return;
+  fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + resendKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'TEG Website <noreply@theendurancegroup.com>',
+      to: ['csullivan@theendurancegroup.com'],
+      reply_to: replyTo,
+      subject: subject,
+      text: plain + block.text,
+      html: '<div style="font-family:Arial,sans-serif;white-space:pre-wrap">' + escHtml(plain) + '</div>' + block.html
+    })
+  }).then(function(r) {
+    if (!r.ok) return r.text().then(function(t) { console.error('[LEAD EMAIL] Resend error', r.status, t); });
+  }).catch(function(err) {
+    console.error('[LEAD EMAIL] Resend error:', err.message);
+  });
+}
+
 function handleBooked(req, res) {
   var body = '';
   req.on('data', function(chunk) { if (body.length < 4000) body += chunk.toString(); });
@@ -461,7 +526,10 @@ function handleBooked(req, res) {
     if (!lead || lead.booked || now - lead.at > 12 * 3600 * 1000) return;
     lead.booked = true;
     console.log('[BOOKED]', JSON.stringify({email: email, when: when, ts: new Date().toISOString()}));
-    sendLeadToN8n({ type: 'booked', name: lead.name, email: email, when: when });
+    sendLeadToN8n({ type: 'booked', name: lead.name, email: email, when: when, phone: lead.phone || '', text: leadTextCopy('booked', lead.name, when) });
+    sendLeadEmailToConor('BOOKED: ' + lead.name + ' booked a call from the $998 ad page', email,
+      'Name: ' + lead.name + '\nEmail: ' + email + '\nMeeting: ' + (when || 'see your calendar') + '\n\nThey booked a call from the $998 ad page. It is on your calendar.',
+      leadTextBlock('booked', lead.name, lead.phone || '', when));
     var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
     if (!slackHook) return;
     fetch(slackHook, {
@@ -489,6 +557,7 @@ function handleContact(req, res) {
     var email = (params.get('email') || '').slice(0, 200).trim();
     var company = (params.get('company') || '').slice(0, 200).trim();
     var message = (params.get('message') || '').slice(0, 2000).trim();
+    var phone = cleanPhone((params.get('phone') || '').slice(0, 40));
 
     if (!name || !email || !message) {
       res.writeHead(400, {'Content-Type': 'application/json'});
@@ -533,8 +602,8 @@ function handleContact(req, res) {
     var notes = (message.match(/Notes: (.*)/) || [])[1];
     var src = (message.match(/\(source: ([^)]*)\)/) || [])[1] || 'unknown';
     if (is998) {
-      recentLeads.set(email.toLowerCase(), { name: name, at: Date.now() });
-      sendLeadToN8n({ type: 'form', name: name, email: email, reason: reason, notes: notes || '', source: src });
+      recentLeads.set(email.toLowerCase(), { name: name, phone: phone, at: Date.now() });
+      sendLeadToN8n({ type: 'form', name: name, email: email, phone: phone, reason: reason, notes: notes || '', source: src, text: leadTextCopy('form', name) });
     }
     if (slackHook && is998) {
       fetch(slackHook, {
@@ -542,7 +611,7 @@ function handleContact(req, res) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: ':memo: FORM FILL (not booked yet) on the $998 ad page\n*' + name + '* (' + email + ')\nMain reason: ' + reason +
-            (notes ? '\nNotes: ' + notes : '') + '\nSource: ' + src + '\nThey were shown the calendar. You will get a :white_check_mark: BOOKED alert if they book.'
+            (notes ? '\nNotes: ' + notes : '') + (phone ? '\nMobile: ' + phone : '') + '\nSource: ' + src + '\nThey were shown the calendar. You will get a :white_check_mark: BOOKED alert if they book.'
         })
       }).then(function(r) {
         if (!r.ok) console.error('[CONTACT] Slack webhook error', r.status);
@@ -551,8 +620,12 @@ function handleContact(req, res) {
       });
     }
 
+    var plainLead = 'Name: ' + name + '\nEmail: ' + email + (phone ? '\nMobile: ' + phone : '') + '\nCompany: ' + (company || 'Not provided') + '\n\n' + message;
+    if (is998) {
+      sendLeadEmailToConor('New message from ' + name + (company ? ' (' + company + ')' : ''), email, plainLead, leadTextBlock('form', name, phone));
+    }
     var resendKey = process.env.RESEND_API_KEY;
-    if (resendKey) {
+    if (resendKey && !is998) {
       fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
