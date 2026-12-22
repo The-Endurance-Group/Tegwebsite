@@ -476,7 +476,8 @@ function escHtml(t) {
 function leadTextBlock(type, name, phone, when) {
   var copy = leadTextCopy(type, name, when);
   // iPhone format: sms:NUMBER&body=TEXT opens Messages with both filled in.
-  var smsUrl = phone ? 'sms:' + phone + '&body=' + encodeURIComponent(copy) : '';
+  // https link (not sms:) because Gmail removes sms: links; /text opens Messages.
+  var smsUrl = phone ? 'https://www.theendurancegroup.com/text?to=' + encodeURIComponent(phone) + '&body=' + encodeURIComponent(copy) : '';
   var text = '\n\n----------------------------\nTEXT MESSAGE TO SEND\n----------------------------\n' + copy + '\n\n' +
     (phone ? 'Their mobile: ' + phone + '\nOpen in iMessage: ' + smsUrl : 'They did not give a mobile number, so there is no text button. Email them instead.');
   var html = '<div style="margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:10px;font-family:Arial,sans-serif">' +
@@ -490,6 +491,34 @@ function leadTextBlock(type, name, phone, when) {
     '</div>';
   return { text: text, html: html };
 }
+// /text?to=+12075550100&body=... : Gmail strips sms: links from emails, so the
+// "Open in iMessage" button in Conor's lead email points here instead. This page
+// opens Messages with the number and text filled in (and has a button to tap).
+function handleTextLink(req, res) {
+  var q = new URLSearchParams((req.url.split('?')[1]) || '');
+  var to = String(q.get('to') || '').replace(/[^\d+]/g, '').slice(0, 20);
+  var body = String(q.get('body') || '').slice(0, 1000);
+  if (!/^\+?\d{7,15}$/.test(to)) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Missing or bad phone number.');
+    return;
+  }
+  var sms = 'sms:' + to + '&body=' + encodeURIComponent(body);
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="robots" content="noindex"><title>Text ' + escHtml(to) + '</title>' +
+    '<style>body{font-family:-apple-system,Arial,sans-serif;max-width:480px;margin:40px auto;padding:0 20px;color:#222}' +
+    'a.b{display:block;text-align:center;padding:18px;background:#34c759;color:#fff;border-radius:14px;font-weight:700;font-size:20px;text-decoration:none}' +
+    '.t{background:#f2f2f5;padding:14px;border-radius:12px;white-space:pre-wrap;margin:18px 0}small{color:#777}</style></head><body>' +
+    '<p>Text to <b>' + escHtml(to) + '</b></p>' +
+    '<a class="b" href="' + escHtml(sms) + '">Open in Messages</a>' +
+    '<div class="t">' + escHtml(body) + '</div>' +
+    '<small>If Messages does not open, copy the text above and send it from your phone.</small>' +
+    '<script>setTimeout(function(){location.href=' + JSON.stringify(sms).replace(/</g, '\\u003c') + ';},300);</script>' +
+    '</body></html>';
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(html);
+}
+
 function sendLeadEmailToConor(subject, replyTo, plain, block) {
   var resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) return;
@@ -2600,6 +2629,10 @@ http.createServer((req, res) => {
   }
   if (req.method === 'POST' && urlPath === '/api/chat') {
     handleChat(req, res);
+    return;
+  }
+  if (req.method === 'GET' && urlPath === '/text') {
+    handleTextLink(req, res);
     return;
   }
   if (req.method === 'POST' && urlPath === '/api/booked') {
