@@ -77,7 +77,7 @@ window.setupIntroForm = function(opener, opts){
             <label for="r-know">How you know them <span class="opt">(optional)</span></label>
             <input type="text" id="r-know" name="how_you_know" autocomplete="off">
           </div>
-          <p id="intro-reward" class="ns-note">Your thank-you: a free build once their project is complete and paid.</p>
+          <p id="intro-reward" class="ns-note">We offer free builds or commission once their project is complete and paid. Let us know which you prefer.</p>
           <button type="submit" class="btn btn-primary" id="intro-submit">Send intro</button>
           <div class="ns-error" id="intro-error" role="alert"></div>
         </form>
@@ -128,7 +128,7 @@ window.setupIntroForm = function(opener, opts){
     if (!f.name.value.trim() || !f.their_name.value.trim()) return showErr('Please add both names.');
     if (!emailRe.test(f.email.value.trim()) || !emailRe.test(f.their_email.value.trim())) return showErr('Please check the email addresses.');
 
-    var reward = opts.ownRate ? 'Their own agreed rate' : 'Free build';
+    var reward = opts.ownRate ? 'Their own agreed rate' : 'Free build or commission (not chosen yet)';
     var message = 'CLIENT REFERRAL (' + opts.source + ' page)\n\n' +
       'Referred by: ' + f.name.value.trim() + ' <' + f.email.value.trim() + '>\n' +
       'Introducing: ' + f.their_name.value.trim() + ' <' + f.their_email.value.trim() + '>\n' +
