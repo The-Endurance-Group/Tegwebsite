@@ -326,14 +326,72 @@ async function handleChat(req, res) {
   }
 }
 
+// One address per page. Every other spelling of it gets a single 301 to the address
+// in its canonical tag (or its .html file when it has none), so Search Console sees no duplicates.
+const SITE_ORIGIN = 'https://www.theendurancegroup.com';
+
+const RETIRED_PAGES = {
+  '/claude': '/',
+  '/how-to-get-started': '/contact.html',
+  '/pricing': '/contact.html',
+  '/industries': '/success.html',
+  '/staff-augmentation': '/how-we-work.html',
+  '/your-claude-team': '/how-we-work.html',
+  '/managed-claude': '/how-we-work.html',
+  '/solutions': '/how-we-work.html',
+  '/ideas': '/success.html',
+  '/ai-assessment': '/contact.html',
+  '/blog/why-we-price-ai-projects-based-on-value': '/blog.html',
+  '/blog/how-to-find-ai-value-in-your-business': '/blog.html',
+  '/book-value-assessment': '/contact.html',
+  '/sample-ai-value-assessment': '/contact.html'
+};
+
+function buildPageAliases() {
+  const aliases = new Map();
+  (function walk(dir) {
+    fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).forEach(function (entry) {
+      if (entry.name.startsWith('.') || entry.name === 'node_modules') return;
+      const rel = dir + '/' + entry.name;
+      if (entry.isDirectory()) return walk(rel);
+      if (!entry.name.endsWith('.html')) return;
+      const bare = rel.slice(0, -5);
+      const tag = /<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i.exec(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+      const canonical = tag && tag[1].startsWith(SITE_ORIGIN) ? tag[1].slice(SITE_ORIGIN.length) : '';
+      // A canonical that points at a different page does not move this one.
+      let final = rel;
+      if (canonical === bare || (canonical === '/' && rel === '/operations.html')) final = canonical;
+      aliases.set(rel, final);
+      aliases.set(bare, final);
+    });
+  })('');
+  ['/', '/index', '/index.html', '/operations', '/operations.html'].forEach(function (p) { aliases.set(p, '/'); });
+  Object.keys(RETIRED_PAGES).forEach(function (p) {
+    aliases.set(p, RETIRED_PAGES[p]);
+    aliases.set(p + '.html', RETIRED_PAGES[p]);
+  });
+  return aliases;
+}
+const PAGE_ALIASES = buildPageAliases();
+
+// Returns the address to redirect to, or null if urlPath is already final or is not a page.
+function canonicalTarget(urlPath) {
+  let clean;
+  try { clean = path.posix.normalize(decodeURIComponent(urlPath)); } catch (err) { return null; }
+  if (clean.length > 1) clean = clean.replace(/\/$/, '');
+  const target = PAGE_ALIASES.get(clean);
+  return target && target !== urlPath ? target : null;
+}
+
+function redirect301(res, location, originalUrl) {
+  const q = originalUrl.indexOf('?');
+  res.writeHead(301, { Location: q === -1 ? location : location + originalUrl.slice(q) });
+  res.end();
+}
+
 function serveStatic(req, res) {
   let urlPath = decodeURIComponent(req.url.split('?')[0]);
   if (urlPath === '/') urlPath = '/operations.html';
-  else if (urlPath === '/index.html' || urlPath === '/index') {
-    res.writeHead(301, { Location: '/' });
-    res.end();
-    return;
-  }
   else if (urlPath.endsWith('/')) urlPath += 'index.html';
 
   const filePath = path.normalize(path.join(ROOT, urlPath));
@@ -2615,8 +2673,7 @@ http.createServer((req, res) => {
   var urlPath = req.url.split('?')[0];
   // The old realestate. landing page now lives at /realestate on the main site.
   if (/^realestate\./i.test(req.headers.host || '')) {
-    res.writeHead(301, { Location: 'https://www.theendurancegroup.com/realestate' });
-    res.end();
+    redirect301(res, 'https://www.theendurancegroup.com/realestate', req.url);
     return;
   }
   if (urlPath === '/api/builds') {
@@ -2693,44 +2750,12 @@ http.createServer((req, res) => {
     res.end(ROBOTS_TXT);
     return;
   }
-  if (urlPath === '/claude-setup') {
-    req.url = '/claude-setup.html';
-  }
-  // Duplicate URLs 301 to their canonical form so Search Console stops reporting them as alternates.
-  const canonicalRedirects = {
-    '/operations': '/', '/operations.html': '/',
-    '/ai-policy.html': '/ai-policy',
-    '/ai-policy-example.html': '/ai-policy-example'
-  };
-  if (canonicalRedirects[urlPath]) {
-    res.writeHead(301, { Location: canonicalRedirects[urlPath] });
-    res.end();
-    return;
-  }
-  if (urlPath === '/claude' || urlPath === '/claude.html') {
-    res.writeHead(301, { Location: '/' });
-    res.end();
-    return;
-  }
-  const removedPages = {
-    '/how-to-get-started': '/contact.html', '/how-to-get-started.html': '/contact.html',
-    '/pricing': '/contact.html', '/pricing.html': '/contact.html',
-    '/industries': '/success.html', '/industries.html': '/success.html',
-    '/staff-augmentation': '/how-we-work.html', '/staff-augmentation.html': '/how-we-work.html',
-    '/your-claude-team': '/how-we-work.html', '/your-claude-team.html': '/how-we-work.html',
-    '/managed-claude': '/how-we-work.html', '/managed-claude.html': '/how-we-work.html',
-    '/solutions': '/how-we-work.html', '/solutions.html': '/how-we-work.html',
-    '/ideas': '/success.html', '/ideas.html': '/success.html',
-    '/ai-assessment': '/contact.html', '/ai-assessment.html': '/contact.html',
-    '/blog/why-we-price-ai-projects-based-on-value': '/blog.html', '/blog/why-we-price-ai-projects-based-on-value.html': '/blog.html',
-    '/blog/how-to-find-ai-value-in-your-business': '/blog.html', '/blog/how-to-find-ai-value-in-your-business.html': '/blog.html',
-    '/book-value-assessment': '/contact.html', '/book-value-assessment.html': '/contact.html',
-    '/sample-ai-value-assessment': '/contact.html', '/sample-ai-value-assessment.html': '/contact.html'
-  };
-  if (removedPages[urlPath]) {
-    res.writeHead(301, { Location: removedPages[urlPath] });
-    res.end();
-    return;
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    const target = canonicalTarget(urlPath);
+    if (target) {
+      redirect301(res, target, req.url);
+      return;
+    }
   }
   // Extensionless URLs: rewrite /foo → /foo.html when no extension present
   if (urlPath !== '/' && !path.extname(urlPath)) {
