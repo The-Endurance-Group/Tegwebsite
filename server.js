@@ -4,6 +4,7 @@ const path = require('path');
 const zlib = require('zlib');
 const { handleBuilds } = require('./builds-api');
 const { handleDashboard } = require('./dashboard-api');
+const { lookupLinkedIn } = require('./linkedin-lookup');
 
 const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
@@ -549,6 +550,30 @@ function leadTextBlock(type, name, phone, when) {
     '</div>';
   return { text: text, html: html };
 }
+// Builds the LinkedIn part of Conor's lead email from a lookupLinkedIn result.
+function leadLinkedInBlock(li) {
+  if (li.status === 'off') return { text: '', html: '' };
+  var line, link = '';
+  if (li.status === 'found') {
+    var job = [li.title, li.company].filter(Boolean).join(' at ');
+    line = (li.checked ? 'Profile: ' : 'Name not checked, look before you connect. ') + [li.name, job].filter(Boolean).join(', ');
+    link = li.url;
+  } else if (li.status === 'mismatch') {
+    line = 'No match. This email came back under a different name (' + li.name + '), so it is not linked.';
+  } else if (li.status === 'none') {
+    line = 'No LinkedIn profile found for this email.';
+  } else {
+    line = 'The LinkedIn lookup did not work this time. Search for them by name.';
+  }
+  line = line.trim();
+  return {
+    text: '\n\n----------------------------\nLINKEDIN\n----------------------------\n' + line + (link ? '\n' + link : ''),
+    html: '<div style="margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:10px;font-family:Arial,sans-serif">' +
+      '<div style="font-weight:bold;margin-bottom:8px">LinkedIn</div><div>' + escHtml(line) + '</div>' +
+      (link ? '<a href="' + escHtml(link) + '" style="display:inline-block;margin-top:12px;padding:14px 22px;background:#0a66c2;color:#fff;text-decoration:none;border-radius:10px;font-weight:bold;font-size:16px">Open LinkedIn profile</a>' : '') +
+      '</div>'
+  };
+}
 // /text?to=+12075550100&body=... : Gmail strips sms: links from emails, so the
 // "Open in iMessage" button in Conor's lead email points here instead. This page
 // opens Messages with the number and text filled in (and has a button to tap).
@@ -577,9 +602,11 @@ function handleTextLink(req, res) {
   res.end(html);
 }
 
-function sendLeadEmailToConor(subject, replyTo, plain, block) {
+// Waits for the LinkedIn lookup (8 seconds at most) and then always sends.
+async function sendLeadEmailToConor(subject, replyTo, plain, block, linkedInLookup) {
   var resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) return;
+  var li = leadLinkedInBlock(await linkedInLookup);
   fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + resendKey, 'Content-Type': 'application/json' },
@@ -588,8 +615,8 @@ function sendLeadEmailToConor(subject, replyTo, plain, block) {
       to: ['csullivan@theendurancegroup.com'],
       reply_to: replyTo,
       subject: subject,
-      text: plain + block.text,
-      html: '<div style="font-family:Arial,sans-serif;white-space:pre-wrap">' + escHtml(plain) + '</div>' + block.html
+      text: plain + block.text + li.text,
+      html: '<div style="font-family:Arial,sans-serif;white-space:pre-wrap">' + escHtml(plain) + '</div>' + block.html + li.html
     })
   }).then(function(r) {
     if (!r.ok) return r.text().then(function(t) { console.error('[LEAD EMAIL] Resend error', r.status, t); });
@@ -616,7 +643,7 @@ function handleBooked(req, res) {
     sendLeadToN8n({ type: 'booked', name: lead.name, email: email, when: when, phone: lead.phone || '', text: leadTextCopy('booked', lead.name, when) });
     sendLeadEmailToConor('BOOKED: ' + lead.name + ' booked a call from the $998 ad page', email,
       'Name: ' + lead.name + '\nEmail: ' + email + '\nMeeting: ' + (when || 'see your calendar') + '\n\nThey booked a call from the $998 ad page. It is on your calendar.',
-      leadTextBlock('booked', lead.name, lead.phone || '', when));
+      leadTextBlock('booked', lead.name, lead.phone || '', when), lead.linkedIn);
     var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
     if (!slackHook) return;
     fetch(slackHook, {
@@ -689,7 +716,10 @@ function handleContact(req, res) {
     var notes = (message.match(/Notes: (.*)/) || [])[1];
     var src = (message.match(/\(source: ([^)]*)\)/) || [])[1] || 'unknown';
     if (is998) {
-      recentLeads.set(email.toLowerCase(), { name: name, phone: phone, at: Date.now() });
+      // Looked up once per lead: the booked email reuses the same result.
+      var earlier = recentLeads.get(email.toLowerCase());
+      var linkedIn = earlier && earlier.name === name ? earlier.linkedIn : lookupLinkedIn(email.toLowerCase(), name);
+      recentLeads.set(email.toLowerCase(), { name: name, phone: phone, at: Date.now(), linkedIn: linkedIn });
       sendLeadToN8n({ type: 'form', name: name, email: email, phone: phone, reason: reason, notes: notes || '', source: src, text: leadTextCopy('form', name) });
     }
     if (slackHook && is998) {
@@ -709,7 +739,7 @@ function handleContact(req, res) {
 
     var plainLead = 'Name: ' + name + '\nEmail: ' + email + (phone ? '\nMobile: ' + phone : '') + '\nCompany: ' + (company || 'Not provided') + '\n\n' + message;
     if (is998) {
-      sendLeadEmailToConor('New message from ' + name + (company ? ' (' + company + ')' : ''), email, plainLead, leadTextBlock('form', name, phone));
+      sendLeadEmailToConor('New message from ' + name + (company ? ' (' + company + ')' : ''), email, plainLead, leadTextBlock('form', name, phone), linkedIn);
     }
     var resendKey = process.env.RESEND_API_KEY;
     if (resendKey && !is998) {
