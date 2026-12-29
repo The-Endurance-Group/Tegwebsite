@@ -9,14 +9,14 @@ const eastern = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
 });
 
-// Weekdays, 9:00am to 5:00pm Eastern, on the half hour, up to 60 days out.
-function validSlot(start, now) {
+// Weekdays, 9:00am to 5:00pm Eastern, starting on the half hour, up to 60 days out.
+function validSlot(start, now, length) {
   if (isNaN(start) || start.getTime() <= now || start.getTime() > now + 60 * 86400000) return false;
   if (start.getUTCSeconds() || start.getUTCMilliseconds()) return false;
   const p = {};
   eastern.formatToParts(start).forEach(function (x) { p[x.type] = x.value; });
   const hour = Number(p.hour), minute = Number(p.minute);
-  return p.weekday !== 'Sat' && p.weekday !== 'Sun' && hour >= 9 && hour < 17 && minute % SLOT_MINUTES === 0;
+  return p.weekday !== 'Sat' && p.weekday !== 'Sun' && hour >= 9 && hour * 60 + minute + length <= 17 * 60 && minute % SLOT_MINUTES === 0;
 }
 
 function send(res, status, body) {
@@ -36,13 +36,14 @@ async function handleBookCall(req, res, { readBody, clientIp, isRateLimited }) {
   const get = function (k, n) { return (params.get(k) || '').trim().slice(0, n); };
   const email = get('email', 200).toLowerCase();
   const start = new Date(get('start', 40));
-  if (!/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(email) || !validSlot(start, Date.now())) {
+  const length = params.get('duration') === '60' ? 60 : SLOT_MINUTES;
+  if (!/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(email) || !validSlot(start, Date.now(), length)) {
     return send(res, 400, { ok: false, error: 'Please pick another time' });
   }
   const booking = {
     name: get('name', 100), email: email, phone: get('phone', 40), reason: get('reason', 100),
     notes: get('notes', 300), source: get('source', 40),
-    start: start.toISOString(), end: new Date(start.getTime() + SLOT_MINUTES * 60000).toISOString()
+    start: start.toISOString(), end: new Date(start.getTime() + length * 60000).toISOString()
   };
   try {
     const r = await fetch(WEBHOOK_URL, {

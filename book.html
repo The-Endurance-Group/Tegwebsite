@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Book a call | The Endurance Group</title>
-<meta name="description" content="Pick a time for a 30-minute call with The Endurance Group.">
+<meta name="description" content="Pick a time for a call with The Endurance Group.">
 <meta name="theme-color" content="#201c22">
 <link rel="icon" type="image/png" href="images/favicon-network.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +24,12 @@ main{max-width:640px;margin:0 auto;padding:24px 12px 48px}
 h1{font-family:var(--head);font-weight:800;font-size:1.6rem;line-height:1.2;margin:0 0 6px}
 h2{font-family:var(--head);font-weight:700;font-size:1rem;margin:20px 0 10px}
 .ps{color:var(--plum-soft);font-size:.95rem;margin:0}
-.days,.times{display:grid;gap:8px}
+.days,.times,.lengths{display:grid;gap:8px}
+.lengths{grid-template-columns:repeat(2,1fr)}
 .days{grid-template-columns:repeat(5,1fr)}
 .times{grid-template-columns:repeat(4,1fr)}
-.days button,.times button{font:inherit;font-size:.9rem;font-weight:700;line-height:1.25;padding:10px 4px;border:1.5px solid #e3dbe0;border-radius:10px;background:#fff;color:var(--plum);cursor:pointer}
-.days button[aria-pressed="true"],.times button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.days button,.times button,.lengths button{font:inherit;font-size:.9rem;font-weight:700;line-height:1.25;padding:10px 4px;border:1.5px solid #e3dbe0;border-radius:10px;background:#fff;color:var(--plum);cursor:pointer}
+.days button[aria-pressed="true"],.times button[aria-pressed="true"],.lengths button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 label{display:block;font-weight:700;font-size:.92rem;margin:0 0 12px}
 label span{font-weight:400}
@@ -47,8 +48,10 @@ input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,1
 <main>
   <div class="card">
     <h1>Book a call</h1>
-    <p class="ps" id="intro">30 minutes with The Endurance Group. Times are Eastern.</p>
+    <p class="ps" id="intro">A call with The Endurance Group. Times are Eastern.</p>
     <form id="form" novalidate>
+      <h2>How long?</h2>
+      <div class="lengths" id="lengths" role="group" aria-label="Call length"></div>
       <h2>Pick a day</h2>
       <div class="days" id="days" role="group" aria-label="Day"></div>
       <h2>Pick a time</h2>
@@ -66,10 +69,11 @@ input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,1
   </div>
 </main>
 <script>
-/* Shareable booking page: weekdays, 9:00 to 5:00 Eastern, in 30 minute slots.
+/* Shareable booking page: weekdays, 9:00 to 5:00 Eastern, 30 or 60 minutes, starting on the half hour.
    Bookings go to /api/book-call, which calls the n8n flow. Add ?ref=name to a link to tag its source. */
 (function () {
-  var TZ = "America/New_York", picked = null;
+  var TZ = "America/New_York", picked = null, length = 30, dayIndex = 0;
+  var lengthsEl = document.getElementById("lengths");
   var live = /(^|\.)theendurancegroup\.com$/.test(location.hostname);
   var form = document.getElementById("form"), err = document.getElementById("err"), bookBtn = document.getElementById("book");
   var daysEl = document.getElementById("days"), timesEl = document.getElementById("times");
@@ -81,7 +85,8 @@ input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,1
     for (; days.length <= 10 && t < Date.now() + 30 * 86400000; t += step) {
       var d = new Date(t), wd = fmt(d, { weekday: "short" });
       var hour = Number(fmt(d, { hour: "numeric", hourCycle: "h23" }));
-      if (wd === "Sat" || wd === "Sun" || hour < 9 || hour >= 17) continue;
+      var minutes = hour * 60 + Number(fmt(d, { minute: "numeric" }));
+      if (wd === "Sat" || wd === "Sun" || hour < 9 || minutes + length > 17 * 60) continue;
       var key = fmt(d, { weekday: "short", month: "short", day: "numeric" });
       if (!days.length || days[days.length - 1].key !== key) days.push({ key: key, slots: [] });
       days[days.length - 1].slots.push(d);
@@ -101,12 +106,19 @@ input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,1
     picked = d; err.textContent = "";
     bookBtn.textContent = d ? "Book " + whenText(d) : "Pick a time";
   }
-  slotsByDay().forEach(function (day, i) {
+  function buildDays() {
+   daysEl.innerHTML = ""; timesEl.innerHTML = ""; pick(null);
+   slotsByDay().forEach(function (day, i) {
     var b = button(day.key, daysEl, function () {
-      timesEl.innerHTML = ""; pick(null);
+      dayIndex = i; timesEl.innerHTML = ""; pick(null);
       day.slots.forEach(function (d) { button(fmt(d, { hour: "numeric", minute: "2-digit" }), timesEl, function () { pick(d); }); });
     });
-    if (i === 0) b.click();
+    if (i === dayIndex) b.click();
+   });
+  }
+  [30, 60].forEach(function (n) {
+    var b = button(n === 60 ? "1 hour" : "30 minutes", lengthsEl, function () { length = n; buildDays(); });
+    if (n === length) b.click();
   });
   function showBooked(d) {
     form.hidden = true; document.getElementById("intro").hidden = true;
@@ -124,7 +136,7 @@ input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,1
     /* Review copies never create real calendar events. */
     if (!live) { showBooked(d); return; }
     bookBtn.disabled = true; bookBtn.textContent = "Booking...";
-    var body = new URLSearchParams({ name: name, email: email, phone: f.phone.value.trim(), notes: f.notes.value.trim(), source: ref, start: d.toISOString() });
+    var body = new URLSearchParams({ name: name, email: email, phone: f.phone.value.trim(), notes: f.notes.value.trim(), source: ref, start: d.toISOString(), duration: length });
     fetch("/api/book-call", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
       .then(function (r) { if (!r.ok) throw new Error(r.status); showBooked(d); })
       .catch(function () {
