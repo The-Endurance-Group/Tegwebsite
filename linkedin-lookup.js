@@ -1,15 +1,16 @@
 // Finds a lead's LinkedIn profile from their email, for Conor's $998 lead emails.
-// Uses MoltSets (https://app.moltsets.com/mcp/). Set MOLTSETS_API_KEY to turn it on.
+// Tries MoltSets first (MOLTSETS_API_KEY). If that finds nothing, finds someone with a
+// different last name, or fails, tries Apollo (APOLLO_API_KEY). Either key works alone.
 //
-// lookupLinkedIn(email, name) never throws and always settles within TIMEOUT_MS, so
-// the lead email is always sent. It resolves to one of:
+// lookupLinkedIn(email, name) never throws and always settles within TIMEOUT_MS per
+// provider, so the lead email is always sent. It resolves to one of:
 //   { status: 'found', url, checked, name, title, company }  checked = last name matches the lead
 //   { status: 'mismatch', name }   a profile came back, but for someone else: not linked
 //   { status: 'none' }             no profile for this email
 //   { status: 'error' }            lookup failed or timed out
-//   { status: 'off' }              MOLTSETS_API_KEY is not set
+//   { status: 'off' }              neither key is set
 
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 5000;
 
 function cleanLinkedInUrl(raw) {
   var m = String(raw || '').trim().match(/^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/([^\/?#\s"'<>]+)/i);
@@ -82,26 +83,63 @@ function findProfile(v) {
   return null;
 }
 
-async function lookupLinkedIn(email, name) {
-  if (!process.env.MOLTSETS_API_KEY) return { status: 'off' };
+async function askMoltSets(email) {
   var signal = AbortSignal.timeout(TIMEOUT_MS);
-  try {
-    // The profile lookup includes a name to check. The plain one is the backup.
-    var firstError = null, p = null;
-    try { p = findProfile(await callMoltSets('hem_to_business_profile', email, signal)); }
-    catch (err) { firstError = err; }
-    if (!p) p = findProfile(await callMoltSets('hem_to_best_linkedin', email, signal));
-    if (!p) {
-      if (firstError) throw firstError;
-      return { status: 'none' };
+  // The profile lookup includes a name to check. The plain one is the backup.
+  var firstError = null, p = null;
+  try { p = findProfile(await callMoltSets('hem_to_business_profile', email, signal)); }
+  catch (err) { firstError = err; }
+  if (!p) p = findProfile(await callMoltSets('hem_to_best_linkedin', email, signal));
+  if (!p && firstError) throw firstError;
+  return p;
+}
+
+// Sends only the email, not the lead's name: the name that comes back is what we check
+// the match against, so it must not be an echo of what we sent.
+async function askApollo(email) {
+  var base = process.env.APOLLO_API_URL || 'https://api.apollo.io/api/v1/people/match';
+  var r = await fetch(base + '?' + new URLSearchParams({ email: email, reveal_personal_emails: 'false', reveal_phone_number: 'false' }), {
+    method: 'POST',
+    headers: { 'x-api-key': process.env.APOLLO_API_KEY, 'Content-Type': 'application/json', 'Accept': 'application/json', 'Cache-Control': 'no-cache' },
+    signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  var person = (await r.json()).person;
+  if (!person || person.match_confidence === 'low' || person.match_confidence === 'none') return null;
+  var url = cleanLinkedInUrl(person.linkedin_url);
+  if (!url) return null;
+  return {
+    url: url,
+    name: person.name || [person.first_name, person.last_name].filter(Boolean).join(' '),
+    title: person.title || '',
+    company: (person.organization && person.organization.name) || ''
+  };
+}
+
+async function lookupLinkedIn(email, name) {
+  var providers = [];
+  if (process.env.MOLTSETS_API_KEY) providers.push(['MoltSets', askMoltSets]);
+  if (process.env.APOLLO_API_KEY) providers.push(['Apollo', askApollo]);
+  if (!providers.length) return { status: 'off' };
+
+  var unchecked = null, mismatch = null, answered = false;
+  for (var i = 0; i < providers.length; i++) {
+    var label = providers[i][0], p;
+    try { p = await providers[i][1](email); }
+    catch (err) {
+      console.error('[LINKEDIN] ' + label + ' lookup failed:', err.message);
+      continue;
     }
-    var same = sameName(name, p.name);
-    if (same === false) return { status: 'mismatch', name: String(p.name) };
-    return { status: 'found', url: p.url, checked: same === true, name: String(p.name || ''), title: String(p.title || ''), company: String(p.company || '') };
-  } catch (err) {
-    console.error('[LINKEDIN] lookup failed:', err.message);
-    return { status: 'error' };
+    answered = true;
+    var same = p ? sameName(name, p.name) : null;
+    console.log('[LINKEDIN] ' + label + ':', !p ? 'no profile' : same === true ? 'match' : same === false ? 'different name' : 'profile without a name');
+    if (!p) continue;
+    if (same === false) { mismatch = mismatch || { status: 'mismatch', name: String(p.name) }; continue; }
+    var found = { status: 'found', url: p.url, checked: same === true, name: String(p.name || ''), title: String(p.title || ''), company: String(p.company || '') };
+    if (found.checked) return found;
+    unchecked = unchecked || found;
   }
+  return unchecked || mismatch || { status: answered ? 'none' : 'error' };
 }
 
 module.exports = { lookupLinkedIn: lookupLinkedIn };
