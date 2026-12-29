@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a call | The Endurance Group</title>
+<meta name="description" content="Pick a time for a 30-minute call with The Endurance Group.">
+<meta name="theme-color" content="#201c22">
+<link rel="icon" type="image/png" href="images/favicon-network.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#201c22;--plum-soft:#4a4350;--pink:#c45c8a;--pink-dark:#a8446f;--teal:#4a7c78;--gold:#c9a24b;--line:#e7e0e3;
+  --head:"Montserrat","Segoe UI",system-ui,sans-serif;--body:"Lato","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#faf7f4;color:var(--plum);font-family:var(--body);font-size:1.05rem;line-height:1.5}
+.bar{background:var(--plum);padding:12px 16px;text-align:center}
+.bar img{height:34px;width:auto}
+main{max-width:640px;margin:0 auto;padding:24px 12px 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(32,28,34,.10);padding:24px 18px}
+h1{font-family:var(--head);font-weight:800;font-size:1.6rem;line-height:1.2;margin:0 0 6px}
+h2{font-family:var(--head);font-weight:700;font-size:1rem;margin:20px 0 10px}
+.ps{color:var(--plum-soft);font-size:.95rem;margin:0}
+.days,.times{display:grid;gap:8px}
+.days{grid-template-columns:repeat(5,1fr)}
+.times{grid-template-columns:repeat(4,1fr)}
+.days button,.times button{font:inherit;font-size:.9rem;font-weight:700;line-height:1.25;padding:10px 4px;border:1.5px solid #e3dbe0;border-radius:10px;background:#fff;color:var(--plum);cursor:pointer}
+.days button[aria-pressed="true"],.times button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:700;font-size:.92rem;margin:0 0 12px}
+label span{font-weight:400}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:1rem;padding:12px 13px;border:1.5px solid #d8d0d5;border-radius:10px;color:var(--plum)}
+input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,124,120,.18)}
+.hp{position:absolute;left:-9999px}
+.err{color:#b42318;font-size:.9rem;min-height:1.2em;margin:4px 0 8px}
+.cta{width:100%;background:var(--pink);color:#fff;font-family:var(--head);font-weight:800;font-size:1.15rem;padding:14px 20px;border:0;border-radius:12px;cursor:pointer;box-shadow:0 6px 0 var(--pink-dark)}
+.cta:disabled{opacity:.5;cursor:default}
+#booked{font-weight:700;font-size:1.15rem;margin:20px 0 0}
+@media (max-width:520px){.times{grid-template-columns:repeat(3,1fr)}.days button{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="bar"><img src="images/logo-light.webp" alt="The Endurance Group" width="180" height="30"></div>
+<main>
+  <div class="card">
+    <h1>Book a call</h1>
+    <p class="ps" id="intro">30 minutes with The Endurance Group. Times are Eastern.</p>
+    <form id="form" novalidate>
+      <h2>Pick a day</h2>
+      <div class="days" id="days" role="group" aria-label="Day"></div>
+      <h2>Pick a time</h2>
+      <div class="times" id="times" role="group" aria-label="Time, Eastern"></div>
+      <h2>Your details</h2>
+      <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Mobile number <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <label>What would you like to talk about? <span>(optional)</span><input name="notes" type="text" maxlength="300"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="cta" type="submit" id="book">Pick a time</button>
+    </form>
+    <p id="booked" role="status" hidden></p>
+  </div>
+</main>
+<script>
+/* Shareable booking page: weekdays, 9:00 to 5:00 Eastern, in 30 minute slots.
+   Bookings go to /api/book-call, which calls the n8n flow. Add ?ref=name to a link to tag its source. */
+(function () {
+  var TZ = "America/New_York", picked = null;
+  var live = /(^|\.)theendurancegroup\.com$/.test(location.hostname);
+  var form = document.getElementById("form"), err = document.getElementById("err"), bookBtn = document.getElementById("book");
+  var daysEl = document.getElementById("days"), timesEl = document.getElementById("times");
+  var ref = (new URLSearchParams(location.search).get("ref") || "booking-link").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+  function fmt(d, opts) { opts.timeZone = TZ; return d.toLocaleString("en-US", opts); }
+  function whenText(d) { return fmt(d, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET"; }
+  function slotsByDay() {
+    var days = [], step = 1800000, t = Math.ceil((Date.now() + 2 * 3600000) / step) * step;
+    for (; days.length <= 10 && t < Date.now() + 30 * 86400000; t += step) {
+      var d = new Date(t), wd = fmt(d, { weekday: "short" });
+      var hour = Number(fmt(d, { hour: "numeric", hourCycle: "h23" }));
+      if (wd === "Sat" || wd === "Sun" || hour < 9 || hour >= 17) continue;
+      var key = fmt(d, { weekday: "short", month: "short", day: "numeric" });
+      if (!days.length || days[days.length - 1].key !== key) days.push({ key: key, slots: [] });
+      days[days.length - 1].slots.push(d);
+    }
+    return days.slice(0, 10);
+  }
+  function button(label, parent, onClick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      parent.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true"); onClick();
+    });
+    parent.appendChild(b); return b;
+  }
+  function pick(d) {
+    picked = d; err.textContent = "";
+    bookBtn.textContent = d ? "Book " + whenText(d) : "Pick a time";
+  }
+  slotsByDay().forEach(function (day, i) {
+    var b = button(day.key, daysEl, function () {
+      timesEl.innerHTML = ""; pick(null);
+      day.slots.forEach(function (d) { button(fmt(d, { hour: "numeric", minute: "2-digit" }), timesEl, function () { pick(d); }); });
+    });
+    if (i === 0) b.click();
+  });
+  function showBooked(d) {
+    form.hidden = true; document.getElementById("intro").hidden = true;
+    var done = document.getElementById("booked");
+    done.textContent = "You're booked for " + whenText(d) + ". Watch your email for the calendar invite.";
+    done.hidden = false;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = form.elements, d = picked;
+    if (f.website.value) return;
+    var name = f["name"].value.trim(), email = f.email.value.trim();
+    if (!d) { err.textContent = "Please pick a time."; return; }
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Please add your name and a valid email."; return; }
+    /* Review copies never create real calendar events. */
+    if (!live) { showBooked(d); return; }
+    bookBtn.disabled = true; bookBtn.textContent = "Booking...";
+    var body = new URLSearchParams({ name: name, email: email, phone: f.phone.value.trim(), notes: f.notes.value.trim(), source: ref, start: d.toISOString() });
+    fetch("/api/book-call", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); showBooked(d); })
+      .catch(function () {
+        bookBtn.disabled = false; pick(d);
+        err.textContent = "That didn't go through. Please try again, or pick another time.";
+      });
+  });
+})();
+</script>
+</body>
+</html>
