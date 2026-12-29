@@ -461,7 +461,7 @@
     <p class="lead">Not an app to figure out. We listen, we build it, we install it, and we walk you through it.</p>
     <p class="free-pill"><span class="dot" aria-hidden="true"></span><span><b>Your first call is free.</b> 30 minutes, no obligation.</span></p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b" target="_blank" rel="noopener" data-cta="hero-book">Book your free call</a>
+      <a class="btn btn-primary" href="/book.html?ref=ai-environment" target="_blank" rel="noopener" data-cta="hero-book">Book your free call</a>
       <a class="btn btn-ghost" href="#how" data-cta="hero-how">See how it works</a>
     </div>
     <p class="fine">The first call is free, and we email a written scope after it. The fixed fee of <span data-price="usd">$998</span> only applies if you want us to build. We only take on three clients per month, so sign up now.</p>
@@ -679,7 +679,7 @@
         <div class="amt" data-price="usd">$998</div>
         <div class="usd">Fixed fee</div>
         <p class="split">After your free call, if you go ahead:<br><span data-price="half-usd">$499</span> on signing<br><span data-price="half-usd">$499</span> on delivery</p>
-        <div><a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b" target="_blank" rel="noopener" data-cta="price-book">Book your free call</a></div>
+        <div><a class="btn btn-primary" href="/book.html?ref=ai-environment" target="_blank" rel="noopener" data-cta="price-book">Book your free call</a></div>
       </div>
       <div class="panel">
         <h3>Included</h3>
@@ -849,7 +849,7 @@
     var body = ["Name: " + data.name, "Email: " + data.email, "Role: " + data.practice, "What's eating my day: " + data.goal, "Source: " + data.ref].join("\n");
     location.href = "mailto:" + CONFIG.MAILTO + "?subject=" + encodeURIComponent("AI environment enquiry (" + data.ref + ")") + "&body=" + encodeURIComponent(body);
   }
-  var BOOK_URL = "https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b";
+  var BOOK_URL = "/book.html?ref=ai-environment";
   function showBooked() {
     msg.className = "form-msg ok";
     msg.textContent = "Thank you. We'll be in touch shortly. Want to skip the back and forth? ";

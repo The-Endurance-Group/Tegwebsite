@@ -144,12 +144,27 @@ input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,1
     bookBtn.disabled = true; bookBtn.textContent = "Booking...";
     var body = new URLSearchParams({ name: name, email: email, phone: f.phone.value.trim(), notes: f.notes.value.trim(), source: ref, start: d.toISOString(), duration: length });
     fetch("/api/book-call", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); showBooked(d); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        showBooked(d);
+        /* Tell the page hosting this calendar, so it can count the booking (Meta, Clarity). */
+        if (window.parent !== window) window.parent.postMessage({ meetingBookSucceeded: true }, location.origin);
+      })
       .catch(function () {
         bookBtn.disabled = false; pick(d);
         err.textContent = "That didn't go through. Please try again, or pick another time.";
       });
   });
+})();
+/* Inside another page on this site: grow the frame to fit, so it never scrolls inside the page. */
+(function () {
+  var frame; try { frame = window.frameElement; } catch (e) { return; }
+  if (!frame || !window.ResizeObserver) return;
+  var main = document.querySelector("main");
+  new ResizeObserver(function () {
+    var h = main.getBoundingClientRect().height;
+    if (h) frame.style.height = Math.ceil(h) + "px";
+  }).observe(main);
 })();
 </script>
 </body>

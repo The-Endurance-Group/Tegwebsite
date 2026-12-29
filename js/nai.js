@@ -90,19 +90,6 @@
     } catch (e) {}
   }
 
-  /* HubSpot booking embed loads only when the visitor nears it */
-  var box = document.querySelector(".meetings-iframe-container");
-  if (box) {
-    var loaded = false;
-    var load = function () {
-      if (loaded) return; loaded = true;
-      var s = document.createElement("script");
-      s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
-      s.async = true; document.body.appendChild(s);
-    };
-    if (location.hash === "#book" || !("IntersectionObserver" in window)) load();
-    else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: "1200px 0px" }).observe(box);
-  }
   window.addEventListener("message", function (e) {
     if (!e.data || !e.data.meetingBookSucceeded) return;
     try { if (window.clarity) window.clarity("event", document.body.getAttribute("data-page") + "_call_booked"); } catch (err) {}

@@ -701,7 +701,6 @@
 .lab .plan-urgent { margin: -12px auto 26px; max-width: 520px; color: #e5dce2; font-size: .95rem; }
 .lab .page-disc { margin: 0 auto; padding: 18px 0; color: var(--plum-soft); }
 .lab .cal-card { background: #fff; border-radius: 18px; padding: 8px; margin: 8px auto 0; max-width: 760px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
-.lab .meetings-iframe-container { min-height: 640px; }
 .lab .reach-out { margin-top: 56px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.14); text-align: center; }
 .lab .reach-out-eyebrow { color: #e58fb4; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
 .lab .reach-out-title { font-family: var(--font-head); color: #fff; font-weight: 700; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.25; margin: 0 0 10px; }
@@ -1047,7 +1046,7 @@ fbq('track', 'PageView');
     <p class="plan-note">The first call is free. We email a written scope after it, and you pay $998 only if you proceed. The plan is yours to keep either way.</p>
     <p class="plan-urgent">We take a limited number of new clients each month. Book early to get this month&rsquo;s spot.</p>
     <div class="cal-card" id="book">
-      <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&embed=true"></div>
+      <iframe class="teg-calendar" src="/book.html?embed=1&amp;ref=agents" title="Book a call with The Endurance Group" loading="lazy" style="display:block;width:100%;height:860px;border:0"></iframe>
     </div>
     <div class="reach-out">
       <p class="reach-out-eyebrow">Not ready to book?</p>
@@ -1150,32 +1149,7 @@ fbq('track', 'PageView');
   <!-- END SHARED FOOTER -->
 
 <script>
-/* Load the HubSpot calendar only when the visitor nears it (or clicks a #book link),
-   so it doesn't slow the first screen for ad traffic. */
-(function () {
-  var box = document.querySelector(".meetings-iframe-container");
-  if (!box) return;
-  var loaded = false;
-  function load() {
-    if (loaded) return; loaded = true;
-    var s = document.createElement("script");
-    s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
-    s.async = true;
-    document.body.appendChild(s);
-  }
-  window.tegLoadBook = load;
-  if (location.hash === "#book" || !("IntersectionObserver" in window)) { load(); return; }
-  new IntersectionObserver(function (e, o) {
-    if (e[0].isIntersecting) { o.disconnect(); load(); }
-  }, { rootMargin: "1200px 0px" }).observe(box);
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href$="#book"]');
-    if (a) load();
-  });
-})();
-</script>
-<script>
-/* Fires when someone completes a booking in the embedded HubSpot calendar.
+/* Fires when someone completes a booking in the embedded calendar.
    Reports it to Meta (if the Pixel is installed) and Clarity. */
 window.addEventListener("message", function (e) {
   if (!e.data || !e.data.meetingBookSucceeded) return;
@@ -1236,7 +1210,7 @@ document.addEventListener("click", function (e) {
     var body = ["Name: " + data.name, "Email: " + data.email, "Role: " + data.practice, "Market: " + (data.market || ""), "Brokerage: " + (data.brokerage || ""), "What they want AI to do: " + data.goal, "Source: " + data.ref].join("\n");
     location.href = "mailto:" + CONFIG.MAILTO + "?subject=" + encodeURIComponent("AI environment enquiry (" + data.ref + ")") + "&body=" + encodeURIComponent(body);
   }
-  var BOOK_URL = "https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b";
+  var BOOK_URL = "/book.html?ref=agents";
   function showBooked() {
     msg.className = "form-msg ok";
     msg.textContent = "Thank you. We will be in touch shortly. Want to skip the back and forth? ";

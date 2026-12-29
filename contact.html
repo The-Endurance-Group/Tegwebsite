@@ -36,7 +36,6 @@
     .contact-success.visible{display:block;}
     .contact-or{display:flex;align-items:center;gap:12px;margin:40px 0 32px;color:var(--text-muted);font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;}
     .contact-or::before,.contact-or::after{content:'';flex:1;height:1px;background:var(--border);}
-    .teg-calendar{display:block;width:100%;height:820px;border:0;}
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -128,7 +127,7 @@
           <div>
             <h2 style="margin-bottom:8px;">Pick a time</h2>
             <p style="color:var(--text-muted);margin-bottom:32px;">A free call where we listen first. Choose a time that works for you.</p>
-            <iframe class="teg-calendar" id="teg-calendar" src="book.html?embed=1&amp;ref=contact-page" title="Book a call with The Endurance Group"></iframe>
+            <iframe class="teg-calendar" src="/book.html?embed=1&amp;ref=contact-page" title="Book a call with The Endurance Group" style="display:block;width:100%;height:860px;border:0"></iframe>
           </div>
 
         </div>
@@ -208,19 +207,6 @@
   <!-- END SHARED FOOTER -->
 
   <script src="js/main.js?v=20261229-nav" defer></script>
-  <script>
-    /* Grow the calendar frame to fit its content, so it never scrolls inside the page. */
-    (function(){
-      var frame = document.getElementById('teg-calendar');
-      function watch(){
-        var doc = frame.contentDocument, main = doc && doc.querySelector('main');
-        if (!main || !window.ResizeObserver) return;
-        new ResizeObserver(function(){ frame.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px'; }).observe(main);
-      }
-      frame.addEventListener('load', watch);
-      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') watch();
-    })();
-  </script>
   <script>
     (function(){
       var form = document.getElementById('contact-form');
