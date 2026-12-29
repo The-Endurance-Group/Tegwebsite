@@ -16,6 +16,11 @@
   --head:"Montserrat","Segoe UI",system-ui,sans-serif;--body:"Lato","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+/* ?embed=1: used inside another page (contact.html), so drop the page chrome. */
+.embed body{background:transparent}
+.embed .bar,.embed h1{display:none}
+.embed main{padding:0;max-width:none}
+.embed .card{box-shadow:none}
 body{margin:0;background:#faf7f4;color:var(--plum);font-family:var(--body);font-size:1.05rem;line-height:1.5}
 .bar{background:var(--plum);padding:12px 16px;text-align:center}
 .bar img{height:34px;width:auto}
@@ -42,6 +47,7 @@ input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,1
 #booked{font-weight:700;font-size:1.15rem;margin:20px 0 0}
 @media (max-width:520px){.times{grid-template-columns:repeat(3,1fr)}.days button{font-size:.78rem}}
 </style>
+<script>if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.className = "embed";</script>
 </head>
 <body>
 <div class="bar"><img src="images/logo-light.webp" alt="The Endurance Group" width="180" height="30"></div>

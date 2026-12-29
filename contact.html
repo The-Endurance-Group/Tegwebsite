@@ -36,7 +36,7 @@
     .contact-success.visible{display:block;}
     .contact-or{display:flex;align-items:center;gap:12px;margin:40px 0 32px;color:var(--text-muted);font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;}
     .contact-or::before,.contact-or::after{content:'';flex:1;height:1px;background:var(--border);}
-    .meetings-iframe-container{min-height:620px;}
+    .teg-calendar{display:block;width:100%;height:820px;border:0;}
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -119,7 +119,7 @@
 
               <button type="submit" class="btn btn-primary" id="contact-submit">Send message</button>
               <div class="contact-success" id="contact-success" role="alert">
-                <strong>Got it, thanks.</strong> We'll be in touch within one business day. If you need a faster response, use the booking link on the right.
+                <strong>Got it, thanks.</strong> We'll be in touch within one business day. If you need a faster response, pick a time on the calendar.
               </div>
             </form>
           </div>
@@ -128,7 +128,7 @@
           <div>
             <h2 style="margin-bottom:8px;">Pick a time</h2>
             <p style="color:var(--text-muted);margin-bottom:32px;">A free call where we listen first. Choose a time that works for you.</p>
-            <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&embed=true"></div>
+            <iframe class="teg-calendar" id="teg-calendar" src="book.html?embed=1&amp;ref=contact-page" title="Book a call with The Endurance Group"></iframe>
           </div>
 
         </div>
@@ -208,7 +208,19 @@
   <!-- END SHARED FOOTER -->
 
   <script src="js/main.js?v=20261229-nav" defer></script>
-  <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+  <script>
+    /* Grow the calendar frame to fit its content, so it never scrolls inside the page. */
+    (function(){
+      var frame = document.getElementById('teg-calendar');
+      function watch(){
+        var doc = frame.contentDocument, main = doc && doc.querySelector('main');
+        if (!main || !window.ResizeObserver) return;
+        new ResizeObserver(function(){ frame.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px'; }).observe(main);
+      }
+      frame.addEventListener('load', watch);
+      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') watch();
+    })();
+  </script>
   <script>
     (function(){
       var form = document.getElementById('contact-form');
