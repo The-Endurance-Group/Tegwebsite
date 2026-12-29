@@ -603,7 +603,7 @@ function handleTextLink(req, res) {
   res.end(html);
 }
 
-// Waits for the LinkedIn lookup (8 seconds at most) and then always sends.
+// Waits for the LinkedIn lookup (10 seconds at most) and then always sends.
 async function sendLeadEmailToConor(subject, replyTo, plain, block, linkedInLookup) {
   var resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) return;
