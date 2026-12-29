@@ -389,7 +389,6 @@
 .lab .plan-urgent { margin: -12px auto 26px; max-width: 520px; color: #e5dce2; font-size: .95rem; }
 .lab .page-disc { margin: 0 auto; padding: 18px 0; color: var(--plum-soft); }
 .lab .cal-card { background: #fff; border-radius: 18px; padding: 8px; margin: 8px auto 0; max-width: 760px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
-.lab .meetings-iframe-container { min-height: 640px; }
 .lab .reach-out { margin-top: 56px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.14); text-align: center; }
 .lab .reach-out-eyebrow { color: #e58fb4; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
 .lab .reach-out-title { font-family: var(--font-head); color: #fff; font-weight: 700; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.25; margin: 0 0 10px; }
@@ -937,7 +936,7 @@
         <li>Hear what we would build</li>
         <li>A straight answer on fit</li>
       </ul>
-      <a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;source=rog&amp;utm_source=realty-one-group&amp;utm_medium=partner&amp;utm_campaign=rog-998&amp;utm_content=hero-book" target="_blank" rel="noopener" data-cta="hero-book">Book your free 30-minute call to talk through what you want AI to do</a>
+      <a class="btn btn-primary" href="/book.html?ref=rog-hero-book" target="_blank" rel="noopener" data-cta="hero-book">Book your free 30-minute call to talk through what you want AI to do</a>
       <p class="bp-fine"><strong>The first call is free.</strong> We email a written scope. You pay $998 only if you proceed.</p>
     </div>
   </div>
@@ -1064,7 +1063,7 @@
     </ol>
     <p class="callout">The call is free. You pay $998 only if you want to proceed.</p>
     <p class="note">The build, the install call and the follow-up call are completed within 30 days of signing.</p>
-    <div class="section-cta"><a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;source=rog&amp;utm_source=realty-one-group&amp;utm_medium=partner&amp;utm_campaign=rog-998&amp;utm_content=steps-book" target="_blank" rel="noopener" data-cta="steps-book">Book your free 30-minute call to talk through what you want AI to do</a></div>
+    <div class="section-cta"><a class="btn btn-primary" href="/book.html?ref=rog-steps-book" target="_blank" rel="noopener" data-cta="steps-book">Book your free 30-minute call to talk through what you want AI to do</a></div>
   </div>
 </section>
 <!-- SCOPE -->
@@ -1110,7 +1109,7 @@
         <div class="usd">Fixed price, in US dollars. One time.</div>
         <p class="sub">No subscription. No monthly fee to us. A new workflow later is a new fixed-price engagement.</p>
         <p class="split"><strong>The first call is free.</strong> You only pay if you want to proceed after reading the written scope.</p>
-        <div><a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;source=rog&amp;utm_source=realty-one-group&amp;utm_medium=partner&amp;utm_campaign=rog-998&amp;utm_content=price-book" target="_blank" rel="noopener" data-cta="price-book">Book your free 30-minute call</a></div>
+        <div><a class="btn btn-primary" href="/book.html?ref=rog-price-book" target="_blank" rel="noopener" data-cta="price-book">Book your free 30-minute call</a></div>
       </div>
       <div class="panel team-mini">
         <h3>Led by</h3>
@@ -1154,10 +1153,10 @@
       <li>A straight answer on whether we are a fit</li>
     </ul>
     <p class="plan-note">The call is free. You pay $998 only if you want to proceed.</p>
-    <div class="btn-row cx"><a class="btn btn-primary" href="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;source=rog&amp;utm_source=realty-one-group&amp;utm_medium=partner&amp;utm_campaign=rog-998&amp;utm_content=form-book" target="_blank" rel="noopener" data-cta="form-book">Book your free 30-minute call to talk through what you want AI to do</a></div>
+    <div class="btn-row cx"><a class="btn btn-primary" href="/book.html?ref=rog-form-book" target="_blank" rel="noopener" data-cta="form-book">Book your free 30-minute call to talk through what you want AI to do</a></div>
     <p class="plan-urgent">Or pick a time below.</p>
     <div class="cal-card" id="book">
-      <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&amp;embed=true&amp;source=rog&amp;utm_source=realty-one-group&amp;utm_medium=partner&amp;utm_campaign=rog-998&amp;utm_content=booking-embed"></div>
+      <iframe class="teg-calendar" src="/book.html?embed=1&amp;ref=rog-booking-embed" title="Book a call with The Endurance Group" loading="lazy" style="display:block;width:100%;height:860px;border:0"></iframe>
     </div>
     <div class="reach-out">
       <p class="reach-out-eyebrow">Not ready to book?</p>
@@ -1270,48 +1269,13 @@
 })();
 </script>
 <script>
-/* Load the HubSpot calendar only when the visitor nears it, so it does not slow the first screen. */
-(function () {
-  var box = document.querySelector(".meetings-iframe-container");
-  if (!box) return;
-  var loaded = false;
-  function load() {
-    if (loaded) return; loaded = true;
-    var s = document.createElement("script");
-    s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
-    s.async = true;
-    document.body.appendChild(s);
-  }
-  if (location.hash === "#book" || !("IntersectionObserver" in window)) { load(); return; }
-  new IntersectionObserver(function (e, o) {
-    if (e[0].isIntersecting) { o.disconnect(); load(); }
-  }, { rootMargin: "1200px 0px" }).observe(box);
-})();
-window.addEventListener("message", function (e) {
-  if (!e.data || !e.data.meetingBookSucceeded) return;
-  try { if (window.clarity) window.clarity("event", "rog_call_booked"); } catch (err) {}
-  /* Log the booking to the Realty ONE Group sheet. The HubSpot embed reports the contact in its
-     message payload; if a field is missing we skip, and the booking is still in HubSpot. */
-  try {
-    var c = (((e.data.meetingsPayload || {}).bookingResponse || {}).postResponse || {}).contact || {};
-    var email = String(c.email || "").trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return;
-    var nm = ((c.firstName || "") + " " + (c.lastName || "")).trim() || email;
-    fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ name: nm, email: email, source: "realty-one-group", type: "Booked call",
-        ref: (document.getElementById("ref") || {}).value || "realty-one-group-agents",
-        message: "Realty ONE Group x TEG: booked a free 30-minute call (HubSpot embed)" }).toString() });
-  } catch (err) {}
-});
-</script>
-<script>
 (function () {
   "use strict";
   var CONFIG = {
     FORM_ENDPOINT: "/api/contact",  // site contact endpoint, same as lab-ai-environment.html
     DEFAULT_REF: "realty-one-group-agents"
   };
-  var BOOK_URL = "https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&source=rog&utm_source=realty-one-group&utm_medium=partner&utm_campaign=rog-998&utm_content=form-fallback";
+  var BOOK_URL = "/book.html?ref=rog-form-fallback";
 
   function safeRef(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); }
   var ref = "";
