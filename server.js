@@ -5,6 +5,7 @@ const zlib = require('zlib');
 const { handleBuilds } = require('./builds-api');
 const { handleDashboard } = require('./dashboard-api');
 const { lookupLinkedIn } = require('./linkedin-lookup');
+const { handleBookCall } = require('./booking-api');
 
 const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
@@ -642,7 +643,7 @@ function handleBooked(req, res) {
     console.log('[BOOKED]', JSON.stringify({email: email, when: when, ts: new Date().toISOString()}));
     sendLeadToN8n({ type: 'booked', name: lead.name, email: email, when: when, phone: lead.phone || '', text: leadTextCopy('booked', lead.name, when) });
     sendLeadEmailToConor('BOOKED: ' + lead.name + ' booked a call from the $998 ad page', email,
-      'Name: ' + lead.name + '\nEmail: ' + email + '\nMeeting: ' + (when || 'see your calendar') + '\n\nThey booked a call from the $998 ad page. It is on your calendar.',
+      'Name: ' + lead.name + '\nEmail: ' + email + '\nMeeting: ' + (when || 'see your calendar') + '\n\nThey booked a call from the $998 ad page. The invite goes to whoever is free: you, then Jim, then Simon.',
       leadTextBlock('booked', lead.name, lead.phone || '', when), lead.linkedIn);
     var slackHook = process.env.SLACK_LEAD_WEBHOOK_URL;
     if (!slackHook) return;
@@ -651,7 +652,7 @@ function handleBooked(req, res) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         text: ':white_check_mark: BOOKED a call from the $998 ad page\n*' + lead.name + '* (' + email + ')' +
-          (when ? '\nMeeting: ' + when : '') + '\nIt is on Conor\'s calendar.'
+          (when ? '\nMeeting: ' + when : '') + '\nCheck the calendar for who is hosting.'
       })
     }).then(function(r) {
       if (!r.ok) console.error('[BOOKED] Slack webhook error', r.status);
@@ -2720,6 +2721,10 @@ http.createServer((req, res) => {
   }
   if (req.method === 'GET' && urlPath === '/text') {
     handleTextLink(req, res);
+    return;
+  }
+  if (req.method === 'POST' && urlPath === '/api/book-call') {
+    handleBookCall(req, res, { readBody, clientIp, isRateLimited });
     return;
   }
   if (req.method === 'POST' && urlPath === '/api/booked') {

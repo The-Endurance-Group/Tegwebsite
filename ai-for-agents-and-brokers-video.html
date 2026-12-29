@@ -13,8 +13,6 @@
 <meta property="og:site_name" content="The Endurance Group">
 <meta name="theme-color" content="#201c22">
 <link rel="icon" type="image/png" href="images/favicon-network.png">
-<link rel="preconnect" href="https://meetings.hubspot.com">
-<link rel="preconnect" href="https://static.hsappstatic.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:ital,wght@1,400&family=Inter:wght@400&display=swap" rel="stylesheet">
@@ -157,7 +155,14 @@ fieldset{border:0;padding:0;margin:0}
 .pane .cta{width:100%;font-size:1.15rem;padding:14px 20px}
 .hp{position:absolute;left:-9999px}
 .fine{font-size:.8rem;color:var(--plum-soft);text-align:center;margin:10px 0 0}
-.cal-wrap{min-height:640px}
+.days,.times{display:grid;gap:8px}
+.days{grid-template-columns:repeat(5,1fr);margin-bottom:16px}
+.times{grid-template-columns:repeat(4,1fr);margin-bottom:14px}
+.days button,.times button{font:inherit;font-size:.9rem;font-weight:700;line-height:1.25;padding:10px 4px;border:1.5px solid #e3dbe0;border-radius:10px;background:#fff;color:var(--plum);cursor:pointer}
+.days button[aria-pressed="true"],.times button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.days button:focus-visible,.times button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:720px){.times{grid-template-columns:repeat(3,1fr)}.days button{font-size:.78rem}}
+.pane .cta:disabled{opacity:.5;cursor:default}
 .back{background:none;border:0;color:var(--plum-soft);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:0;margin-top:6px}
 
 @media (max-width:720px){
@@ -344,8 +349,14 @@ if (window.TEG_LIVE) {
 
     <div class="pane" id="step2" hidden>
       <h3>When can we get started (for free)?</h3>
-      <p class="ps">Pick a time for your free 30-minute call with Conor.</p>
-      <div class="cal-wrap"><div class="meetings-iframe-container" id="cal" data-src="https://meetings.hubspot.com/conor-sullivan/follow-up-with-conor?uuid=d520bf93-7373-4ce8-b8a2-4ae02209364b&embed=true"></div></div>
+      <p class="ps" id="cal-intro">Pick a time for your free 30-minute call. Times are Eastern.</p>
+      <div id="picker">
+        <div class="days" id="days" role="group" aria-label="Day"></div>
+        <div class="times" id="times" role="group" aria-label="Time, Eastern"></div>
+        <p class="err" id="book-err" role="alert"></p>
+        <button class="cta" type="button" id="book" disabled>Pick a time</button>
+      </div>
+      <p id="booked" role="status" hidden></p>
       <button class="back" type="button" id="m-back">&larr; Back</button>
     </div>
   </div>
@@ -390,12 +401,13 @@ if (window.TEG_LIVE) {
 </script>
 <script>
 /* Every CTA opens the modal. Step 1 sends the lead to Conor (/api/contact) and fires Lead.
-   Step 2 shows the HubSpot calendar, prefilled. A booking fires Schedule. */
+   Step 2 is our own weekday 9 to 5 Eastern calendar. A booking goes to
+   /api/book-call (which calls the n8n flow) and fires Schedule. */
 (function () {
   var modal = document.getElementById("modal"), dialog = document.getElementById("dialog");
   var s1 = document.getElementById("step1"), s2 = document.getElementById("step2");
   var t1 = document.getElementById("t1"), t2 = document.getElementById("t2"), err = document.getElementById("err");
-  var cal = document.getElementById("cal"), baseSrc = cal.getAttribute("data-src"), lastFocus = null, sent = false;
+  var lastFocus = null, sent = false;
   function track(name, p) {
     if (!window.TEG_LIVE) return;
     try { fbq("trackCustom", name, p || {}); } catch (x) {}
@@ -439,31 +451,79 @@ if (window.TEG_LIVE) {
     var other = e.target.value === "Something else";
     more.hidden = !other; if (other) more.focus();
   });
-  /* Preload the calendar as soon as we have a name and a valid email,
-     so step 2 is ready the moment they tap Next. */
-  var pre = null;
-  function maybePreload() {
-    var n = s1.elements["name"].value.trim(), m = s1.elements["email"].value.trim();
-    if (n && /^\S+@\S+\.\S+$/.test(m)) loadCal({ name: n, email: m });
-  }
-  s1.elements["email"].addEventListener("blur", maybePreload);
-  s1.elements["email"].addEventListener("input", function () { clearTimeout(pre); pre = setTimeout(maybePreload, 900); });
   var started = false;
   s1.addEventListener("input", function () { err.textContent = ""; if (!started) { started = true; track("QualifierStart"); } });
 
-  var calLoaded = false, calSrc = "";
-  function loadCal(a) {
-    var parts = a.name.split(/\s+/);
-    var src = baseSrc + "&firstname=" + encodeURIComponent(parts[0]) + "&lastname=" + encodeURIComponent(parts.slice(1).join(" ")) + "&email=" + encodeURIComponent(a.email);
-    if (src === calSrc) return; calSrc = src;
-    cal.setAttribute("data-src", src);
-    var fr = cal.querySelector("iframe");
-    if (fr) { fr.src = src; return; }
-    if (calLoaded) return; calLoaded = true;
-    var s = document.createElement("script");
-    s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"; s.async = true;
-    document.body.appendChild(s);
+  /* Weekdays, 9:00 to 5:00 Eastern, in 30 minute slots, next 10 weekdays with openings. */
+  var TZ = "America/New_York", picked = null;
+  var daysEl = document.getElementById("days"), timesEl = document.getElementById("times");
+  var bookBtn = document.getElementById("book"), bookErr = document.getElementById("book-err");
+  function fmt(d, opts) { opts.timeZone = TZ; return d.toLocaleString("en-US", opts); }
+  function whenText(d) { return fmt(d, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET"; }
+  function slotsByDay() {
+    var days = [], step = 1800000, t = Math.ceil((Date.now() + 2 * 3600000) / step) * step;
+    for (; days.length <= 10 && t < Date.now() + 30 * 86400000; t += step) {
+      var d = new Date(t), wd = fmt(d, { weekday: "short" });
+      var hour = Number(fmt(d, { hour: "numeric", hourCycle: "h23" }));
+      if (wd === "Sat" || wd === "Sun" || hour < 9 || hour >= 17) continue;
+      var key = fmt(d, { weekday: "short", month: "short", day: "numeric" });
+      if (!days.length || days[days.length - 1].key !== key) days.push({ key: key, slots: [] });
+      days[days.length - 1].slots.push(d);
+    }
+    return days.slice(0, 10);
   }
+  function button(label, parent, onClick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      parent.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true"); onClick();
+    });
+    parent.appendChild(b); return b;
+  }
+  function pick(d) {
+    picked = d; bookErr.textContent = ""; bookBtn.disabled = !d;
+    bookBtn.textContent = d ? "Book " + whenText(d) : "Pick a time";
+  }
+  function buildCalendar() {
+    daysEl.innerHTML = ""; timesEl.innerHTML = ""; pick(null);
+    slotsByDay().forEach(function (day, i) {
+      var b = button(day.key, daysEl, function () {
+        timesEl.innerHTML = ""; pick(null);
+        day.slots.forEach(function (d) { button(fmt(d, { hour: "numeric", minute: "2-digit" }), timesEl, function () { pick(d); }); });
+      });
+      if (i === 0) b.click();
+    });
+  }
+  function showBooked(d) {
+    document.getElementById("picker").hidden = true;
+    document.getElementById("cal-intro").hidden = true;
+    document.getElementById("m-back").hidden = true;
+    var done = document.getElementById("booked");
+    done.textContent = "You're booked for " + whenText(d) + ". Watch your email for the calendar invite.";
+    done.hidden = false;
+  }
+  bookBtn.addEventListener("click", function () {
+    var a = window.tegLead, d = picked;
+    if (!a || !d) return;
+    /* Review copies never create real calendar events. */
+    if (!window.TEG_LIVE) { showBooked(d); return; }
+    bookBtn.disabled = true; bookBtn.textContent = "Booking...";
+    var body = new URLSearchParams({ name: a.name, email: a.email, phone: a.phone, reason: a.reason, notes: a.more, source: ref, start: d.toISOString() });
+    fetch("/api/book-call", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () {
+        showBooked(d);
+        try { fbq("track", "Schedule"); } catch (x) {}
+        try { if (window.clarity) clarity("event", "build_plan_booked"); } catch (x) {}
+        fetch("/api/booked", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ email: a.email, when: whenText(d) }).toString() }).catch(function () {});
+      })
+      .catch(function () {
+        pick(d);
+        bookErr.textContent = "That didn't go through. Please try again, or pick another time.";
+      });
+  });
+
 
   s1.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -485,25 +545,9 @@ if (window.TEG_LIVE) {
         fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).catch(function () {});
       }
     }
-    loadCal(a);
+    buildCalendar();
     show(2);
     document.getElementById("m-back").focus();
-  });
-
-  window.addEventListener("message", function (e) {
-    if (!e.data || !e.data.meetingBookSucceeded || !window.TEG_LIVE) return;
-    try { fbq("track", "Schedule"); } catch (x) {}
-    try { if (window.clarity) clarity("event", "build_plan_booked"); } catch (x) {}
-    if (window.tegLead && !window.tegBooked) {
-      window.tegBooked = true;
-      var when = "";
-      try {
-        var br = e.data.meetingsPayload.bookingResponse;
-        var t = (br.postResponse && br.postResponse.timerange && br.postResponse.timerange.start) || (br.event && br.event.dateTime);
-        if (t) when = new Date(t).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
-      } catch (x) {}
-      fetch("/api/booked", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ email: window.tegLead.email, when: when }).toString() }).catch(function () {});
-    }
   });
 })();
 </script>
