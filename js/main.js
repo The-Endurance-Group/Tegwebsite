@@ -1,4 +1,37 @@
 document.addEventListener('DOMContentLoaded', function () {
+  /* Specialties dropdown - built here so every page gets it from one place.
+     The "Specialties" link itself still opens the overview page. */
+  var specialties = document.querySelector('.nav-list a[href$="specialties.html"], .nav-list a[href$="/specialties"]');
+  if (specialties) {
+    var item = specialties.parentNode;
+    var sub = document.createElement('ul');
+    sub.className = 'nav-sub';
+    [
+      ['Real Estate', '/realestate'],
+      ['B2B Technology', '/saas'],
+      ['Professional Services', '/professionalservices'],
+      ['RevOps', '/claude-for-sales.html'],
+      ['Business Development', '/claude-business-development.html']
+    ].forEach(function (entry) {
+      var li = document.createElement('li');
+      var link = document.createElement('a');
+      link.textContent = entry[0];
+      link.href = entry[1];
+      li.appendChild(link);
+      sub.appendChild(li);
+    });
+    item.classList.add('has-sub');
+    item.appendChild(sub);
+
+    // Escape closes the desktop dropdown until the pointer or focus comes back.
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') item.classList.add('is-dismissed');
+    });
+    var restore = function () { item.classList.remove('is-dismissed'); };
+    item.addEventListener('mouseleave', restore);
+    item.addEventListener('focusout', restore);
+  }
+
   /* Mobile nav toggle */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.primary-nav');
