@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "AI and employee happiness: a New Year’s resolution for leaders",
+    "slug": "ai-employee-happiness",
+    "url": "https://www.theendurancegroup.com/blog/ai-employee-happiness.html",
+    "path": "manual-request",
+    "angle_summary": "New Year 2027 resolution for leaders built on VandeHei and David Brooks Atlantic essays: automate disliked work, decide what saved time is for, keep people capable.",
+    "deploy_verified": false,
+    "related_post_updated": "start-with-the-outcome-not-the-tool.html"
+  },
+  {
     "date": "2026-12-21",
     "title": "Claude Quick Write: how to dictate into almost any app, and where it fits for sales and ops teams",
     "slug": "claude-quick-write-dictation",
